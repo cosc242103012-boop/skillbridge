@@ -1,0 +1,197 @@
+{
+  "slug": "machine-learning-fundamentals",
+  "title": "Machine Learning Fundamentals",
+  "skill": "Machine Learning",
+  "description": "Problem framing, data splitting, regression and classification, evaluation metrics, neural networks and responsible AI, with two practical calculations.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "machine-learning-ai",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "Which type of learning uses examples that include the correct answers?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "Supervised learning",
+        "Unsupervised learning",
+        "Reinforcement learning only",
+        "Random search"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Supervised learning learns from labelled examples.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a feature?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "The answer the model predicts",
+        "An input column the model learns from",
+        "The final report",
+        "The training time"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Features are inputs; the label is the answer.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why is a separate test set needed?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "To measure performance on data the model has not seen",
+        "To make the model larger",
+        "To avoid cleaning data",
+        "To store the labels"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "An untouched test set gives an honest estimate.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which task is regression?",
+      "code": null,
+      "topic": "Models and evaluation",
+      "options": [
+        "Detecting spam",
+        "Predicting a house price",
+        "Choosing a language",
+        "Sorting emails by sender"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Regression predicts a number.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "A model is 99 percent accurate by always predicting \"no fraud\" when 1 percent of cases are fraud. What does this show?",
+      "code": null,
+      "topic": "Models and evaluation",
+      "options": [
+        "Accuracy can hide that the model finds no fraud",
+        "The model is perfect",
+        "Fraud never happens",
+        "Recall is 100 percent"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Use precision and recall for rare classes.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which are signs or remedies related to overfitting? (select all that apply)",
+      "code": null,
+      "topic": "Models and evaluation",
+      "options": [
+        "A large gap between training and test scores",
+        "Using a simpler model",
+        "Gathering more data",
+        "Testing only on the training data",
+        "Ignoring the test score"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Overfitting means memorising training data.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a hallucination in a language model?",
+      "code": null,
+      "topic": "Modern AI and responsibility",
+      "options": [
+        "A confident statement that is not true",
+        "A very slow reply",
+        "A training error message",
+        "A type of image"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Outputs must be verified.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why check model performance for each group of people?",
+      "code": null,
+      "topic": "Modern AI and responsibility",
+      "options": [
+        "It speeds up training",
+        "Overall accuracy can hide unfair errors for one group",
+        "It is required to save a model",
+        "It removes the need for a test set"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Group-level checks reveal bias.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "A model flags 20 transactions as fraud and 15 of them really are fraud. What is its precision as a percentage? (a number)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "75",
+        "75%"
+      ],
+      "explanation": "Precision = 15 / 20 = 0.75.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "There are 50 real fraud cases and the model finds 40 of them. What is its recall as a percentage? (a number)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "80",
+        "80%"
+      ],
+      "explanation": "Recall = 40 / 50 = 0.8.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

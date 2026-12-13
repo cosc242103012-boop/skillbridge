@@ -1,0 +1,197 @@
+{
+  "slug": "cloud-and-devops-fundamentals",
+  "title": "Cloud and DevOps Fundamentals",
+  "skill": "Cloud & DevOps",
+  "description": "Git workflow, containers, CI and CD, cloud models, secrets and monitoring, with two practical questions.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "cloud-and-devops",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a Git branch?",
+      "code": null,
+      "topic": "Version control",
+      "options": [
+        "A separate line of work that can be merged later",
+        "A copy on a USB drive",
+        "A deleted commit",
+        "A server"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Branches isolate changes until they are ready.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a pull request for?",
+      "code": null,
+      "topic": "Version control",
+      "options": [
+        "Downloading a package",
+        "Asking for review and merge of a branch",
+        "Deleting code",
+        "Starting a server"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Pull requests support review before changes reach main.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why make small, frequent commits?",
+      "code": null,
+      "topic": "Version control",
+      "options": [
+        "Changes are easier to review, understand and undo",
+        "Git requires it",
+        "It reduces file size",
+        "It avoids passwords"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Small changes keep history clear.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a container image?",
+      "code": null,
+      "topic": "Containers and automation",
+      "options": [
+        "A running process",
+        "A read-only template used to start containers",
+        "A cloud region",
+        "A Git branch"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Containers are started from images.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does continuous integration do on every push?",
+      "code": null,
+      "topic": "Containers and automation",
+      "options": [
+        "Builds and tests the change automatically",
+        "Deploys to all users instantly",
+        "Deletes old code",
+        "Rewrites history"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Quick feedback catches problems early.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these are safe release techniques? (select all that apply)",
+      "code": null,
+      "topic": "Containers and automation",
+      "options": [
+        "Canary releases",
+        "Feature flags",
+        "A tested rollback plan",
+        "Releasing untested code on Friday evening",
+        "Editing production by hand"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Gradual rollout and fast recovery reduce risk.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Where should secrets such as API keys be kept?",
+      "code": null,
+      "topic": "Cloud and operations",
+      "options": [
+        "In the Git repository",
+        "In the README",
+        "In a secrets manager or protected variables",
+        "In the Dockerfile"
+      ],
+      "correctIndex": 2,
+      "correctIndexes": [
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Committed secrets are easily leaked.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which cloud model runs your code while the provider manages the servers?",
+      "code": null,
+      "topic": "Cloud and operations",
+      "options": [
+        "IaaS",
+        "PaaS",
+        "SaaS",
+        "On-premises"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "PaaS trades some control for less operational work.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "Which Git command creates a new branch and switches to it? Give the subcommand and option only (for example: switch -c).",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "switch -c",
+        "checkout -b"
+      ],
+      "explanation": "git switch -c name or git checkout -b name both create and switch.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "Which HTTP path is commonly used for a health check endpoint? (one word with a slash)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "/health",
+        "/healthz"
+      ],
+      "explanation": "Platforms poll a health endpoint to see whether a service is running.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

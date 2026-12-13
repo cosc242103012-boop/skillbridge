@@ -1,0 +1,453 @@
+{
+  "slug": "machine-learning-ai",
+  "title": "Artificial Intelligence and Machine Learning",
+  "pathKey": "machine-learning-ai",
+  "category": "AI",
+  "summary": "Understand how machine learning works, train and evaluate real models in Python, and use AI responsibly.",
+  "overview": "Machine learning builds programs that learn patterns from data instead of following hand-written rules. This path explains the ideas behind it, shows how to train and honestly evaluate models with Python and scikit-learn, introduces neural networks and large language models, and treats fairness, privacy and safety as part of the work, not an afterthought.",
+  "objectives": [
+    "Decide whether a problem suits machine learning",
+    "Prepare data and split it correctly into training and test sets",
+    "Train regression and classification models",
+    "Evaluate models with the right metrics and spot overfitting",
+    "Explain how neural networks learn",
+    "Use pretrained models and language-model APIs safely",
+    "Identify bias, privacy and safety risks",
+    "Deliver a documented end-to-end machine learning project"
+  ],
+  "prerequisites": [
+    "Basic Python (variables, functions, lists)",
+    "Comfort with simple statistics such as averages and percentages"
+  ],
+  "difficulty": "INTERMEDIATE",
+  "estimatedHours": 12,
+  "coverImageUrl": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=900&q=70",
+  "badge": "New",
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: framing problems and preparing data, supervised learning and evaluation, neural networks and modern language models, then responsible AI and a complete project.",
+  "modules": [
+    {
+      "title": "Problems and Data",
+      "summary": "Frame the problem and prepare data the model can learn from.",
+      "lessons": [
+        {
+          "title": "What machine learning is and when to use it",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "**Artificial intelligence** is the broad aim of making computers do tasks that need intelligence. **Machine learning** is one way to do it: a model finds patterns in examples and applies them to new cases. It suits problems where rules are hard to write but examples are plentiful, such as spotting spam or predicting prices. It is a poor fit when a simple rule works, when you have little data, or when mistakes are very costly and unexplainable. The main types are **supervised** learning (examples have answers), **unsupervised** learning (find structure without answers) and **reinforcement** learning (learn from rewards).\n\n### In depth\nStart by asking what decision the model will support and how success will be measured. Many problems that look like machine learning are better solved by a rule, a query or a better form. Machine learning adds cost: data collection, training, monitoring and the risk of confident mistakes. Prefer the simplest approach that meets the need, and keep a way for a person to override the model when stakes are high.\n\n### Common mistakes\n- Choosing machine learning because it sounds impressive, not because the problem needs it.\n- Starting without a measurable definition of success.\n\n### Check yourself\n**Q:** When is a fixed rule better than machine learning?\n\n**A:** When the correct answer follows a known formula or rule, because a rule is exact, cheaper and easier to explain.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "For each task say whether machine learning is a good fit and why: calculating tax from a fixed formula, recognising handwritten digits, predicting house prices from past sales.",
+              "starterCode": null,
+              "solutionNote": "Tax is a fixed rule (no learning needed); digits and prices have many examples but no simple rule."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Data, features and the train/test split",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A model learns from **features** (the input columns) to predict a **label** (the answer). Good features and clean data matter more than a fancy algorithm. Split the data into a **training set** used to learn and a **test set** kept untouched until the end, so you can measure how the model performs on data it has never seen. Doing any learning or scaling on the whole dataset before splitting causes **data leakage** and gives results that are too good to be true.\n\n### In depth\nReal datasets contain missing values, duplicates and unusual entries, so data preparation often takes most of the project time. Convert text categories into numbers carefully, and fit any scaling only on the training data, then apply the same transformation to the test data. Use a fixed random seed so that others can reproduce your split. For time-ordered data, split by time (train on the past, test on the future) rather than randomly.\n\n### Common mistakes\n- Scaling or filling missing values using the whole dataset before splitting.\n- Randomly shuffling time-ordered data so the model sees the future.\n\n### Check yourself\n**Q:** Why split time-ordered data by time?\n\n**A:** A random split lets the model learn from the future to predict the past, which gives unrealistically good results.",
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Prepare data and split it",
+              "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"houses.csv\")\nX = df[[\"area_m2\", \"bedrooms\", \"age_years\"]]   # features\ny = df[\"price\"]                                 # label\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42)"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Explain in two sentences why you must not look at the test set while choosing features or tuning a model.",
+              "starterCode": null,
+              "solutionNote": "If you tune on the test set, it stops being a fair, unseen check of how the model will behave on new data."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Problems and Data: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is the label in supervised learning?",
+            "options": [
+              "The answer the model learns to predict",
+              "The name of the dataset",
+              "A column that is always empty"
+            ],
+            "correctIndex": 0,
+            "explanation": "Labels are the known answers in training examples."
+          },
+          {
+            "prompt": "Why keep a test set separate?",
+            "options": [
+              "To measure performance on data the model has not seen",
+              "To make training faster",
+              "To remove missing values"
+            ],
+            "correctIndex": 0,
+            "explanation": "An untouched test set gives an honest estimate."
+          },
+          {
+            "prompt": "What is data leakage?",
+            "options": [
+              "Information from outside the training data influencing the model",
+              "Losing data from a database",
+              "A slow internet connection"
+            ],
+            "correctIndex": 0,
+            "explanation": "Leakage makes results look better than they will be in real use."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Supervised Learning and Evaluation",
+      "summary": "Train models and judge them honestly.",
+      "lessons": [
+        {
+          "title": "Regression and classification",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**Regression** predicts a number, such as a price. **Classification** predicts a category, such as spam or not spam. Always begin with a simple **baseline** (for example, predict the average, or the most common class) and a simple model such as linear or logistic regression. A complex model must beat the baseline to be worth its cost. In scikit-learn every model follows the same pattern: create it, call `fit` on training data, then `predict` on new data.\n\n### In depth\nA baseline gives a number that any model must beat. For regression, predicting the average is a fair baseline; for classification, predicting the most common class is. Linear and logistic models are fast, easy to explain and often strong. Try tree-based models next when relationships are not straight lines. Compare models with the same split and the same metric, and change one thing at a time so that you know what helped.\n\n### Common mistakes\n- Reporting a model score without a baseline to compare it with.\n- Changing the data, model and metric together so nothing can be attributed.\n\n### Check yourself\n**Q:** Why start with a simple model?\n\n**A:** It sets a benchmark, is easy to understand and shows whether complexity is actually needed.",
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Train and use a model",
+              "code": "from sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\nprint(\"Average error:\", mean_absolute_error(y_test, predictions))"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Name a baseline for predicting house prices and a baseline for classifying emails as spam.",
+              "starterCode": null,
+              "solutionNote": "The mean price; and always predicting the more common class, for example \"not spam\"."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Evaluating models and overfitting",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Choose metrics that match the goal. For regression use **mean absolute error** (average size of the miss). For classification, **accuracy** can mislead when one class is rare: a model that always says \"no fraud\" is 99 percent accurate if only 1 percent of cases are fraud. Use **precision** (of the cases flagged, how many were right) and **recall** (of the real cases, how many were found). **Overfitting** means the model memorises the training data and fails on new data. Signs are a large gap between training and test scores. **Cross-validation** and simpler models help.\n\n### In depth\nPick the metric from the cost of each kind of error. In medical screening a missed case (low recall) may be worse than a false alarm; in spam filtering, blocking a real message (low precision) may be worse. Use cross-validation, which trains and tests on several different splits, to get a steadier estimate than a single split. Reduce overfitting with more data, simpler models, fewer features or regularisation, and always keep a final test set for one last honest check.\n\n### Common mistakes\n- Tuning the model repeatedly against the test set until it looks good.\n- Using accuracy alone on data with a rare class.\n\n### Check yourself\n**Q:** What does cross-validation provide?\n\n**A:** A more reliable performance estimate from several different train and test splits.",
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Precision and recall",
+              "code": "from sklearn.metrics import precision_score, recall_score\nprint(\"Precision:\", precision_score(y_test, predicted))\nprint(\"Recall:\", recall_score(y_test, predicted))"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "A fraud model finds 8 of the 10 real frauds but also flags 12 innocent transactions. Calculate its precision and recall.",
+              "starterCode": null,
+              "solutionNote": "Correct flags = 8. Precision = 8 / (8 + 12) = 40 percent. Recall = 8 / 10 = 80 percent."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Supervised Learning and Evaluation: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why can accuracy be misleading?",
+            "options": [
+              "A rare class can be ignored while accuracy stays high",
+              "Accuracy cannot be calculated",
+              "It only works for numbers"
+            ],
+            "correctIndex": 0,
+            "explanation": "Use precision and recall for imbalanced problems."
+          },
+          {
+            "prompt": "What does recall measure?",
+            "options": [
+              "The share of real cases the model found",
+              "The share of flagged cases that were correct",
+              "The training speed"
+            ],
+            "correctIndex": 0,
+            "explanation": "Recall is found / all real cases."
+          },
+          {
+            "prompt": "What is a sign of overfitting?",
+            "options": [
+              "Excellent training score but much worse test score",
+              "Equal low scores everywhere",
+              "A short training time"
+            ],
+            "correctIndex": 0,
+            "explanation": "The model memorised the training data."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Neural Networks and Language Models",
+      "summary": "How deep learning works and how to use modern models safely.",
+      "lessons": [
+        {
+          "title": "How neural networks learn",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A **neural network** is layers of simple units. Each unit multiplies its inputs by **weights**, adds them up and passes the result through an **activation function**. **Training** repeats three steps: make a prediction, measure the error with a **loss function**, and adjust the weights slightly to reduce it using **gradient descent** and **backpropagation**. One pass over all training data is an **epoch**. Networks need more data and computing power than simple models, and they are harder to explain, so use them when the simpler approaches are not good enough.\n\n### In depth\nThe learning rate controls how big each weight adjustment is: too large and training jumps around, too small and it is slow. Networks are usually trained in small batches of examples for speed. Watch the loss on both training and validation data; if validation loss rises while training loss falls, the network is overfitting. Techniques such as dropout, early stopping and more data help. Specialised designs exist for images (convolutional networks) and for text (transformers).\n\n### Common mistakes\n- Training for many epochs without watching validation loss.\n- Assuming a bigger network is always better.\n\n### Check yourself\n**Q:** What does the learning rate control?\n\n**A:** How large a step the weights take at each update during training.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Explain in your own words what a loss function is and why training tries to make it smaller.",
+              "starterCode": null,
+              "solutionNote": "The loss is a number showing how wrong the predictions are; a smaller loss means better predictions."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Using pretrained and language models",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Most real projects reuse **pretrained models** rather than training from scratch. A **large language model** (LLM) predicts likely next text from patterns learned on huge amounts of writing. It can draft, summarise and answer questions, but it can also state false things confidently (**hallucination**), reflect biases in its training data and be tricked by malicious text (**prompt injection**). Good practice: give clear instructions and context, ask for sources you can check, keep a human responsible for important decisions, never send private data to a service you have not vetted, and test outputs on real examples before relying on them.\n\n### In depth\nTreat a model as a component with known weaknesses. Write clear prompts that state the task, the audience and the format, and give examples when needed. Test with a fixed set of realistic and tricky inputs and re-run it when you change the prompt or the model. Never place secrets or personal data in prompts unless the service is approved for that data. Treat text from users or documents as untrusted, since it can contain instructions that try to change the model's behaviour.\n\n### Common mistakes\n- Copying a model's output into an important document without checking facts.\n- Letting a model act on untrusted text with access to sensitive tools or data.\n\n### Check yourself\n**Q:** What is prompt injection?\n\n**A:** Untrusted text containing instructions that try to make the model ignore its intended task.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Write a safe checklist of five rules for a team using a language model to draft replies to customers.",
+              "starterCode": null,
+              "solutionNote": "Consider review by a person, no private data in prompts, testing on examples, logging mistakes and a clear way to escalate."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Neural Networks and Language Models: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is one pass over all the training data called?",
+            "options": [
+              "An epoch",
+              "A feature",
+              "A label"
+            ],
+            "correctIndex": 0,
+            "explanation": "Training usually runs for many epochs."
+          },
+          {
+            "prompt": "What is a hallucination in a language model?",
+            "options": [
+              "A confident statement that is not true",
+              "A slow response",
+              "A very short answer"
+            ],
+            "correctIndex": 0,
+            "explanation": "Outputs must be checked, especially for facts."
+          },
+          {
+            "prompt": "Why reuse a pretrained model?",
+            "options": [
+              "It saves data, time and computing cost",
+              "It is always more accurate",
+              "It needs no testing"
+            ],
+            "correctIndex": 0,
+            "explanation": "You still must evaluate it on your own task."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Responsible AI and Delivery",
+      "summary": "Build systems that are fair, safe and maintainable.",
+      "lessons": [
+        {
+          "title": "Bias, privacy and safety",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "A model learns the patterns in its data, including unfair ones. If past hiring data favoured one group, a model trained on it may do the same. Check performance **for each group**, not only overall. Collect only the data you need, protect it, and respect privacy law and consent. Consider what happens when the model is wrong, who is harmed and how people can challenge a decision. For high-impact uses such as hiring, lending or health, keep a qualified human in the loop and document the model's purpose, data and limits.\n\n### In depth\nFairness has several definitions that can conflict, so decide with stakeholders which matter for the use case and measure them. Document where the data came from, who is missing from it and what the model should not be used for. Give people a way to appeal automated decisions. Keep personal data to the minimum needed, remove it when it is no longer necessary and follow the privacy rules that apply where your users live.\n\n### Common mistakes\n- Reporting only the overall score and never looking at groups.\n- Collecting personal data because it might be useful later.\n\n### Check yourself\n**Q:** Why document a model's purpose and limits?\n\n**A:** So that others use it appropriately and understand when its results should not be trusted.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "A loan model has 90 percent accuracy overall but only 70 percent for one group of applicants. Describe two actions you would take.",
+              "starterCode": null,
+              "solutionNote": "Investigate the data and features for that group, improve or re-balance them, and keep a person reviewing decisions until fixed."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Delivering a machine learning project",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A useful project is more than a model. Define the goal and success measure first. Keep the code reproducible: fixed random seeds, recorded library versions and saved data-cleaning steps. Compare against a baseline and report honest test results with their limits. When deploying, wrap the saved model in a small service with input validation, log predictions and monitor for **drift**, which is when real-world data changes and accuracy slowly falls. Plan how and when to retrain.\n\n### In depth\nReproducibility makes results trustworthy: record the data version, code version, library versions and random seeds. After deployment, compare live inputs with the training data to detect drift and log predictions so that you can investigate mistakes. Keep the previous model available for rollback. Write a short model card describing the purpose, data, metrics, known limits and the person or team responsible.\n\n### Common mistakes\n- Saving a model without noting the library versions needed to load it.\n- Deploying with no monitoring and no plan to retrain.\n\n### Check yourself\n**Q:** What should you monitor after deployment?\n\n**A:** Input data changes, prediction quality, errors and delays, and fairness across groups.",
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Save and reuse a trained model",
+              "code": "import joblib\njoblib.dump(model, \"price_model.joblib\")\nloaded = joblib.load(\"price_model.joblib\")\nprint(loaded.predict(X_test[:1]))"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "List four things you would monitor after deploying a model and one action for each.",
+              "starterCode": null,
+              "solutionNote": "Input data ranges, prediction quality, errors or timeouts, and fairness by group; investigate, retrain, fix or roll back."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Responsible AI and Delivery: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is model drift?",
+            "options": [
+              "Real-world data changes so the model slowly gets worse",
+              "The model file moves folders",
+              "Training takes longer"
+            ],
+            "correctIndex": 0,
+            "explanation": "Monitoring detects drift early."
+          },
+          {
+            "prompt": "Why check results for each group?",
+            "options": [
+              "Overall accuracy can hide unfair errors for one group",
+              "It makes the model faster",
+              "It is required to save the model"
+            ],
+            "correctIndex": 0,
+            "explanation": "Group-level checks reveal bias."
+          },
+          {
+            "prompt": "What should come first in a project?",
+            "options": [
+              "A clear goal and success measure",
+              "The most complex algorithm",
+              "A large server"
+            ],
+            "correctIndex": 0,
+            "explanation": "The goal decides data, model and metrics."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Artificial Intelligence and Machine Learning: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "Which problem is a classification task?",
+        "options": [
+          "Deciding whether an email is spam",
+          "Predicting tomorrow's temperature in degrees",
+          "Estimating a house price"
+        ],
+        "correctIndex": 0,
+        "explanation": "Classification predicts a category."
+      },
+      {
+        "prompt": "Why is a test set kept untouched?",
+        "options": [
+          "To give an honest estimate on unseen data",
+          "To speed up training",
+          "To store extra features"
+        ],
+        "correctIndex": 0,
+        "explanation": "It shows how the model will behave in real use."
+      },
+      {
+        "prompt": "A model always predicts \"no fraud\" and is 99 percent accurate. What is the main problem?",
+        "options": [
+          "Fraud is rare, so accuracy hides that it finds no fraud",
+          "Accuracy cannot be above 90 percent",
+          "The model is too complex"
+        ],
+        "correctIndex": 0,
+        "explanation": "Precision and recall expose this."
+      },
+      {
+        "prompt": "What is overfitting?",
+        "options": [
+          "Memorising training data and performing worse on new data",
+          "Training on too little RAM",
+          "Using too many test examples"
+        ],
+        "correctIndex": 0,
+        "explanation": "A big train-test gap is the warning sign."
+      },
+      {
+        "prompt": "What is a sensible way to use a language model for important decisions?",
+        "options": [
+          "Verify its output and keep a responsible person involved",
+          "Trust it because it sounds confident",
+          "Send it all private customer data"
+        ],
+        "correctIndex": 0,
+        "explanation": "Models can be wrong or biased."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Predict and evaluate",
+      "brief": "Train a regression or classification model on a small public dataset and report a baseline, the model's test score and one limitation.",
+      "deliverables": [
+        "Notebook or script that runs from top to bottom",
+        "Baseline versus model comparison",
+        "Two or three sentences on limits"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "End-to-end machine learning project",
+      "brief": "Choose a problem, find or build a dataset of at least 500 rows, prepare the data without leakage, compare at least two models with a baseline, check results for different groups where relevant, and package the best model with a short usage guide.",
+      "deliverables": [
+        "Problem statement and success measure",
+        "Reproducible code and a README",
+        "Evaluation with appropriate metrics and an honest limitations section",
+        "A saved model with a small example of using it",
+        "A short note on fairness, privacy and monitoring"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "kind": "docs"
+    },
+    {
+      "title": "Kaggle Learn: Intro to Machine Learning",
+      "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+      "kind": "docs"
+    },
+    {
+      "title": "Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "kind": "docs"
+    }
+  ]
+}

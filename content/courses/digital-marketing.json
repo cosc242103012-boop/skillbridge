@@ -1,0 +1,441 @@
+{
+  "slug": "digital-marketing",
+  "title": "Digital Marketing",
+  "pathKey": "digital-marketing",
+  "category": "Marketing",
+  "summary": "Grow brands with proven, measurable strategies.",
+  "overview": "Digital marketing is how organisations find, attract and keep customers online. This path teaches the main channels (search, content, social, email and ads) and, just as important, how to set goals and measure whether your work is actually working.",
+  "objectives": [
+    "Explain the customer journey and the marketing funnel",
+    "Set SMART goals and choose the right metrics",
+    "Apply basic SEO and plan content",
+    "Plan social media and email campaigns",
+    "Understand paid advertising and budgets",
+    "Read analytics and report results"
+  ],
+  "prerequisites": [
+    "No marketing experience required",
+    "Access to a free analytics account is helpful"
+  ],
+  "difficulty": "BEGINNER",
+  "estimatedHours": 8,
+  "coverImageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70",
+  "badge": "Popular",
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: marketing fundamentals and strategy, search and content marketing, social media and email, then paid ads, analytics and a campaign project.",
+  "modules": [
+    {
+      "title": "Marketing Fundamentals and Strategy",
+      "summary": "Customers, goals and the funnel.",
+      "lessons": [
+        {
+          "title": "The customer journey and marketing funnel",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "People move through stages: **awareness** (they learn you exist), **consideration** (they compare options), **decision** (they buy or sign up) and **loyalty** (they return and recommend). Different channels and messages suit each stage. Start with your **audience**: who they are, what problem they have and where they spend time online. A clear **value proposition** says what you offer, to whom, and why it is better.\n\n### In depth\nThe journey runs from **awareness** (they discover you), through **consideration** (they compare options) and **decision** (they choose), to **retention** and **advocacy**. Match content to the stage: educational posts for awareness, comparisons and case studies for consideration, offers and clear next steps for decision, helpful emails for retention. Measure each stage so you know where people drop out.\n\n### Common mistakes\n- Pushing a hard sell to people who have only just discovered you.\n- Ignoring existing customers, who are cheaper to keep than new ones are to win.\n\n### Check yourself\n**Q:** Which type of content suits the awareness stage?\n\n**A:** Educational or entertaining content that helps people find you, such as guides, videos and social posts.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Choose a small business you know. Write its target audience, the problem it solves and a one-sentence value proposition.",
+              "starterCode": null,
+              "solutionNote": "Use this pattern: \"We help [audience] to [outcome] by [how].\""
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Goals, metrics and KPIs",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Set **SMART** goals: Specific, Measurable, Achievable, Relevant, Time-bound. For example: \"Increase newsletter signups by 20 percent in three months.\" A **KPI** (key performance indicator) tracks progress, such as conversion rate (visitors who take the action divided by all visitors), cost per acquisition and return on ad spend. Choose a few metrics that match your goal and ignore vanity numbers such as raw follower counts.\n\n### In depth\nSet SMART goals (specific, measurable, achievable, relevant, time-bound) such as 'increase newsletter sign-ups by 20% in 90 days'. A **KPI** is a metric that shows progress toward a goal. Distinguish vanity metrics (followers, impressions) from actionable ones (conversion rate, cost per acquisition, return on ad spend). Conversion rate is conversions divided by visitors. Always compare against a baseline.\n\n### Common mistakes\n- Reporting likes and followers as success without business results.\n- Setting goals with no deadline or number.\n\n### Check yourself\n**Q:** How do you calculate conversion rate?\n\n**A:** Number of conversions divided by number of visitors (or sessions), usually shown as a percentage.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "A SMART goal and its KPI",
+              "code": "Goal: Increase newsletter signups from 200 to 240 per month (+20%) by 30 June.\nKPI: Signup conversion rate = signups / landing page visitors.\nToday: 200 / 5,000 = 4.0%.  Target: 240 / 5,000 = 4.8%."
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write two SMART goals for a campaign and name one KPI for each.",
+              "starterCode": null,
+              "solutionNote": "Include a number and a deadline in each goal."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Marketing Fundamentals and Strategy: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which stage comes first in the marketing funnel?",
+            "options": [
+              "Awareness",
+              "Decision",
+              "Loyalty"
+            ],
+            "correctIndex": 0,
+            "explanation": "People must first know you exist."
+          },
+          {
+            "prompt": "What does the S in SMART stand for?",
+            "options": [
+              "Specific",
+              "Silent",
+              "Simple"
+            ],
+            "correctIndex": 0,
+            "explanation": "Goals need to be specific."
+          },
+          {
+            "prompt": "If 40 of 1000 visitors sign up, what is the conversion rate?",
+            "options": [
+              "4%",
+              "40%",
+              "0.4%"
+            ],
+            "correctIndex": 0,
+            "explanation": "40 divided by 1000 is 0.04, or 4 percent."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Search and Content Marketing",
+      "summary": "Be found by the people who are searching and give them value.",
+      "lessons": [
+        {
+          "title": "SEO basics",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "**SEO** (search engine optimisation) helps pages appear in search results without paying for each click. Start with **keyword research**: find the words your audience types and the intent behind them. On each page, use the keyword naturally in the title, the main heading and the first paragraph, write a clear meta description, use descriptive URLs and image alt text, and make the page fast and mobile friendly. **Backlinks** (links from trusted sites) build authority over time.\n\n### In depth\nSearch engines rank pages that best satisfy a query. Work on three areas: **content** (answer the question people search for, using their words), **technical** (fast, mobile-friendly, crawlable pages with clean URLs and a sitemap) and **authority** (quality links from other sites). Each page needs one clear topic, a descriptive title tag (about 60 characters), a meta description and headings. Results take weeks to months.\n\n### Common mistakes\n- Stuffing keywords unnaturally.\n- Expecting overnight results or buying low-quality links.\n\n### Check yourself\n**Q:** What does a page's title tag mainly influence?\n\n**A:** How the page appears in search results and how search engines understand its topic.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "Search result example",
+              "code": "Title (under 60 characters): Learn Python Online: Free Beginner Roadmap\nURL: example.com/learn-python\nMeta description (under 160): Follow a step-by-step Python roadmap with exercises and projects. Start free today."
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Choose one topic and write a page title (under 60 characters), a meta description (under 160 characters) and a heading structure for an article about it.",
+              "starterCode": null,
+              "solutionNote": "Put the main keyword near the start of the title and describe the benefit in the meta description."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Content marketing",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Content marketing attracts people by being useful: blog posts, guides, videos and tools that answer real questions. Plan with a **content calendar**: topics, format, channel, owner and date. Match each piece to a funnel stage, include one clear **call to action** (CTA) such as \"Download the checklist\", and reuse content across channels. Quality and consistency beat volume.\n\n### In depth\nContent marketing builds trust by helping first and selling second. Start from audience questions, plan a calendar, and publish consistently in formats your audience uses (articles, video, newsletters). Each piece should have a purpose, a clear call to action and a way to measure results. Reuse one idea in many formats and update older posts that still perform.\n\n### Common mistakes\n- Publishing without a goal or a call to action.\n- Posting randomly with no consistency.\n\n### Check yourself\n**Q:** What should every piece of content have besides useful information?\n\n**A:** A clear purpose and a call to action, plus a way to measure its results.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Create a four-week content calendar with one piece per week and a call to action for each.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Search and Content Marketing: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is search intent?",
+            "options": [
+              "The reason behind a searcher's query",
+              "The number of searches",
+              "The page color"
+            ],
+            "correctIndex": 0,
+            "explanation": "Match your content to what the searcher wants to do."
+          },
+          {
+            "prompt": "What is a CTA?",
+            "options": [
+              "A clear instruction for the next step, such as Download now",
+              "A cost to advertise",
+              "A tracking code"
+            ],
+            "correctIndex": 0,
+            "explanation": "Every piece should guide the reader."
+          },
+          {
+            "prompt": "What is a content calendar for?",
+            "options": [
+              "Planning and scheduling content consistently",
+              "Storing passwords",
+              "Designing logos"
+            ],
+            "correctIndex": 0,
+            "explanation": "Planning keeps publishing consistent."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Social Media and Email",
+      "summary": "Build an audience and keep in touch.",
+      "lessons": [
+        {
+          "title": "Social media strategy",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Do not try to be everywhere. Choose one or two platforms where your audience is active. Decide the purpose (awareness, community, support), mix content types (educational, behind the scenes, promotional) and keep a rule of thumb that most posts give value and only some ask for a sale. Post consistently, reply to comments, and review which posts perform best using each platform's insights.\n\n### In depth\nChoose platforms where your audience already is, and do a few well rather than all poorly. Define the purpose of each (awareness, community, support), mix content types (educate, entertain, inspire, promote) and engage in conversation rather than only broadcasting. Track engagement rate, reach, clicks and follower growth, and test posting times and formats. Respond to comments and complaints quickly and politely.\n\n### Common mistakes\n- Posting on every platform with the same content.\n- Only promoting products, never helping or entertaining.\n\n### Check yourself\n**Q:** Why not copy the same post to every platform?\n\n**A:** Each platform has different audiences, formats and norms, so content should be adapted.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Plan one week of posts for one platform: topic, format and goal for each post.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Email marketing",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Email is a channel you own. Build a list with permission: use a signup form with a clear promise and follow privacy rules such as consent and an easy unsubscribe link. **Segment** your list so messages fit the reader. Write a strong subject line, one main message and one CTA. Measure **open rate**, **click-through rate** and **unsubscribe rate**, and test one change at a time with an **A/B test**.\n\n### In depth\nEmail is permission-based: collect consent, state what subscribers will receive and make unsubscribing easy; laws such as GDPR and CAN-SPAM require it. Segment lists by interest or behaviour, write a subject line that is honest and specific, and use one clear call to action. Track open rate, click-through rate, conversions and unsubscribes. Send a welcome sequence, then valuable content regularly.\n\n### Common mistakes\n- Buying email lists.\n- Sending identical messages to everyone.\n\n### Check yourself\n**Q:** What is segmentation?\n\n**A:** Dividing your audience into groups so each receives more relevant messages.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "Welcome email example",
+              "code": "Subject A: Welcome! Your free study planner is inside\nSubject B: Your study planner is ready\nBody: Hi Sara, thanks for joining. Here is the planner: [Download the planner]\nNext week we will send three tips for building a study habit.\nFooter: Unsubscribe | Privacy policy"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a welcome email with a subject line, a short body and one call to action. Write two alternative subject lines to A/B test.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Social Media and Email: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why segment an email list?",
+            "options": [
+              "So messages are more relevant to each group",
+              "To send fewer emails by law",
+              "To hide subscribers"
+            ],
+            "correctIndex": 0,
+            "explanation": "Relevance improves engagement."
+          },
+          {
+            "prompt": "What must every marketing email include?",
+            "options": [
+              "An easy way to unsubscribe",
+              "A long attachment",
+              "A hidden link"
+            ],
+            "correctIndex": 0,
+            "explanation": "It is both courteous and required in many regions."
+          },
+          {
+            "prompt": "What is an A/B test?",
+            "options": [
+              "Comparing two versions to see which performs better",
+              "Sending to two countries",
+              "A type of spam filter"
+            ],
+            "correctIndex": 0,
+            "explanation": "Change one thing and measure the difference."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paid Ads, Analytics and Campaigns",
+      "summary": "Spend wisely, measure honestly and run a campaign end to end.",
+      "lessons": [
+        {
+          "title": "Paid advertising basics",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Paid ads reach people quickly. In **search ads** you bid on keywords; in **social ads** you target audiences by interest and behaviour. Common pricing models are CPC (cost per click) and CPM (cost per thousand views). Start small, write a clear ad that matches the landing page, send people to a page with one goal, and track conversions. Stop ads that do not meet your target cost and put more into those that do.\n\n### In depth\nPaid ads buy attention quickly. Define the goal and audience, write a message that matches the audience's need and send them to a landing page that continues that message with one clear action. Budgets are managed with bids and daily limits; key metrics are CTR (clicks divided by impressions), CPC (cost per click), CPA (cost per acquisition) and ROAS (revenue divided by ad spend). Test variations one change at a time and stop what does not work.\n\n### Common mistakes\n- Sending all ad traffic to the homepage.\n- Changing many things at once, so you cannot tell what worked.\n\n### Check yourself\n**Q:** What does ROAS measure?\n\n**A:** Revenue earned for each unit of money spent on advertising.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Write two versions of a short ad (headline and description) for the same offer and name the audience and the landing page for each.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Analytics and reporting",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "**Analytics** tools show where visitors come from, what they do and where they leave. Use UTM tags on links to see which campaign brought each visit. Look at traffic sources, conversion rate and cost per acquisition, compare with your goal, and write down what you will change next. A good report is short: goal, result, what worked, what did not and next steps.\n\n### In depth\nAnalytics turns data into decisions. Tag campaigns with UTM parameters so traffic sources are identified, define conversions (goals or events) and build a simple dashboard with the metrics that matter. Look for trends and segments, not single numbers; correlation does not prove cause, so use experiments (A/B tests) with enough traffic. A good report states what happened, why it likely happened and what to do next.\n\n### Common mistakes\n- Reporting numbers without recommendations.\n- Ending an A/B test after a few visitors.\n\n### Check yourself\n**Q:** What is the purpose of UTM parameters?\n\n**A:** To label links so analytics can show which campaign, source and medium brought each visit.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "Tagging a link with UTM parameters",
+              "code": "https://example.com/python?utm_source=newsletter&utm_medium=email&utm_campaign=spring_launch\n\nsource   = where the visit came from\nmedium   = the type of channel\ncampaign = the name of the campaign"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a half-page report for a pretend campaign: goal, three metrics with numbers, one lesson and one next action.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Paid Ads, Analytics and Campaigns: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does CPC mean?",
+            "options": [
+              "Cost per click",
+              "Customer per conversion",
+              "Content per channel"
+            ],
+            "correctIndex": 0,
+            "explanation": "You pay each time someone clicks."
+          },
+          {
+            "prompt": "What are UTM tags used for?",
+            "options": [
+              "Identifying which campaign a visit came from",
+              "Encrypting links",
+              "Making links shorter"
+            ],
+            "correctIndex": 0,
+            "explanation": "They add campaign information to analytics."
+          },
+          {
+            "prompt": "What should a campaign report always compare results with?",
+            "options": [
+              "The goal that was set at the start",
+              "Last year's weather",
+              "A competitor's logo"
+            ],
+            "correctIndex": 0,
+            "explanation": "Results only mean something against the goal."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Digital Marketing: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "What does SEO stand for?",
+        "options": [
+          "Search engine optimisation",
+          "Social engagement option",
+          "Site email order"
+        ],
+        "correctIndex": 0,
+        "explanation": "SEO improves visibility in search."
+      },
+      {
+        "prompt": "Which metric shows the share of visitors who complete an action?",
+        "options": [
+          "Conversion rate",
+          "Page count",
+          "Font size"
+        ],
+        "correctIndex": 0,
+        "explanation": "Conversion rate divides actions by visitors."
+      },
+      {
+        "prompt": "What is a value proposition?",
+        "options": [
+          "A clear statement of what you offer, to whom and why it is better",
+          "A price list",
+          "A logo"
+        ],
+        "correctIndex": 0,
+        "explanation": "It explains why customers should choose you."
+      },
+      {
+        "prompt": "Why test one change at a time in an A/B test?",
+        "options": [
+          "So you know what caused the difference",
+          "To save money",
+          "It is easier to code"
+        ],
+        "correctIndex": 0,
+        "explanation": "Single changes give clear results."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Social and email plan",
+      "brief": "Create a one-month plan for a small business with one social platform, four emails and clear goals and metrics.",
+      "deliverables": [
+        "Audience and value proposition",
+        "A content calendar for the month",
+        "Metrics and a simple tracking sheet"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Full campaign plan and report",
+      "brief": "Plan a three-month digital marketing campaign for a real or imagined business covering SEO, content, social, email and a small paid-ad test, then write a results report using sample numbers.",
+      "deliverables": [
+        "A SMART goal and KPIs",
+        "An audience profile and customer journey map",
+        "A multi-channel plan with a budget",
+        "Two sample ads and one email",
+        "A short analytics report with next steps"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "Google Skillshop",
+      "url": "https://skillshop.withgoogle.com/",
+      "kind": "docs"
+    },
+    {
+      "title": "HubSpot Academy",
+      "url": "https://academy.hubspot.com/",
+      "kind": "docs"
+    },
+    {
+      "title": "Google SEO starter guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "kind": "docs"
+    }
+  ]
+}

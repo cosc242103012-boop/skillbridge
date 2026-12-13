@@ -1,0 +1,465 @@
+{
+  "slug": "backend-development",
+  "title": "Backend Development",
+  "pathKey": "backend-development",
+  "category": "Development",
+  "summary": "Design APIs, services and secure server-side logic.",
+  "overview": "Backend developers build the part of an application users never see: the API, the business rules, the data storage and the security. This path uses Node.js, Express and PostgreSQL to build a real, secure API.",
+  "objectives": [
+    "Explain what happens between a request and a response",
+    "Build routes and middleware with Express",
+    "Design RESTful APIs with validation and clear errors",
+    "Implement authentication and role-based authorization safely",
+    "Use a relational database from code",
+    "Test and deploy an API"
+  ],
+  "prerequisites": [
+    "JavaScript fundamentals",
+    "Basic SQL knowledge helps"
+  ],
+  "difficulty": "INTERMEDIATE",
+  "estimatedHours": 16,
+  "coverImageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=70",
+  "badge": null,
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: servers and Express, REST API design and validation, authentication and security, then databases, testing and deployment.",
+  "modules": [
+    {
+      "title": "Servers and Express",
+      "summary": "How requests flow through a server and how Express organises them.",
+      "lessons": [
+        {
+          "title": "The request and response cycle",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A server listens on a port and turns each **request** (method, URL, headers, body) into a **response** (status code, headers, body). Express routes requests by method and path and runs **middleware** functions in order. Each middleware can read the request, change it, end the response or call `next()`.\n\n### In depth\nA request has a method, URL, headers and optionally a body; the response has a status code, headers and a body. In Express a handler receives `(req, res)` and middleware can call `next()` to pass control on. Order matters: parse the body before handlers that read it and register error-handling middleware last. Always end the cycle by sending exactly one response, because sending twice raises an error.\n\n### Common mistakes\n- Forgetting to call `next()` or send a response, leaving the request hanging.\n- Registering routes before the JSON body parser.\n\n### Check yourself\n**Q:** What happens if a handler never sends a response?\n\n**A:** The client waits until it times out.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Routes and middleware",
+              "code": "import express from \"express\";\nconst app = express();\n\napp.use(express.json());\napp.use((req, res, next) => {\n  console.log(req.method, req.url);\n  next();\n});\n\napp.get(\"/api/health\", (req, res) => res.json({ status: \"ok\" }));\n\napp.listen(4000);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Add a middleware that measures how long each request takes and logs it with the route.",
+              "starterCode": null,
+              "solutionNote": "Record Date.now() at the start and listen for the response's finish event to log the difference."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Project structure and configuration",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Separate routes, business logic and data access so each can change independently. Read configuration from **environment variables** and validate them when the app starts, so a missing secret stops the server immediately instead of failing later. Never commit secrets.\n\n### In depth\nSeparate concerns: routes (HTTP), services (business rules) and repositories (database access). This keeps rules testable without a web server or database. Read configuration from environment variables, validate it at start-up and fail fast with a clear message if something is missing. Never commit secrets; provide an `.env.example`. Log useful events with levels and never log passwords or tokens.\n\n### Common mistakes\n- Mixing SQL, business rules and HTTP code in one function.\n- Reading `process.env` all over the code instead of one validated config module.\n\n### Check yourself\n**Q:** Why validate environment variables at start-up?\n\n**A:** A missing or wrong setting is found immediately with a clear error, instead of failing later in the middle of a request.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Validated configuration",
+              "code": "const required = [\"DATABASE_URL\", \"SESSION_SECRET\"];\nfor (const key of required) {\n  if (!process.env[key]) {\n    console.error(`Missing environment variable: ${key}`);\n    process.exit(1);\n  }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a config module that reads PORT (default 4000) and DATABASE_URL and fails fast when DATABASE_URL is missing.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Servers and Express: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does middleware do in Express?",
+            "options": [
+              "Runs between the request and the final handler and can call next()",
+              "Stores data in the database",
+              "Renders HTML only"
+            ],
+            "correctIndex": 0,
+            "explanation": "Middleware forms a pipeline."
+          },
+          {
+            "prompt": "Where should secrets be stored?",
+            "options": [
+              "In source code",
+              "In environment variables",
+              "In the README"
+            ],
+            "correctIndex": 1,
+            "explanation": "Keep secrets out of the repository."
+          },
+          {
+            "prompt": "Why validate configuration at startup?",
+            "options": [
+              "To fail fast if something important is missing",
+              "To speed up requests",
+              "To hide errors"
+            ],
+            "correctIndex": 0,
+            "explanation": "Early failure is easier to diagnose."
+          }
+        ]
+      }
+    },
+    {
+      "title": "REST API Design and Validation",
+      "summary": "Resources, methods, status codes and validating every input.",
+      "lessons": [
+        {
+          "title": "Designing RESTful endpoints",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Name endpoints after **resources** (nouns): `/courses` and `/courses/42`. Use GET to read, POST to create, PUT or PATCH to update and DELETE to remove. Return meaningful status codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict. Return errors as JSON in one consistent shape.\n\n### In depth\nName collections with plural nouns (`/courses`), identify one item by id (`/courses/42`), and use methods for actions: GET reads, POST creates, PUT replaces, PATCH changes part, DELETE removes. GET must never change data. Return suitable status codes and a consistent error format. Paginate lists (`?page=2&pageSize=20`), allow filtering and sorting through query parameters, and version breaking changes (`/api/v2`).\n\n### Common mistakes\n- Using GET for actions that change data.\n- Returning thousands of records without pagination.\n\n### Check yourself\n**Q:** Which method should update only some fields of a resource?\n\n**A:** `PATCH`.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "A consistent error shape",
+              "code": "function notFound(res, what) {\n  return res.status(404).json({ error: `${what} not found` });\n}\n\napp.get(\"/api/courses/:id\", async (req, res) => {\n  const course = await findCourse(req.params.id);\n  if (!course) return notFound(res, \"Course\");\n  res.json(course);\n});"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Design the endpoints for a library API: books, members and loans. List the method, path and status codes for each.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Validating input",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Never trust data from the client. Validate type, length, format and allowed values on the server, and return a 400 with field-level messages. A schema library such as Zod makes this short and keeps rules in one place. Reject unknown fields so clients cannot set values you did not expect.\n\n### In depth\nTreat all input as untrusted: body, query string, headers and URL parameters. Define a schema (for example with zod) that states types, lengths and allowed values, parse input with it, and reject with 400 and per-field messages. Validate on the server even if the frontend does too. Also limit body size, normalise values (trim, lower-case emails) and never pass raw input into SQL, shell commands or file paths.\n\n### Common mistakes\n- Trusting `req.body` fields without checking their type.\n- Returning detailed internal error text to the client.\n\n### Check yourself\n**Q:** What status code fits a request that fails validation?\n\n**A:** 400 Bad Request (or 422 Unprocessable Entity), with details about which fields are wrong.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Schema validation with Zod",
+              "code": "import { z } from \"zod\";\n\nconst createCourse = z.object({\n  title: z.string().trim().min(3).max(120),\n  level: z.enum([\"BEGINNER\", \"INTERMEDIATE\", \"ADVANCED\"]),\n}).strict();\n\napp.post(\"/api/courses\", (req, res) => {\n  const result = createCourse.safeParse(req.body);\n  if (!result.success) return res.status(400).json({ error: \"Invalid data\", fields: result.error.flatten().fieldErrors });\n  res.status(201).json(result.data);\n});"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Add validation to a signup route: email format, password length of at least 8, and a name of 2 to 100 characters.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "REST API Design and Validation: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which status code means a resource was created?",
+            "options": [
+              "200",
+              "201",
+              "204"
+            ],
+            "correctIndex": 1,
+            "explanation": "201 Created is the standard response to a successful POST."
+          },
+          {
+            "prompt": "Why validate on the server even if the form validates?",
+            "options": [
+              "Anyone can send requests without using your form",
+              "Servers are stricter",
+              "It is optional"
+            ],
+            "correctIndex": 0,
+            "explanation": "Server validation protects your data."
+          },
+          {
+            "prompt": "Which is a good REST path?",
+            "options": [
+              "/getCourses",
+              "/courses",
+              "/doCourseListing"
+            ],
+            "correctIndex": 1,
+            "explanation": "Use nouns and let the HTTP method express the action."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication and Security",
+      "summary": "Hash passwords, manage sessions and enforce roles.",
+      "lessons": [
+        {
+          "title": "Passwords and sessions",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Store only **salted hashes** made with a slow algorithm (scrypt, bcrypt or argon2). On login, compare the password with the hash, then create a **session**: a long random token. Store only a hash of the token on the server and send the token in an `httpOnly`, `SameSite` cookie so page scripts cannot read it. Return the same error for a wrong password and an unknown email.\n\n### In depth\nStore only salted hashes made with a slow algorithm (argon2, bcrypt or scrypt). On login, compare in constant time, give the same generic message for wrong email or wrong password, and slow repeated attempts with rate limiting or lockout. Keep users signed in with a random session id in an `HttpOnly`, `Secure`, `SameSite` cookie, store only its hash on the server, and give sessions an expiry. Sign out must delete the server-side session.\n\n### Common mistakes\n- Telling attackers whether the email exists.\n- Storing session tokens in `localStorage`, where scripts can read them.\n\n### Check yourself\n**Q:** Why use a generic message such as 'Invalid email or password'?\n\n**A:** So attackers cannot learn which emails have accounts.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Hashing with Node's scrypt",
+              "code": "import { randomBytes, scryptSync, timingSafeEqual } from \"node:crypto\";\n\nexport function hashPassword(password) {\n  const salt = randomBytes(16);\n  const key = scryptSync(password, salt, 64);\n  return `${salt.toString(\"hex\")}:${key.toString(\"hex\")}`;\n}\n\nexport function verifyPassword(password, stored) {\n  const [saltHex, keyHex] = stored.split(\":\");\n  const key = scryptSync(password, Buffer.from(saltHex, \"hex\"), 64);\n  return timingSafeEqual(key, Buffer.from(keyHex, \"hex\"));\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a login route that returns the same message for a wrong password and an unknown email.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Authorization and common attacks",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**Authorization** answers \"what may this user do?\" Check the role and ownership on the server for every protected route, for example that an employer can only see their own applicants. Defend against common attacks: use parameterized queries to stop SQL injection, rate-limit login attempts, and restrict cross-origin requests with CORS and an origin check.\n\n### In depth\nAuthorization checks *every* request: is this user allowed to read or change *this* record? Scope database queries by owner (`WHERE id = ? AND user_id = ?`) to prevent insecure direct object references (IDOR). Defend against injection with parameterised queries, against XSS by escaping output and setting a Content-Security-Policy, and against CSRF with `SameSite` cookies and origin checks. Add security headers (helmet), rate limiting and dependency updates.\n\n### Common mistakes\n- Checking only whether the user is logged in, not whether the record belongs to them.\n- Building SQL by concatenating strings.\n\n### Check yourself\n**Q:** What is an IDOR vulnerability?\n\n**A:** Letting a user access another user's record just by changing an id, because ownership was not checked.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Role check middleware",
+              "code": "export const requireRole = (...roles) => (req, res, next) => {\n  if (!req.user) return res.status(401).json({ error: \"Please log in.\" });\n  if (!roles.includes(req.user.role)) return res.status(403).json({ error: \"Not allowed.\" });\n  next();\n};\n\napp.get(\"/api/admin/users\", requireRole(\"ADMIN\"), listUsers);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a query that fetches an application only if it belongs to the logged-in employer's own listing.",
+              "starterCode": null,
+              "solutionNote": "Include the employer id in the WHERE clause or join, and return 404 when no row matches."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Authentication and Security: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "How should a session token be sent to the browser?",
+            "options": [
+              "In an httpOnly cookie",
+              "In localStorage",
+              "In the page URL"
+            ],
+            "correctIndex": 0,
+            "explanation": "httpOnly cookies cannot be read by scripts."
+          },
+          {
+            "prompt": "What stops SQL injection?",
+            "options": [
+              "Parameterized queries",
+              "Longer passwords",
+              "HTTPS alone"
+            ],
+            "correctIndex": 0,
+            "explanation": "Parameters keep data separate from SQL code."
+          },
+          {
+            "prompt": "What is the difference between 401 and 403?",
+            "options": [
+              "401 means not logged in, 403 means logged in but not allowed",
+              "They are the same",
+              "403 means the page is missing"
+            ],
+            "correctIndex": 0,
+            "explanation": "Authentication versus authorization."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Databases, Testing and Deployment",
+      "summary": "Persist data, test the API and ship it.",
+      "lessons": [
+        {
+          "title": "Using PostgreSQL from code",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Use a connection pool and an ORM or query builder such as Prisma. Keep database access in one layer so routes stay thin. Use **transactions** when several writes must succeed together, and add indexes for columns you filter on. Use migrations so every environment has the same schema.\n\n### In depth\nUse a connection pool so requests share a limited number of database connections. Always use parameterised queries (`$1`, `$2`) or an ORM, never string concatenation. Wrap related changes in a **transaction** so they all succeed or none do, for example moving money between accounts. Add indexes for columns you filter or join on, and use migrations to change the schema in a repeatable, reviewable way.\n\n### Common mistakes\n- Opening a new connection per request.\n- Doing two related writes without a transaction.\n\n### Check yourself\n**Q:** Why use a transaction for a money transfer?\n\n**A:** So the debit and credit either both happen or neither does, preventing lost money.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "A transaction with Prisma",
+              "code": "const [order] = await prisma.$transaction([\n  prisma.order.create({ data: { userId, total } }),\n  prisma.product.update({ where: { id: productId }, data: { stock: { decrement: 1 } } }),\n]);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a function that enrolls a student and increments a course's student count in one transaction.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Testing and deploying",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Test business logic with fast unit tests and the API with a few integration tests against a test database. Keep tests independent. To deploy: set environment variables on the host, run migrations, use HTTPS, turn on logging, and add a health route that checks the database.\n\n### In depth\nUnit-test business rules without a server by passing in fake repositories; add a few integration tests against a real test database. Tests must be deterministic: control time, random values and the network. Deploy with a repeatable process: build, run migrations, start, then a health check. Use environment-specific configuration, structured logs, backups for the database and a rollback plan.\n\n### Common mistakes\n- Tests that depend on the current date or on other tests' data.\n- Running migrations by hand on production.\n\n### Check yourself\n**Q:** Why pass a fake repository into a service in a test?\n\n**A:** So the logic can be tested quickly and reliably without needing a real database.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "A health route",
+              "code": "app.get(\"/api/health\", async (req, res) => {\n  try {\n    await prisma.$queryRaw`SELECT 1`;\n    res.json({ status: \"ok\", database: \"connected\" });\n  } catch {\n    res.status(503).json({ status: \"error\", database: \"unreachable\" });\n  }\n});"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write two tests for a function that calculates course progress, including an empty course.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Databases, Testing and Deployment: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why use database migrations?",
+            "options": [
+              "So every environment gets the same schema changes",
+              "To delete data",
+              "To speed up the browser"
+            ],
+            "correctIndex": 0,
+            "explanation": "Migrations make schema changes repeatable."
+          },
+          {
+            "prompt": "When should a transaction be used?",
+            "options": [
+              "When several writes must all succeed or all fail",
+              "For every read",
+              "Never"
+            ],
+            "correctIndex": 0,
+            "explanation": "Transactions keep data consistent."
+          },
+          {
+            "prompt": "What is a health route for?",
+            "options": [
+              "Letting monitors check the app and database are working",
+              "Rendering the homepage",
+              "Logging users in"
+            ],
+            "correctIndex": 0,
+            "explanation": "Monitoring depends on a simple, reliable check."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Backend Development: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "Which HTTP method should update part of a resource?",
+        "options": [
+          "PATCH",
+          "GET",
+          "TRACE"
+        ],
+        "correctIndex": 0,
+        "explanation": "PATCH applies partial updates."
+      },
+      {
+        "prompt": "What is the safest way to store a password?",
+        "options": [
+          "A salted hash from a slow algorithm",
+          "Plain text",
+          "Base64"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hashing is one-way and slow hashes resist guessing."
+      },
+      {
+        "prompt": "What should an API do with invalid input?",
+        "options": [
+          "Reject it with a 400 and clear field errors",
+          "Accept it anyway",
+          "Crash"
+        ],
+        "correctIndex": 0,
+        "explanation": "Validate and explain what is wrong."
+      },
+      {
+        "prompt": "Why must authorization be enforced on the server?",
+        "options": [
+          "Clients cannot be trusted",
+          "Servers are faster",
+          "Browsers forbid it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Anything in the browser can be changed."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Todo REST API",
+      "brief": "Build an API for todos with create, list, update and delete, input validation and correct status codes.",
+      "deliverables": [
+        "Express routes with Zod validation",
+        "Consistent JSON error shape",
+        "A health route"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Learning platform API",
+      "brief": "Build a secured API with signup and login, roles (student and admin), courses CRUD for admins, and enrollment for students, backed by PostgreSQL.",
+      "deliverables": [
+        "Password hashing and httpOnly session cookie",
+        "Role-based authorization on every route",
+        "Migrations and seed data",
+        "Tests for authentication and authorization",
+        "A README with setup steps"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "Express guide",
+      "url": "https://expressjs.com/en/guide/routing.html",
+      "kind": "docs"
+    },
+    {
+      "title": "Node.js learning guides",
+      "url": "https://nodejs.org/en/learn",
+      "kind": "docs"
+    },
+    {
+      "title": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/",
+      "kind": "docs"
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "slug": "database-development",
+  "title": "Database Development",
+  "pathKey": "database-development",
+  "category": "Data",
+  "summary": "Model, query and manage data with SQL and PostgreSQL.",
+  "overview": "Almost every application stores data. This path teaches relational database fundamentals using SQL and PostgreSQL: how to design tables, query them, connect related data and keep it correct and fast.\n\nEvery lesson has queries you can run in any PostgreSQL client.",
+  "objectives": [
+    "Explain tables, rows, columns and keys",
+    "Create tables with types and constraints",
+    "Write SELECT queries with filtering, sorting and grouping",
+    "Combine tables with joins",
+    "Design a normalized schema",
+    "Use indexes and transactions appropriately"
+  ],
+  "prerequisites": [
+    "PostgreSQL installed, with psql or pgAdmin",
+    "No prior database experience required"
+  ],
+  "difficulty": "BEGINNER",
+  "estimatedHours": 10,
+  "coverImageUrl": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=70",
+  "badge": null,
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: database concepts, querying with SQL, relationships and joins, then design, indexes and integrity.",
+  "modules": [
+    {
+      "title": "Database Concepts and Tables",
+      "summary": "What a relational database is and how to create tables.",
+      "lessons": [
+        {
+          "title": "Relational databases and keys",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "A relational database stores data in **tables** made of **rows** (records) and **columns** (fields). A **primary key** uniquely identifies each row. A **foreign key** points at a row in another table, which is how relationships are stored. Choose the smallest accurate type for each column.\n\n### In depth\nA relational database organises data into tables whose rows are records. A **primary key** uniquely identifies each row (often a generated id), and a **foreign key** in another table points to it, creating a relationship. A *natural* key comes from real data (an email) and can change; a *surrogate* key (an id) is stable. Choose keys deliberately, because everything else refers to them.\n\n### Common mistakes\n- Using an email address or phone number as the primary key, then having to update it everywhere when it changes.\n- Creating tables with no primary key.\n\n### Check yourself\n**Q:** What is the job of a foreign key?\n\n**A:** It links a row to a row in another table and lets the database enforce that the target exists.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "Two related tables",
+              "code": "CREATE TABLE authors (\n  id SERIAL PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nCREATE TABLE books (\n  id SERIAL PRIMARY KEY,\n  title TEXT NOT NULL,\n  author_id INTEGER NOT NULL REFERENCES authors(id)\n);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Design tables for a school: students, classes and which students attend which classes. Decide the primary and foreign keys.",
+              "starterCode": null,
+              "solutionNote": "Many students take many classes, so you need a third table that holds a student id and a class id."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Data types and constraints",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Common types are `INTEGER`, `NUMERIC(10,2)` for money, `TEXT`, `BOOLEAN`, `DATE` and `TIMESTAMP`. **Constraints** protect data quality: `NOT NULL`, `UNIQUE`, `CHECK` and `DEFAULT`. A database that rejects bad data is better than code that hopes for good data.\n\n### In depth\nChoose the narrowest correct type: `INTEGER` for counts, `NUMERIC(10,2)` for money, `BOOLEAN`, `DATE`, `TIMESTAMP`, `TEXT`. Constraints keep bad data out at the source: `NOT NULL`, `UNIQUE`, `CHECK (rating BETWEEN 1 AND 5)`, and `DEFAULT`. A constraint in the database protects every application and every script, not only the one you are writing today.\n\n### Common mistakes\n- Storing dates as text, which makes sorting and date maths unreliable.\n- Relying on application code alone to prevent duplicates.\n\n### Check yourself\n**Q:** Why add a CHECK constraint in the database rather than only in code?\n\n**A:** Because every program that writes to the database is then forced to respect the rule.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "Constraints in action",
+              "code": "CREATE TABLE products (\n  id SERIAL PRIMARY KEY,\n  name TEXT NOT NULL UNIQUE,\n  price NUMERIC(10,2) NOT NULL CHECK (price >= 0),\n  in_stock BOOLEAN NOT NULL DEFAULT true\n);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create an employees table with a unique email, a salary that cannot be negative and a hire date that defaults to today.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Database Concepts and Tables: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What uniquely identifies a row?",
+            "options": [
+              "The primary key",
+              "The foreign key",
+              "Any column"
+            ],
+            "correctIndex": 0,
+            "explanation": "Every table should have a primary key."
+          },
+          {
+            "prompt": "Which type is best for money?",
+            "options": [
+              "FLOAT",
+              "NUMERIC(10,2)",
+              "TEXT"
+            ],
+            "correctIndex": 1,
+            "explanation": "NUMERIC avoids rounding errors."
+          },
+          {
+            "prompt": "What does a CHECK constraint do?",
+            "options": [
+              "Speeds queries",
+              "Rejects rows that fail a condition",
+              "Sorts rows"
+            ],
+            "correctIndex": 1,
+            "explanation": "It enforces a rule on the data."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Querying with SQL",
+      "summary": "Insert, read, update and delete data with filtering, sorting and grouping.",
+      "lessons": [
+        {
+          "title": "INSERT, SELECT, UPDATE and DELETE",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "CRUD stands for Create (`INSERT`), Read (`SELECT`), Update (`UPDATE`) and Delete (`DELETE`). Always add a `WHERE` clause to `UPDATE` and `DELETE`. Run a `SELECT` with the same `WHERE` first to see which rows you are about to change.\n\nInsert several rows at once by listing multiple value groups, and use `RETURNING id` in PostgreSQL to get the new row's id back. Text goes in single quotes, and a single quote inside text is written twice, as in `'O''Brien'`.\n\n### In depth\n`INSERT INTO t (a, b) VALUES (1, 'x');` adds rows. `SELECT a, b FROM t WHERE ... ORDER BY a LIMIT 10;` reads them; list columns rather than `SELECT *` in real code. `UPDATE t SET b = 'y' WHERE id = 1;` and `DELETE FROM t WHERE id = 1;` change and remove rows. **Always** include `WHERE` for UPDATE and DELETE; test the condition with a SELECT first. Wrap risky changes in a transaction so you can `ROLLBACK`.\n\n### Common mistakes\n- Running UPDATE or DELETE without WHERE.\n- Using `SELECT *` in application queries, which breaks when columns change.\n\n### Check yourself\n**Q:** How can you safely check which rows a DELETE would remove?\n\n**A:** Run a SELECT with the same WHERE clause first (and consider doing the delete inside a transaction).",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "CRUD examples",
+              "code": "INSERT INTO products (name, price) VALUES ('Notebook', 4.50);\n\nSELECT name, price FROM products WHERE price < 10 ORDER BY price DESC;\n\nUPDATE products SET price = 5.00 WHERE name = 'Notebook';\n\nDELETE FROM products WHERE name = 'Notebook';"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Insert five products, list those under 10 sorted by name, raise all prices by 10 percent, then delete the cheapest one.",
+              "starterCode": null,
+              "solutionNote": "UPDATE products SET price = price * 1.10; and delete with WHERE id = (the cheapest id)."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Filtering, grouping and aggregates",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Filter with `WHERE`, `AND`, `OR`, `IN`, `BETWEEN` and `LIKE`. Aggregate functions such as `COUNT`, `SUM`, `AVG`, `MIN` and `MAX` summarise rows. `GROUP BY` makes one result per group, and `HAVING` filters groups after they are built.\n\n`WHERE` runs before grouping and `HAVING` runs after, so use WHERE to remove rows early. `LIKE 'Py%'` matches text starting with Py. `NULL` equals nothing, so test it with `IS NULL`, never `= NULL`.\n\n### In depth\n`WHERE` filters rows before grouping; `HAVING` filters groups after aggregation. Aggregates are `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`. `GROUP BY category` creates one result row per category: `SELECT category, COUNT(*) FROM courses GROUP BY category HAVING COUNT(*) > 2;`. Every non-aggregated column in the SELECT must appear in GROUP BY. Remember that `NULL` is 'unknown': compare with `IS NULL`, and note that aggregates ignore NULLs.\n\n### Common mistakes\n- Filtering aggregates with WHERE instead of HAVING.\n- Comparing with `= NULL`, which is never true.\n\n### Check yourself\n**Q:** What is the difference between WHERE and HAVING?\n\n**A:** WHERE filters individual rows before grouping; HAVING filters groups after the aggregate is calculated.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "Grouping",
+              "code": "SELECT category, COUNT(*) AS items, AVG(price) AS avg_price\nFROM products\nGROUP BY category\nHAVING COUNT(*) > 2\nORDER BY avg_price DESC;"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Using an orders table, show the total spent by each customer and keep only customers who spent over 100.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Querying with SQL: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which clause filters groups after GROUP BY?",
+            "options": [
+              "WHERE",
+              "HAVING",
+              "ORDER BY"
+            ],
+            "correctIndex": 1,
+            "explanation": "HAVING works on aggregated groups."
+          },
+          {
+            "prompt": "Which statement removes rows?",
+            "options": [
+              "DROP",
+              "DELETE",
+              "REMOVE"
+            ],
+            "correctIndex": 1,
+            "explanation": "DELETE removes rows; DROP removes a table."
+          },
+          {
+            "prompt": "What does COUNT(*) return?",
+            "options": [
+              "The number of rows",
+              "The sum of a column",
+              "The first row"
+            ],
+            "correctIndex": 0,
+            "explanation": "COUNT(*) counts rows."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Relationships and Joins",
+      "summary": "Connect tables and answer questions across them.",
+      "lessons": [
+        {
+          "title": "One-to-many and many-to-many",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "In a **one-to-many** relationship the foreign key lives on the \"many\" side, such as each book pointing to one author. In a **many-to-many** relationship you add a **junction table** that holds two foreign keys. Use `ON DELETE CASCADE` carefully: it removes dependent rows automatically.\n\n### In depth\nIn one-to-many, the foreign key sits on the 'many' side (`orders.customer_id`). Many-to-many needs a **join table** with two foreign keys, often with extra data such as `enrolled_at`; its primary key can be the pair of keys. Decide what happens when a parent row is deleted: `ON DELETE CASCADE` removes children, `RESTRICT` blocks the delete and `SET NULL` detaches them. Pick based on the business rule, not convenience.\n\n### Common mistakes\n- Storing a comma-separated list of ids in a single column.\n- Using CASCADE without thinking about how much data a single delete can remove.\n\n### Check yourself\n**Q:** How is a many-to-many relationship stored?\n\n**A:** In a join table that holds a foreign key to each of the two related tables.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "A junction table",
+              "code": "CREATE TABLE enrollments (\n  student_id INTEGER REFERENCES students(id) ON DELETE CASCADE,\n  course_id  INTEGER REFERENCES courses(id)  ON DELETE CASCADE,\n  PRIMARY KEY (student_id, course_id)\n);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Add tables for authors, books and a tags junction so a book can have many tags.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Joins",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "`INNER JOIN` returns rows that match in both tables. `LEFT JOIN` keeps every row from the left table and fills missing matches with NULL, which is handy for finding things with no match, like students with no enrollments. Give tables short aliases to keep queries readable.\n\n### In depth\n`INNER JOIN` returns only rows with a match on both sides. `LEFT JOIN` keeps every row from the left table and fills missing right-side columns with NULL, which is how you find 'customers with no orders': `... LEFT JOIN orders o ON ... WHERE o.id IS NULL`. Always write the `ON` condition, qualify columns with table aliases, and check that a join does not multiply rows unexpectedly (a one-to-many join returns one row per child).\n\n### Common mistakes\n- Forgetting the ON condition and producing a Cartesian product.\n- Using INNER JOIN when you also need rows without matches.\n\n### Check yourself\n**Q:** Which join keeps all rows from the left table even when nothing matches?\n\n**A:** LEFT JOIN.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "Inner and left joins",
+              "code": "SELECT s.name, c.title\nFROM students s\nJOIN enrollments e ON e.student_id = s.id\nJOIN courses c ON c.id = e.course_id;\n\nSELECT s.name\nFROM students s\nLEFT JOIN enrollments e ON e.student_id = s.id\nWHERE e.student_id IS NULL;"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a query that lists every course with the number of students enrolled, including courses with none.",
+              "starterCode": null,
+              "solutionNote": "Use LEFT JOIN from courses to enrollments and COUNT(e.student_id)."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Relationships and Joins: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Where does the foreign key go in a one-to-many relationship?",
+            "options": [
+              "On the one side",
+              "On the many side",
+              "Nowhere"
+            ],
+            "correctIndex": 1,
+            "explanation": "The many side points to the one."
+          },
+          {
+            "prompt": "Which join keeps all rows from the left table?",
+            "options": [
+              "INNER JOIN",
+              "LEFT JOIN",
+              "CROSS JOIN"
+            ],
+            "correctIndex": 1,
+            "explanation": "LEFT JOIN keeps unmatched left rows."
+          },
+          {
+            "prompt": "Why use a junction table?",
+            "options": [
+              "To model many-to-many relationships",
+              "To speed up inserts",
+              "To avoid keys"
+            ],
+            "correctIndex": 0,
+            "explanation": "Two foreign keys link the two sides."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Design, Indexes and Integrity",
+      "summary": "Normalize, speed up queries and keep changes safe.",
+      "lessons": [
+        {
+          "title": "Normalization and design",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "**Normalization** removes duplicated data so each fact is stored once. Rule of thumb: one table per kind of thing, no repeating columns like `phone1, phone2`, and every non-key column describes the key. Name tables and columns consistently.\n\nA useful test: if this value changes, how many rows must I update? If more than one, the data is duplicated and probably belongs in its own table. Splitting too far has a cost too, so stop when each table clearly describes one kind of thing.\n\n### In depth\nNormalisation reduces duplication so each fact is stored once. First normal form: one value per cell, no repeating groups. Second: every non-key column depends on the whole key. Third: non-key columns depend only on the key, not on each other (move `city` and its `zip` data into their own table if they repeat). Start by listing the entities and their relationships, draw an ER diagram, then create tables. Denormalise deliberately, only for measured performance reasons.\n\n### Common mistakes\n- Repeating customer names and addresses in every order row.\n- Designing tables before understanding the entities.\n\n### Check yourself\n**Q:** What problem does normalisation mainly prevent?\n\n**A:** Duplicate data that can become inconsistent (update, insert and delete anomalies).",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "A single table stores orders with the customer name, address and product names in one row. Split it into properly related tables.",
+              "starterCode": null,
+              "solutionNote": "You need customers, products, orders and order_items (an order has many items)."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Indexes and transactions",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "An **index** speeds up searching a column but slows writes slightly, so add indexes for columns used in `WHERE` and `JOIN`. Use `EXPLAIN` to see how PostgreSQL runs a query. A **transaction** groups steps so they all succeed or all fail, which protects data such as money transfers.\n\n### In depth\nAn **index** lets the database find rows without scanning the whole table, at the cost of slower writes and more storage. Index columns used in WHERE, JOIN and ORDER BY, and use `EXPLAIN` to confirm it is used. A **transaction** groups statements so they follow ACID: Atomic (all or nothing), Consistent, Isolated, Durable. Keep transactions short, because long ones hold locks and block others.\n\n### Common mistakes\n- Indexing every column 'just in case'.\n- Leaving a transaction open while waiting for a user.\n\n### Check yourself\n**Q:** What does the 'A' in ACID guarantee?\n\n**A:** Atomicity: all statements in the transaction succeed together, or none of them take effect.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "Transfer in a transaction",
+              "code": "BEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;\n\nCREATE INDEX idx_orders_customer ON orders (customer_id);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create an index on a column you often filter by and compare the query plan with EXPLAIN before and after.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Design, Indexes and Integrity: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is the purpose of a transaction?",
+            "options": [
+              "All steps succeed together or none do",
+              "To speed up reads",
+              "To delete tables"
+            ],
+            "correctIndex": 0,
+            "explanation": "Transactions keep data consistent."
+          },
+          {
+            "prompt": "When is an index most useful?",
+            "options": [
+              "On columns never searched",
+              "On columns used in WHERE and JOIN",
+              "On every column"
+            ],
+            "correctIndex": 1,
+            "explanation": "Indexes help the queries you actually run."
+          },
+          {
+            "prompt": "What does normalization aim for?",
+            "options": [
+              "Storing each fact once",
+              "Making tables bigger",
+              "Removing keys"
+            ],
+            "correctIndex": 0,
+            "explanation": "Less duplication means fewer inconsistencies."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Database Development: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "What does SQL stand for?",
+        "options": [
+          "Structured Query Language",
+          "Simple Question List",
+          "Server Query Logic"
+        ],
+        "correctIndex": 0,
+        "explanation": "SQL is the standard query language."
+      },
+      {
+        "prompt": "Which clause sorts results?",
+        "options": [
+          "GROUP BY",
+          "ORDER BY",
+          "WHERE"
+        ],
+        "correctIndex": 1,
+        "explanation": "ORDER BY sorts rows."
+      },
+      {
+        "prompt": "What does a foreign key do?",
+        "options": [
+          "Links a row to a row in another table",
+          "Encrypts data",
+          "Sorts data"
+        ],
+        "correctIndex": 0,
+        "explanation": "It enforces relationships."
+      },
+      {
+        "prompt": "What happens to an UPDATE inside an uncommitted transaction if ROLLBACK is run?",
+        "options": [
+          "It is undone",
+          "It is saved anyway",
+          "It is duplicated"
+        ],
+        "correctIndex": 0,
+        "explanation": "Rollback cancels the transaction's changes."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "School database",
+      "brief": "Design and create a database for students, classes and enrollments, insert sample data and write five useful queries.",
+      "deliverables": [
+        "A schema with primary and foreign keys",
+        "Sample data and five queries including a join and a GROUP BY"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Online store database",
+      "brief": "Design a normalized schema for customers, products, orders and order items, with constraints and indexes, then write reports for sales per product and top customers.",
+      "deliverables": [
+        "Schema script with constraints",
+        "At least three indexes with a short reason for each",
+        "Report queries using joins and aggregates",
+        "A transaction that places an order"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "PostgreSQL tutorial",
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "kind": "docs"
+    },
+    {
+      "title": "PostgreSQL SQL reference",
+      "url": "https://www.postgresql.org/docs/current/sql.html",
+      "kind": "docs"
+    },
+    {
+      "title": "Use The Index, Luke",
+      "url": "https://use-the-index-luke.com/",
+      "kind": "article"
+    }
+  ]
+}

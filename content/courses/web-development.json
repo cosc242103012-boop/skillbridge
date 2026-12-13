@@ -1,0 +1,817 @@
+{
+  "slug": "web-development",
+  "title": "Web Development",
+  "pathKey": "web-development",
+  "category": "Development",
+  "summary": "Learn modern web development from HTML and CSS to React, Node.js and PostgreSQL.",
+  "overview": "Web development is the craft of building websites and web applications. In this path you learn the three core browser languages (HTML, CSS and JavaScript), then a modern interface library (React), then the server side (Node.js and Express) and the database layer (PostgreSQL).\n\nEvery stage has short lessons in plain language, code you can run, exercises, and a quiz. You finish by building a portfolio and a full-stack project you can show to employers.",
+  "objectives": [
+    "Explain how a browser, a server and a database work together",
+    "Build structured, accessible pages with HTML and style them with CSS",
+    "Make pages interactive with JavaScript and the DOM",
+    "Build a component-based interface with React",
+    "Create a REST API with Node.js and Express",
+    "Design tables and run CRUD queries in PostgreSQL",
+    "Publish a portfolio and a full-stack project"
+  ],
+  "prerequisites": [
+    "A computer with a modern browser",
+    "Basic comfort with files and folders",
+    "No programming experience required"
+  ],
+  "difficulty": "BEGINNER",
+  "estimatedHours": 12,
+  "coverImageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70",
+  "badge": "Bestseller",
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Eight stages take you from how the web works to publishing a full-stack project: HTML, CSS, JavaScript, React, backend, database, then portfolio projects.",
+  "modules": [
+    {
+      "title": "Introduction to Web Development",
+      "summary": "What the web is, how pages reach your screen, and the tools you will use.",
+      "lessons": [
+        {
+          "title": "How websites work",
+          "type": "READING",
+          "estimatedMinutes": 8,
+          "content": "When you type an address into a browser, a conversation starts between two computers.\n\n1. Your browser (the **client**) looks up the server's address using DNS.\n2. It sends an **HTTP request**, such as \"GET /index.html\".\n3. The **server** replies with a response: a status code (200 means OK, 404 means not found) and the content.\n4. The browser reads the HTML, then asks for the CSS, JavaScript and images the page needs, and draws the page.\n\n> **Tip:** Open your browser's developer tools (F12) and look at the Network tab to watch these requests happen on any site.\n\n### In depth\nA URL such as `https://example.com/about?lang=en` has parts: the scheme (`https`), the host (`example.com`), the path (`/about`) and the query string (`lang=en`). DNS turns the host into an IP address, then TLS encrypts the connection so nobody in between can read or change the page. Servers answer with status codes in families: 2xx success, 3xx redirect, 4xx you asked wrongly, 5xx the server failed.\n\n### Common mistakes\n- Thinking 404 means the internet is down. It means the server is fine but that path does not exist.\n- Believing the browser receives one file. A page is usually dozens of requests (HTML, CSS, scripts, images, fonts).\n\n### Check yourself\n**Q:** Which status code family means the problem is on the server's side?\n\n**A:** 5xx (for example 500 Internal Server Error or 503 Service Unavailable).",
+          "codeExamples": [
+            {
+              "language": "http",
+              "title": "A request and response",
+              "code": "GET /about HTTP/1.1\nHost: example.com\n\nHTTP/1.1 200 OK\nContent-Type: text/html\n\n<h1>About us</h1>"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Open any website, press F12, open the Network tab, reload the page and write down three different file types the browser requested.",
+              "starterCode": null,
+              "solutionNote": "You should see HTML (document), CSS (stylesheet), JavaScript (script) and usually images or fonts."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Frontend, backend and your tools",
+          "type": "READING",
+          "estimatedMinutes": 8,
+          "content": "**Frontend** is everything the user sees and touches in the browser: layout, colors, buttons. It is built with HTML, CSS and JavaScript. **Backend** is the code on the server that stores data, checks passwords and sends back results. A **full stack** developer works on both.\n\nYou need three tools to begin: a code editor (VS Code is free), a modern browser, and Node.js, which lets you run JavaScript outside the browser. Check your install in a terminal.\n\n### In depth\nThe **frontend** is everything that runs in the visitor's browser; the **backend** is code on a server that stores data, enforces rules and talks to databases. The split matters for trust: anything in the browser can be read and changed by the user, so checks such as prices, permissions and validation must be repeated on the server. A solid beginner toolkit is a code editor (VS Code), Git for history, a browser with developer tools, and Node.js for running JavaScript outside the browser.\n\n### Common mistakes\n- Putting secrets (API keys, passwords) in frontend code. Everything you ship to the browser is public.\n- Skipping Git until later. Commit small and often from the very first day.\n\n### Check yourself\n**Q:** Why must a form's rules also be checked on the server?\n\n**A:** Because a user can bypass the browser (edit the page or send requests directly), so only the server can be trusted to enforce rules.",
+          "codeExamples": [
+            {
+              "language": "bash",
+              "title": "Check that Node.js is installed",
+              "code": "node --version\nnpm --version"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Install VS Code and Node.js, then run the two commands above and note the version numbers you see.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Introduction to Web Development: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which part of a web application runs in the user's browser?",
+            "options": [
+              "The database",
+              "The frontend",
+              "The web server operating system"
+            ],
+            "correctIndex": 1,
+            "explanation": "The frontend (HTML, CSS and JavaScript) is downloaded and runs in the browser."
+          },
+          {
+            "prompt": "What does HTTP status code 404 mean?",
+            "options": [
+              "The server crashed",
+              "The request was successful",
+              "The requested page was not found"
+            ],
+            "correctIndex": 2,
+            "explanation": "404 means the server could not find what was asked for."
+          },
+          {
+            "prompt": "What does a full stack developer work on?",
+            "options": [
+              "Only visual design",
+              "Both frontend and backend",
+              "Only databases"
+            ],
+            "correctIndex": 1,
+            "explanation": "Full stack means working across the browser side and the server side."
+          }
+        ]
+      }
+    },
+    {
+      "title": "HTML",
+      "summary": "Structure content with elements, links, images, lists, tables, forms and semantic tags.",
+      "lessons": [
+        {
+          "title": "Elements, headings, links and images",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "HTML describes the **structure** of a page using elements. An element usually has an opening tag, content and a closing tag, such as `<p>Hello</p>`. Headings go from `<h1>` (the main title, use one per page) to `<h6>`. Paragraphs use `<p>`.\n\nLinks use `<a href=\"...\">` and images use `<img src=\"...\" alt=\"...\">`. The `alt` text describes the image for screen readers and shows if the image fails to load, so always write it.\n\n### In depth\nAn HTML **element** is an opening tag, content and a closing tag, such as `<p>Hello</p>`. Some elements are void (`<img>`, `<br>`) and have no closing tag. Use one `<h1>` per page and keep headings in order (h1, h2, h3), because screen-reader users jump between headings to navigate. Every image needs an `alt` attribute: describe the content for informative images and use `alt=\"\"` for purely decorative ones. Links use `<a href=\"...\">`; link text should make sense on its own, so avoid \"click here\".\n\n### Common mistakes\n- Choosing a heading level for its size. Use CSS for size and headings for structure.\n- Leaving `alt` off images, which makes them invisible to screen readers and shows nothing if the image fails to load.\n\n### Check yourself\n**Q:** When should an image have an empty alt attribute?\n\n**A:** When it is purely decorative and adds no information, so assistive technology skips it.",
+          "codeExamples": [
+            {
+              "language": "html",
+              "title": "A small page",
+              "code": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>My first page</title>\n  </head>\n  <body>\n    <h1>Hello, web!</h1>\n    <p>Read more on <a href=\"https://developer.mozilla.org\">MDN</a>.</p>\n    <img src=\"photo.jpg\" alt=\"A student coding on a laptop\">\n  </body>\n</html>"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create index.html with a title, one heading, two paragraphs, a link to a website you like, and an image with meaningful alt text.",
+              "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head><title></title></head>\n  <body>\n    <!-- your content here -->\n  </body>\n</html>",
+              "solutionNote": "Check that every opening tag has a closing tag and that the img element has both src and alt attributes."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Lists, tables, forms and semantic HTML",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Use `<ul>` for bullet lists, `<ol>` for numbered lists and `<li>` for each item. Tables show data in rows and columns with `<table>`, `<tr>`, `<th>` and `<td>`. Do not use tables for page layout.\n\n**Forms** collect input. Every field needs a `<label>` linked by `for` and `id`. **Semantic** elements such as `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` and `<footer>` tell browsers and assistive technology what each part of the page is, which also helps search engines.\n\n### In depth\nSemantic elements tell browsers and assistive tools what content *is*: `<nav>`, `<main>`, `<header>`, `<footer>`, `<article>`, `<section>`. Prefer them over generic `<div>`s. In forms, every input needs a `<label for=\"id\">` linked to the input's `id`; this makes the label clickable and readable by screen readers. Choose the right `type` (`email`, `number`, `date`) to get free validation and mobile keyboards. Use `<table>` only for tabular data, never for page layout.\n\n### Common mistakes\n- Using placeholder text instead of a label. It disappears while typing and is not a reliable label.\n- Building layouts with tables or stacks of `<div>`s when semantic elements exist.\n\n### Check yourself\n**Q:** What connects a label to its input?\n\n**A:** The label's `for` attribute must equal the input's `id`.",
+          "codeExamples": [
+            {
+              "language": "html",
+              "title": "An accessible form",
+              "code": "<form action=\"/subscribe\" method=\"post\">\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n  <button type=\"submit\">Subscribe</button>\n</form>"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Build a contact form with name, email and message fields, each with a label, and wrap the page in header, main and footer elements.",
+              "starterCode": null,
+              "solutionNote": "Use input type=\"email\" for the email and a textarea for the message. Each label's for must match its field's id."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "HTML: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why should every img element have an alt attribute?",
+            "options": [
+              "It makes the image load faster",
+              "It describes the image for screen readers and when loading fails",
+              "It sets the image size"
+            ],
+            "correctIndex": 1,
+            "explanation": "Alt text is an accessibility requirement and a fallback."
+          },
+          {
+            "prompt": "Which element is the best choice for the main navigation links?",
+            "options": [
+              "<div>",
+              "<section>",
+              "<nav>"
+            ],
+            "correctIndex": 2,
+            "explanation": "Semantic elements such as nav communicate purpose."
+          },
+          {
+            "prompt": "How do you connect a label to its input?",
+            "options": [
+              "The label's for attribute matches the input's id",
+              "Put the label after the input",
+              "Give both the same class"
+            ],
+            "correctIndex": 0,
+            "explanation": "The for and id pair links them so clicking the label focuses the field."
+          }
+        ]
+      }
+    },
+    {
+      "title": "CSS",
+      "summary": "Style pages with selectors, the box model, Flexbox, Grid and responsive design.",
+      "lessons": [
+        {
+          "title": "Selectors, colors, typography and the box model",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "CSS controls how HTML looks. A rule has a **selector** and declarations: `h1 { color: #3478f6; }`. Common selectors target an element (`p`), a class (`.card`) or an id (`#hero`). Prefer classes for styling.\n\nEvery element is a **box**: content, then padding, then border, then margin. Add `box-sizing: border-box` so that width includes padding and border, which makes sizing predictable. Set fonts with `font-family`, `font-size` and `line-height`.\n\n### In depth\nCSS rules have a selector and declarations: `h2 { color: #0b1226; }`. When rules conflict, the more **specific** selector wins (id beats class beats element), and if equal, the later rule wins. Every element is a box: content, then padding, border and margin. Add `box-sizing: border-box` so `width` includes padding and border, which makes sizing predictable. Keep text contrast high (WCAG asks for at least 4.5:1 for normal text) and use relative units such as `rem` so users' font settings are respected.\n\n### Common mistakes\n- Fighting specificity with `!important`. Fix the selector instead.\n- Forgetting that default `content-box` sizing makes a `width: 100%` element with padding overflow its parent.\n\n### Check yourself\n**Q:** With `box-sizing: border-box`, what does `width: 200px` include?\n\n**A:** The content, padding and border together, so the visible box stays 200px wide.",
+          "codeExamples": [
+            {
+              "language": "css",
+              "title": "A card style",
+              "code": "*, *::before, *::after { box-sizing: border-box; }\n\n.card {\n  max-width: 320px;\n  padding: 16px;\n  margin: 24px auto;\n  border: 1px solid #d0d7e2;\n  border-radius: 12px;\n  font-family: system-ui, sans-serif;\n  line-height: 1.5;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Style the page you built earlier: set a readable font, a max-width for the content, padding, and a distinct color for links.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Flexbox, Grid and responsive design",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**Flexbox** lays items out in one direction. Put `display: flex` on the parent, then use `gap`, `justify-content` and `align-items`. **Grid** lays out rows and columns together with `display: grid` and `grid-template-columns`.\n\n**Responsive design** makes one page work on any screen. Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` and use **media queries** to change the layout at a width where the design breaks. Design for small screens first.\n\n### In depth\nUse **Flexbox** for one-dimensional layouts (a row or a column) and **Grid** for two-dimensional layouts (rows and columns together). `display: flex; gap: 1rem; justify-content: space-between; align-items: center;` covers most navigation bars. For responsive grids, `grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))` adapts without media queries. Design **mobile first**: write the small-screen layout as the default and add `@media (min-width: 768px)` rules to enhance it. Always include `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`.\n\n### Common mistakes\n- Setting fixed pixel widths on containers, which break on small screens.\n- Testing only at desktop width. Check 360px, 768px and 1280px.\n\n### Check yourself\n**Q:** Which is better for placing cards in rows and columns: Flexbox or Grid?\n\n**A:** Grid, because it controls both rows and columns at once.",
+          "codeExamples": [
+            {
+              "language": "css",
+              "title": "A responsive card grid",
+              "code": ".grid {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: 1fr;\n}\n@media (min-width: 700px) {\n  .grid { grid-template-columns: repeat(3, 1fr); }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a row of three cards that stack in one column on phones and sit side by side at 700px and wider.",
+              "starterCode": null,
+              "solutionNote": "Use the grid above, put the viewport meta tag in the head, and test by resizing the browser window."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "CSS: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does box-sizing: border-box do?",
+            "options": [
+              "Width includes padding and border",
+              "Removes the border",
+              "Makes the box a circle"
+            ],
+            "correctIndex": 0,
+            "explanation": "It makes sizes easier to reason about."
+          },
+          {
+            "prompt": "Which CSS feature is best for placing items in a single row with equal spacing?",
+            "options": [
+              "float",
+              "Flexbox",
+              "position: fixed"
+            ],
+            "correctIndex": 1,
+            "explanation": "Flexbox is designed for one-dimensional layout."
+          },
+          {
+            "prompt": "What is a media query used for?",
+            "options": [
+              "Playing video",
+              "Applying styles only at certain screen sizes or conditions",
+              "Loading images"
+            ],
+            "correctIndex": 1,
+            "explanation": "Media queries power responsive layouts."
+          }
+        ]
+      }
+    },
+    {
+      "title": "JavaScript",
+      "summary": "Variables, conditions, loops, functions, arrays, objects, the DOM and events.",
+      "lessons": [
+        {
+          "title": "Variables, types, conditions, loops and functions",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "JavaScript makes pages interactive. Store values with `const` (cannot be reassigned) or `let` (can be). Core types are string, number, boolean, `null`, `undefined`, array and object.\n\nUse `if / else` for decisions and `for` or `while` for repetition. Compare with `===`, which checks type as well as value. A **function** packages reusable steps and can return a value.\n\n### In depth\nDeclare values with `const` by default and `let` only when you must reassign; avoid `var`. The main types are string, number, boolean, `null`, `undefined`, object and array. Use `===` (strict equality) because `==` converts types and surprises you (`0 == ''` is true). Values like `0`, `''`, `null`, `undefined` and `NaN` are *falsy*. Functions package reusable logic: `const add = (a, b) => a + b;`. Prefer small functions that do one thing and return a value.\n\n### Common mistakes\n- Using `==` instead of `===`.\n- Forgetting that `const` stops reassignment, not mutation: a `const` array can still be pushed to.\n\n### Check yourself\n**Q:** What does `typeof null` return, and why is that surprising?\n\n**A:** \"object\". It is a long-standing quirk of the language; null is a primitive that represents 'no value'.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Conditions, loops and a function",
+              "code": "const prices = [10, 25, 8];\n\nfunction total(list) {\n  let sum = 0;\n  for (const p of list) sum += p;\n  return sum;\n}\n\nconst result = total(prices);\nif (result > 40) {\n  console.log(\"Free delivery:\", result);\n} else {\n  console.log(\"Add more items:\", result);\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a function isEven(n) that returns true for even numbers, then print the even numbers from 1 to 20 using a loop.",
+              "starterCode": "function isEven(n) {\n  // your code here\n}",
+              "solutionNote": "Use the remainder operator: n % 2 === 0 means n is even."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Arrays, objects, the DOM and events",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**Arrays** hold ordered lists and have helpful methods such as `map`, `filter` and `find`. **Objects** hold named properties: `{ name: \"Sara\", age: 21 }`.\n\nThe **DOM** is the live tree of elements the browser builds from your HTML. Select an element with `document.querySelector`, change it, and react to user actions with `addEventListener`.\n\n### In depth\nArrays hold ordered lists and have powerful methods: `map` transforms each item, `filter` keeps some, `reduce` combines them, `find` returns the first match. Objects hold named properties. The **DOM** is the browser's live tree of the page: `document.querySelector('.card')` finds an element, and `element.textContent = '...'` changes it. Events connect users to code: `button.addEventListener('click', handler)`. Prefer `textContent` over `innerHTML` when inserting user-provided text, because `innerHTML` can execute injected markup.\n\n### Common mistakes\n- Calling `querySelector` before the element exists in the page.\n- Building HTML strings from user input and assigning them to `innerHTML` (a cross-site scripting risk).\n\n### Check yourself\n**Q:** Which array method returns a new array containing only the items that pass a test?\n\n**A:** `filter`.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "A click counter",
+              "code": "const button = document.querySelector(\"#counter\");\nlet count = 0;\n\nbutton.addEventListener(\"click\", () => {\n  count += 1;\n  button.textContent = `Clicked ${count} times`;\n});"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Build a to-do list: an input and an Add button that appends the typed text as a list item, and clears the input.",
+              "starterCode": null,
+              "solutionNote": "Create the li with document.createElement(\"li\"), set textContent (not innerHTML) and append it to the ul."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "JavaScript: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is the difference between const and let?",
+            "options": [
+              "const cannot be reassigned, let can",
+              "const is only for numbers",
+              "There is no difference"
+            ],
+            "correctIndex": 0,
+            "explanation": "Prefer const unless you need to reassign."
+          },
+          {
+            "prompt": "Which operator compares value and type?",
+            "options": [
+              "==",
+              "===",
+              "="
+            ],
+            "correctIndex": 1,
+            "explanation": "Strict equality avoids surprising type conversions."
+          },
+          {
+            "prompt": "What does document.querySelector(\"#save\") return?",
+            "options": [
+              "All elements named save",
+              "The first element with id save",
+              "A new element"
+            ],
+            "correctIndex": 1,
+            "explanation": "It finds the first match for the CSS selector."
+          }
+        ]
+      }
+    },
+    {
+      "title": "React",
+      "summary": "Build interfaces from components with props, state, hooks, routing and API calls.",
+      "lessons": [
+        {
+          "title": "Components, props and state",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "React builds interfaces from small reusable **components**, which are functions that return markup (JSX). **Props** pass data into a component. **State** is data that changes over time; when state changes React re-renders the component.\n\nUse the `useState` hook: it returns the current value and a function to update it. Never change state directly; always use the setter.\n\n### In depth\nA React **component** is a function that returns UI. **Props** are inputs passed down from a parent and are read-only. **State** (`const [count, setCount] = useState(0)`) is memory owned by a component; calling `setCount` schedules a re-render. Think of the UI as a function of state: change the state, and React updates the screen. When two components need the same data, move the state up to their closest common parent and pass it down (\"lifting state up\"). Give list items a stable `key`, such as a database id.\n\n### Common mistakes\n- Changing state directly (`count++`) instead of calling the setter.\n- Using the array index as `key` in lists that can be reordered or filtered.\n\n### Check yourself\n**Q:** Can a child component change the props it receives?\n\n**A:** No. Props are read-only; the child should ask the parent to change the data, usually through a callback prop.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "A counter component",
+              "code": "import { useState } from \"react\";\n\nfunction Counter({ label }) {\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(count + 1)}>\n      {label}: {count}\n    </button>\n  );\n}\n\nexport default function App() {\n  return <Counter label=\"Likes\" />;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a Greeting component that takes a name prop, and a toggle button that shows or hides it using state.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Hooks, routing and API integration",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "`useEffect` runs code after render, such as fetching data. Pass a dependency array so it runs only when needed. A **router** (React Router) maps URLs to components so a single-page app can have many pages.\n\nTo call an API, use `fetch`, store the result in state, and show loading and error states so users are never left guessing.\n\n### In depth\n`useEffect` runs side effects after render, such as fetching data; its dependency array controls when it re-runs, and a returned function cleans up. A reliable data-fetching component tracks three states: *loading*, *error* and *data*, and renders each deliberately. Client-side routing (React Router) swaps components without reloading the page; define routes, link with `<Link>`, and read parameters with `useParams`. Keep API calls in one small module so base URL, headers and error handling live in a single place.\n\n### Common mistakes\n- Leaving the dependency array out, which re-runs the effect after every render and can loop forever.\n- Ignoring the loading and error states, so users see a blank page when the network is slow or fails.\n\n### Check yourself\n**Q:** What does an empty dependency array `[]` mean for `useEffect`?\n\n**A:** The effect runs once after the first render (and its cleanup runs when the component unmounts).",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "Fetching data",
+              "code": "import { useEffect, useState } from \"react\";\n\nfunction Posts() {\n  const [posts, setPosts] = useState([]);\n  const [error, setError] = useState(\"\");\n\n  useEffect(() => {\n    fetch(\"/api/posts\")\n      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(\"Failed\"))))\n      .then(setPosts)\n      .catch((e) => setError(e.message));\n  }, []);\n\n  if (error) return <p>{error}</p>;\n  return <ul>{posts.map((p) => <li key={p.id}>{p.title}</li>)}</ul>;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Fetch a list from any public JSON API and render it with a loading message and an error message.",
+              "starterCode": null,
+              "solutionNote": "Keep three pieces of state (data, loading, error) and always set loading to false in a finally block."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "React: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is the purpose of props?",
+            "options": [
+              "To pass data from a parent component into a child",
+              "To store data inside the database",
+              "To style components"
+            ],
+            "correctIndex": 0,
+            "explanation": "Props flow downward from parent to child."
+          },
+          {
+            "prompt": "When does React re-render a component?",
+            "options": [
+              "Only when the page reloads",
+              "When its state or props change",
+              "Every second"
+            ],
+            "correctIndex": 1,
+            "explanation": "State and prop changes trigger a re-render."
+          },
+          {
+            "prompt": "Why give list items a key?",
+            "options": [
+              "To style them",
+              "So React can track items efficiently between renders",
+              "To make them clickable"
+            ],
+            "correctIndex": 1,
+            "explanation": "Stable keys help React update lists correctly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Backend Development",
+      "summary": "Run JavaScript on the server with Node.js and Express, design REST APIs and protect them.",
+      "lessons": [
+        {
+          "title": "Node.js, Express and REST APIs",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**Node.js** runs JavaScript on a server. **Express** is a small framework for handling requests. A **REST API** exposes resources at URLs and uses HTTP methods: GET reads, POST creates, PUT or PATCH updates, DELETE removes. Send JSON and use correct status codes (201 for created, 400 for bad input, 404 for missing).\n\n### In depth\nNode.js runs JavaScript on the server. **Express** adds routing: `app.get('/api/courses', handler)`. A REST API models *resources* with nouns in the URL and the HTTP method as the verb: `GET /courses`, `POST /courses`, `PATCH /courses/42`, `DELETE /courses/42`. Return correct status codes (201 Created, 400 bad input, 404 missing) and JSON bodies. **Middleware** are functions that run before your handler, ideal for parsing JSON, logging and authentication.\n\n### Common mistakes\n- Putting verbs in URLs, such as `/getAllCourses`.\n- Returning 200 for everything, including errors, which hides failures from clients.\n\n### Check yourself\n**Q:** Which HTTP method and status code fit 'a new course was created'?\n\n**A:** `POST`, answered with `201 Created`.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "A tiny Express API",
+              "code": "import express from \"express\";\n\nconst app = express();\napp.use(express.json());\n\nconst todos = [];\n\napp.get(\"/api/todos\", (req, res) => res.json(todos));\n\napp.post(\"/api/todos\", (req, res) => {\n  if (!req.body.title) return res.status(400).json({ error: \"Title is required\" });\n  const todo = { id: todos.length + 1, title: req.body.title };\n  todos.push(todo);\n  res.status(201).json(todo);\n});\n\napp.listen(4000, () => console.log(\"API on http://localhost:4000\"));"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Add DELETE /api/todos/:id that removes an item and returns 404 when the id does not exist.",
+              "starterCode": null,
+              "solutionNote": "Read req.params.id, convert it to a number, find its index, and use splice to remove it."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Authentication and database integration",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**Authentication** proves who the user is. Never store plain passwords: store a salted hash made with a slow algorithm such as bcrypt, scrypt or argon2. After login, keep the user signed in with a session or token stored in an **httpOnly cookie**, so page scripts cannot read it.\n\n**Authorization** decides what a signed-in user may do, for example \"only admins can delete courses\". Always check on the server; hiding a button is not security. Validate all input and use parameterized queries when talking to the database.\n\n### In depth\nNever store passwords as plain text. Hash them with a slow, salted algorithm such as bcrypt, argon2 or scrypt, and compare hashes on login. After login, keep the user signed in with a session or token; cookies marked `HttpOnly`, `Secure` and `SameSite` resist theft. **Authentication** answers 'who are you?', **authorization** answers 'what may you do?' and must be checked on every protected route. Use parameterized queries or an ORM so user input is never concatenated into SQL.\n\n### Common mistakes\n- Building SQL with string concatenation, which allows SQL injection.\n- Checking permissions only in the frontend by hiding buttons.\n\n### Check yourself\n**Q:** Why hash passwords instead of encrypting them?\n\n**A:** A hash cannot be reversed, so even if the database leaks the original passwords stay protected.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Protecting a route",
+              "code": "function requireRole(role) {\n  return (req, res, next) => {\n    if (!req.user) return res.status(401).json({ error: \"Log in first\" });\n    if (req.user.role !== role) return res.status(403).json({ error: \"Not allowed\" });\n    next();\n  };\n}\n\napp.delete(\"/api/courses/:id\", requireRole(\"ADMIN\"), deleteCourse);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a middleware that rejects requests without a valid session with status 401, and apply it to one route.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Backend Development: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which HTTP method is normally used to create a new resource?",
+            "options": [
+              "GET",
+              "POST",
+              "DELETE"
+            ],
+            "correctIndex": 1,
+            "explanation": "POST creates; GET only reads."
+          },
+          {
+            "prompt": "How should passwords be stored?",
+            "options": [
+              "Encrypted with a key kept in the browser",
+              "As plain text",
+              "As salted hashes from a slow algorithm such as bcrypt or scrypt"
+            ],
+            "correctIndex": 2,
+            "explanation": "Hashing is one-way, and slow hashes resist guessing."
+          },
+          {
+            "prompt": "Why must authorization be checked on the server?",
+            "options": [
+              "Browsers are slow",
+              "Users can bypass anything that only runs in the browser",
+              "Servers are faster"
+            ],
+            "correctIndex": 1,
+            "explanation": "Client-side checks are only for convenience."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Database",
+      "summary": "Model data in tables, relate them, and use SQL and PostgreSQL for CRUD operations.",
+      "lessons": [
+        {
+          "title": "SQL, PostgreSQL and tables",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A **relational database** stores data in tables of rows and columns. **PostgreSQL** is a powerful free database. Each table has a **primary key** that uniquely identifies a row. Choose proper column types (text, integer, boolean, timestamp) and add constraints such as `NOT NULL` and `UNIQUE`.\n\n### In depth\nA relational database stores data in tables of rows and columns. Each table needs a **primary key** to identify rows uniquely. Choose precise types (`INTEGER`, `TEXT`, `BOOLEAN`, `TIMESTAMP`) and add constraints: `NOT NULL`, `UNIQUE`, `CHECK (price >= 0)`. The core statements are `SELECT` (read), `INSERT` (create), `UPDATE` (change) and `DELETE` (remove). Always add a `WHERE` clause to `UPDATE` and `DELETE`, or they affect every row.\n\n### Common mistakes\n- Running `DELETE FROM users;` without a `WHERE` clause.\n- Storing money in floating-point columns. Use integer cents or `NUMERIC`.\n\n### Check yourself\n**Q:** What does a PRIMARY KEY guarantee?\n\n**A:** Each row has a unique, non-null identifier.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "Create a table",
+              "code": "CREATE TABLE students (\n  id SERIAL PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE,\n  full_name TEXT NOT NULL,\n  created_at TIMESTAMP NOT NULL DEFAULT now()\n);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a courses table with an id, a unique title, a level and a created_at timestamp.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Relationships and CRUD operations",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "A **foreign key** links one table to another, such as an enrollment row pointing to a student and a course. CRUD means Create (`INSERT`), Read (`SELECT`), Update (`UPDATE`) and Delete (`DELETE`). Always include a `WHERE` clause on updates and deletes, or you will change every row. Use `JOIN` to combine related tables.\n\n### In depth\nRelationships use **foreign keys**: an `orders.user_id` column that references `users.id`. One-to-many is a foreign key on the 'many' side; many-to-many needs a *join table* holding both ids. `JOIN` combines tables in a query: `SELECT u.name, o.total FROM users u JOIN orders o ON o.user_id = u.id;`. Foreign keys protect integrity, because the database refuses an order for a user that does not exist. CRUD maps to SQL: Create=INSERT, Read=SELECT, Update=UPDATE, Delete=DELETE.\n\n### Common mistakes\n- Joining without an `ON` condition, which produces every combination of rows.\n- Skipping foreign keys 'for speed' and ending up with orphaned records.\n\n### Check yourself\n**Q:** How do you model a many-to-many relationship, such as students and courses?\n\n**A:** With a join table (for example `enrollments`) holding a foreign key to each side.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "Insert, read and join",
+              "code": "INSERT INTO students (email, full_name) VALUES ('sara@example.com', 'Sara Ali');\n\nSELECT s.full_name, c.title\nFROM enrollments e\nJOIN students s ON s.id = e.student_id\nJOIN courses  c ON c.id = e.course_id\nWHERE c.title = 'Web Development';\n\nUPDATE students SET full_name = 'Sara A. Khan' WHERE email = 'sara@example.com';"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create an enrollments table that references students and courses, insert two rows, and list every student with their course title.",
+              "starterCode": null,
+              "solutionNote": "Add REFERENCES students(id) and REFERENCES courses(id) on the foreign key columns, then use two JOINs."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Database: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does a primary key do?",
+            "options": [
+              "Uniquely identifies each row in a table",
+              "Encrypts the table",
+              "Sorts the table"
+            ],
+            "correctIndex": 0,
+            "explanation": "Every row can be found by its key."
+          },
+          {
+            "prompt": "What happens if you run UPDATE without a WHERE clause?",
+            "options": [
+              "Nothing",
+              "Every row is updated",
+              "Only the first row is updated"
+            ],
+            "correctIndex": 1,
+            "explanation": "Always double-check your WHERE clause."
+          },
+          {
+            "prompt": "What is a foreign key?",
+            "options": [
+              "A key that opens the database",
+              "A column that references a row in another table",
+              "A duplicate primary key"
+            ],
+            "correctIndex": 1,
+            "explanation": "Foreign keys connect related tables."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Projects and Portfolio",
+      "summary": "Put everything together by building and publishing real projects.",
+      "lessons": [
+        {
+          "title": "Build a portfolio and a responsive website",
+          "type": "READING",
+          "estimatedMinutes": 20,
+          "content": "A portfolio proves your skills better than a list of courses. Plan three sections: an introduction, three projects with a short description and links, and a contact method. Keep the design simple, readable and responsive. Write about what you built, what problem it solved and what you learned.\n\nCheck your work with a checklist: semantic HTML, alt text on images, a visible keyboard focus style, good contrast, and no horizontal scrolling on a phone.\n\n### In depth\nPlan before you code: list the pages, the content each needs and the one action you want a visitor to take. Sketch a mobile layout first, choose two fonts and a small colour palette, and reuse them everywhere. A portfolio is judged on clarity: a short introduction, three strong projects with a problem, your role, the tools you used and a link to the live site and code. Test with real devices or browser responsive mode, and run a Lighthouse audit for accessibility and performance.\n\n### Common mistakes\n- Showing ten half-finished projects instead of three polished ones.\n- Writing no explanation, so visitors cannot tell what you actually built.\n\n### Check yourself\n**Q:** What three facts should every portfolio project state?\n\n**A:** The problem it solves, your role/what you built, and the technologies used (with links to the live site and code).",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Build your portfolio page and test it at 375px, 768px and 1280px widths. Fix anything that overflows.",
+              "starterCode": null,
+              "solutionNote": "Use the browser's responsive mode in developer tools and check each width."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Build and publish a full-stack project",
+          "type": "READING",
+          "estimatedMinutes": 25,
+          "content": "Plan a small full-stack app, for example a notes app. Start with the data (a notes table), then the API (list, create, update, delete), then the React screens that call it. Add validation, loading states and error messages.\n\nTo publish, push your code to a Git repository and deploy the frontend and backend to a free hosting service. Never commit passwords or secret keys; keep them in environment variables and add a README that explains how to run the project.\n\n### In depth\nA full-stack project connects every layer: frontend, API, database and deployment. Start with one thin vertical slice (for example, 'list items from the database on a page') and grow it. Keep configuration in environment variables, never in the repository, and commit a `.env.example` so others know what is needed. Deploy the database, the API and the frontend, then test the live URL as a stranger would. Write a README that explains what it does, how to run it and what you would improve next.\n\n### Common mistakes\n- Committing `.env` files with real secrets.\n- Leaving deployment to the last hour. Deploy a basic version early and redeploy often.\n\n### Check yourself\n**Q:** Why commit a `.env.example` but not `.env`?\n\n**A:** The example documents required settings without exposing real secrets.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "List the tables, API routes and screens for your project on paper before writing code, then build the smallest working version first.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Projects and Portfolio: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What should never be committed to a public repository?",
+            "options": [
+              "A README",
+              "Passwords and secret keys",
+              "Source code"
+            ],
+            "correctIndex": 1,
+            "explanation": "Keep secrets in environment variables."
+          },
+          {
+            "prompt": "Which is the best order for building a full-stack feature?",
+            "options": [
+              "Data model, API, then screens",
+              "Colors, then everything else",
+              "Deployment first"
+            ],
+            "correctIndex": 0,
+            "explanation": "Build from the data outward and test each layer."
+          },
+          {
+            "prompt": "What makes a portfolio project convincing?",
+            "options": [
+              "A long list of technologies only",
+              "A clear description, working demo and source code",
+              "Many screenshots with no explanation"
+            ],
+            "correctIndex": 1,
+            "explanation": "Show the problem, your solution and the result."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Web Development: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "Which three languages make up the core of the browser frontend?",
+        "options": [
+          "HTML, CSS and JavaScript",
+          "SQL, Python and Java",
+          "PHP, Ruby and Go"
+        ],
+        "correctIndex": 0,
+        "explanation": "HTML structures, CSS styles and JavaScript adds behavior."
+      },
+      {
+        "prompt": "Which tool lets you run JavaScript on a server?",
+        "options": [
+          "React",
+          "Node.js",
+          "CSS Grid"
+        ],
+        "correctIndex": 1,
+        "explanation": "Node.js is a JavaScript runtime outside the browser."
+      },
+      {
+        "prompt": "What is the best way to make a layout adapt to different screen widths?",
+        "options": [
+          "Use fixed pixel widths everywhere",
+          "Use flexible layouts and media queries",
+          "Zoom the page"
+        ],
+        "correctIndex": 1,
+        "explanation": "Responsive design adapts to the available space."
+      },
+      {
+        "prompt": "In React, how do you update a component's data over time?",
+        "options": [
+          "With state set through the setter from useState",
+          "By editing the variable directly",
+          "By reloading the page"
+        ],
+        "correctIndex": 0,
+        "explanation": "State updates trigger a re-render."
+      },
+      {
+        "prompt": "Which SQL clause limits which rows an UPDATE changes?",
+        "options": [
+          "ORDER BY",
+          "WHERE",
+          "GROUP BY"
+        ],
+        "correctIndex": 1,
+        "explanation": "WHERE filters the affected rows."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Personal portfolio website",
+      "brief": "Build a responsive portfolio page with an introduction, three project cards and a contact form. It must be accessible and look good on a phone.",
+      "deliverables": [
+        "Semantic HTML with alt text on images",
+        "Responsive layout using Flexbox or Grid",
+        "At least one interactive JavaScript feature"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Full-stack notes application",
+      "brief": "Build a notes app where users sign up, log in, and create, edit and delete their own notes. Use React for the interface, Express for the API and PostgreSQL for storage, then publish it.",
+      "deliverables": [
+        "A React interface with loading and error states",
+        "A REST API with validation and authentication",
+        "A PostgreSQL schema with a foreign key from notes to users",
+        "A README with setup steps and a live link"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "MDN Learn Web Development",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn",
+      "kind": "docs"
+    },
+    {
+      "title": "React documentation",
+      "url": "https://react.dev/learn",
+      "kind": "docs"
+    },
+    {
+      "title": "Node.js learning guides",
+      "url": "https://nodejs.org/en/learn",
+      "kind": "docs"
+    },
+    {
+      "title": "PostgreSQL tutorial",
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "kind": "docs"
+    }
+  ]
+}

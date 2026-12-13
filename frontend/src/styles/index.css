@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #040e2b;
+  --brand: #3478f6;
+  --brand-bright: #5796ff;
+  --purple: #7c5cff;
+  --text: #ffffff;
+  --muted: #aab4cc;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+body { margin: 0; min-height: 100vh; background: var(--bg); }
+.gradient-text { background: linear-gradient(90deg, #3c8dfb, #7a3cfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glass { background: rgba(14, 32, 78, 0.55); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ───── Phase 2 design system ───── */
+h1, h2, h3, .font-display { font-family: Sora, Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 3px; border-radius: 8px; }
+.container-x { width: min(1240px, 100% - 3rem); margin-inline: auto; }
+
+.btn { white-space: nowrap; position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.5rem; border-radius: 999px; font-weight: 600; font-size: .95rem; overflow: hidden; transition: box-shadow .35s var(--ease-cinematic), border-color .35s, background .35s; }
+.btn-primary { background: linear-gradient(90deg, #1a96fb, #6a47fa); box-shadow: 0 8px 30px -8px rgba(26,150,251,.75); }
+.btn-primary:hover { box-shadow: 0 12px 40px -6px rgba(87,150,255,.95); }
+.btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s var(--ease-cinematic); }
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn-ghost { border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.03); }
+.btn-ghost:hover { border-color: rgba(87,150,255,.8); background: rgba(87,150,255,.1); }
+
+.card { position: relative; border-radius: 22px; border: 1px solid rgba(255,255,255,.09); background: linear-gradient(180deg, rgba(16,36,86,.7), rgba(9,24,62,.8)); overflow: hidden; transition: border-color .4s var(--ease-cinematic), box-shadow .4s var(--ease-cinematic); }
+.card:hover { border-color: rgba(87,150,255,.55); box-shadow: 0 20px 60px -20px rgba(52,120,246,.55); }
+
+/* animated aurora background */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aurora::before, .aurora::after { content: ''; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .35; animation: drift 22s ease-in-out infinite alternate; }
+.aurora::before { background: radial-gradient(circle, #3478f6, transparent 65%); top: -20vmax; left: -15vmax; }
+.aurora::after { background: radial-gradient(circle, #7c5cff, transparent 65%); bottom: -25vmax; right: -15vmax; animation-delay: -9s; }
+@keyframes drift { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.15); } }
+
+/* loading skeleton */
+.skeleton { position: relative; overflow: hidden; background: rgba(255,255,255,.06); border-radius: 14px; }
+.skeleton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.09), transparent); transform: translateX(-100%); animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+.input { width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: .8rem 1rem; color: #fff; transition: border-color .25s, box-shadow .25s; }
+.input::placeholder { color: #7f8bab; }
+.input:focus { outline: none; border-color: var(--brand-bright); box-shadow: 0 0 0 4px rgba(87,150,255,.18); }
+
+html.lenis, html.lenis body { height: auto; }
+@media (prefers-reduced-motion: reduce) { .aurora::before, .aurora::after, .skeleton::after { animation: none; } }

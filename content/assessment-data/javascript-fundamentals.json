@@ -1,0 +1,197 @@
+{
+  "slug": "javascript-fundamentals",
+  "title": "JavaScript Fundamentals",
+  "skill": "JavaScript",
+  "description": "Variables, equality, arrays, the DOM and async code, including two practical output questions.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "javascript",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "Which keyword declares a variable that cannot be reassigned?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "let",
+        "const",
+        "var",
+        "static"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Use const unless you need to reassign.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does typeof null return?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "\"null\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"number\""
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "This is a long-standing JavaScript quirk.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which operator compares both value and type?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "==",
+        "===",
+        "=",
+        "!="
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Strict equality does no type conversion.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does [1, 2, 3].map(n => n * 2) return?",
+      "code": null,
+      "topic": "Functions and arrays",
+      "options": [
+        "6",
+        "[2, 4, 6]",
+        "[1, 2, 3]",
+        "undefined"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "map returns a new array with each item transformed.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which array method returns only the items that pass a test?",
+      "code": null,
+      "topic": "Functions and arrays",
+      "options": [
+        "map",
+        "find",
+        "filter",
+        "reduce"
+      ],
+      "correctIndex": 2,
+      "correctIndexes": [
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "filter keeps the items where the callback is truthy.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these values are falsy in JavaScript? (select all that apply)",
+      "code": null,
+      "topic": "Functions and arrays",
+      "options": [
+        "0",
+        "\"\" (an empty string)",
+        "null",
+        "\"0\" (the text zero)",
+        "[] (an empty array)"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Non-empty strings (even \"0\") and all arrays are truthy.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is the safest way to show text typed by a user on the page?",
+      "code": null,
+      "topic": "DOM and async",
+      "options": [
+        "innerHTML",
+        "textContent",
+        "document.write",
+        "eval"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "textContent treats the value as plain text, so no script can run.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does await do inside an async function?",
+      "code": null,
+      "topic": "DOM and async",
+      "options": [
+        "Pauses the function until the promise settles",
+        "Makes the code run in parallel",
+        "Cancels the promise",
+        "Catches errors automatically"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "await waits for the result without blocking the page.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What does this code print?",
+      "code": "console.log(2 + \"2\");",
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "22",
+        "\"22\""
+      ],
+      "explanation": "The number is converted to text, so the two values are joined.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What does this code print? (copy the output exactly as Node.js shows it)",
+      "code": "console.log([10, 1, 3].sort());",
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "[ 1, 10, 3 ]",
+        "[1,10,3]"
+      ],
+      "explanation": "sort() with no argument compares items as text, so 10 comes before 3.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

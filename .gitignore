@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+backend/.snapshot-before.json
+e2e-screenshots/
+final-results.txt

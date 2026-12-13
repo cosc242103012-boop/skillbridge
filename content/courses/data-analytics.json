@@ -1,0 +1,459 @@
+{
+  "slug": "data-analytics",
+  "title": "Data Analytics",
+  "pathKey": "data-analytics",
+  "category": "Data",
+  "summary": "Turn raw data into clear answers with spreadsheets, SQL, Python and charts.",
+  "overview": "Data analytics is the practice of collecting, cleaning and examining data so that people can make better decisions. This path teaches the full workflow: start with a question, check and clean the data, explore it with SQL and Python, and communicate what you found with honest charts.",
+  "objectives": [
+    "Turn a vague request into a measurable question",
+    "Recognise data types, tables, rows and columns",
+    "Clean data: missing values, duplicates and inconsistent formats",
+    "Summarise data with averages, medians and groups",
+    "Query a table with SQL SELECT, WHERE, GROUP BY and JOIN",
+    "Use Python and pandas for basic analysis",
+    "Choose the right chart and avoid misleading visuals",
+    "Present findings as a short data story"
+  ],
+  "prerequisites": [
+    "Basic computer skills",
+    "Comfort with simple arithmetic and percentages"
+  ],
+  "difficulty": "BEGINNER",
+  "estimatedHours": 10,
+  "coverImageUrl": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=70",
+  "badge": "New",
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: asking questions and understanding data, cleaning and exploring it, querying with SQL and analysing with Python, then visualising results and presenting a data story.",
+  "modules": [
+    {
+      "title": "Questions and Data Basics",
+      "summary": "Start from the decision, then understand what data you have.",
+      "lessons": [
+        {
+          "title": "From question to metric",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Analysis begins with a **decision**, not with a spreadsheet. Ask who will use the answer and what they will do differently. Then turn the vague question (\"are sales doing well?\") into a **metric** with a definition, a time period and a comparison, such as \"monthly revenue this quarter compared with the same quarter last year\". A clear metric tells you which data you need and when you are finished.\n\n### In depth\nA good analytical question is specific enough to be answered with data and tied to an action. Define each metric precisely: what counts as an active customer, which dates are included, and which records are excluded. Agree the definition with the people who will use the result before you start, because two teams often mean different things by the same word. Write the definition down so the number can be reproduced next month.\n\n### Common mistakes\n- Starting with the data available instead of the decision to be made.\n- Using words like 'engagement' without saying exactly how they are measured.\n\n### Check yourself\n**Q:** Why should a metric include a comparison?\n\n**A:** A number alone has no meaning; comparing with a past period, a target or another group shows whether it is good or bad.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Pick a small business such as a cafe. Write one business question, the metric that answers it, the time period and what you will compare it with.",
+              "starterCode": null,
+              "solutionNote": "Use this pattern: \"How did [metric] change over [period] compared with [baseline]?\""
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Tables, rows, columns and data types",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Most data lives in **tables**. Each **row** is one record (an order, a student, a visit) and each **column** is one attribute with a **data type**: number, text, date or true/false. Knowing the type matters, because you can add numbers but not text, and dates need a consistent format. A column that identifies each row, such as an order id, is called a **key**.\n\n### In depth\nCheck each column's type before analysing. Numbers stored as text will sort wrongly ('100' comes before '9'), and dates in mixed formats produce silent errors. A key must be unique and never empty; when two tables share a key you can join them. Wide tables (many columns) and long tables (many rows) suit different tasks, and tidy data keeps one observation per row and one variable per column.\n\n### Common mistakes\n- Treating identifiers such as phone numbers as numbers to be averaged.\n- Assuming a column is unique without checking for repeated values.\n\n### Check yourself\n**Q:** Why is 'order_id' a poor column to average?\n\n**A:** It is an identifier, not a quantity, so its average has no meaning.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "A small orders table",
+              "code": "order_id | customer | order_date | amount | paid\n1001     | Ayesha   | 2026-03-02 | 45.00  | true\n1002     | Bilal    | 2026-03-02 | 30.50  | true\n1003     | Ayesha   | 2026-03-05 | 12.00  | false"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "For the table above, name the data type of each column and say which column is the key.",
+              "starterCode": null,
+              "solutionNote": "order_id is the key. amount is a number, order_date is a date, paid is true/false."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Questions and Data Basics: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is one row in a table?",
+            "options": [
+              "One record, such as a single order",
+              "One attribute of every record",
+              "A chart"
+            ],
+            "correctIndex": 0,
+            "explanation": "A row is a single record."
+          },
+          {
+            "prompt": "Which is a good metric?",
+            "options": [
+              "Monthly revenue this quarter compared with last year",
+              "Sales are doing well",
+              "Lots of customers"
+            ],
+            "correctIndex": 0,
+            "explanation": "A good metric has a definition, a period and a comparison."
+          },
+          {
+            "prompt": "What does a key column do?",
+            "options": [
+              "Identifies each row uniquely",
+              "Colours the table",
+              "Sorts the table"
+            ],
+            "correctIndex": 0,
+            "explanation": "A key such as order_id uniquely identifies a record."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cleaning and Exploring Data",
+      "summary": "Make the data trustworthy, then describe it.",
+      "lessons": [
+        {
+          "title": "Cleaning messy data",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Real data is untidy. Common problems are **missing values**, **duplicate rows**, **inconsistent formats** (\"Karachi\", \"karachi \", \"KHI\") and **impossible values** (an age of 250). Cleaning means finding each problem, deciding on a fix and recording what you changed. Never overwrite the original file: keep the raw data and write cleaned data to a new one, so your work can be repeated and checked.\n\n### In depth\nCleaning is a sequence of decisions, and each decision should be recorded. For missing values you can remove the rows, fill them with a sensible value, or keep them and mark them, depending on how many there are and why they are missing. Check duplicates against a key, not just whole-row equality. After cleaning, re-count the rows and compare totals with the raw data so that you know exactly what changed.\n\n### Common mistakes\n- Overwriting the only copy of the raw file.\n- Filling missing values with zero when zero means something different from unknown.\n\n### Check yourself\n**Q:** What should you do after cleaning to check you did not lose data by accident?\n\n**A:** Compare row counts and key totals before and after, and explain every difference.",
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Basic cleaning with pandas",
+              "code": "import pandas as pd\n\ndf = pd.read_csv(\"orders.csv\")\ndf = df.drop_duplicates()\ndf[\"customer\"] = df[\"customer\"].str.strip().str.title()\ndf[\"order_date\"] = pd.to_datetime(df[\"order_date\"], errors=\"coerce\")\ndf = df.dropna(subset=[\"amount\"])\ndf.to_csv(\"orders_clean.csv\", index=False)"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "List three cleaning problems you might find in a customer list and the fix you would apply to each.",
+              "starterCode": null,
+              "solutionNote": "Think of duplicate customers, spelling differences in city names and empty phone numbers."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Summarising with mean, median and groups",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A **summary statistic** describes many values with one number. The **mean** is the sum divided by the count; the **median** is the middle value when sorted. Because one very large value pulls the mean up, the median is better for skewed data such as salaries. A **group summary** repeats the calculation for each category, for example average order value per city. Always look at the count too: an average of two orders is weak evidence.\n\n### In depth\nDescribe the shape of the data before trusting one number. Compare the mean and the median: a large gap suggests skew or outliers. The range and the spread show how consistent values are. When grouping, show the count of each group as well, and be careful when comparing groups of very different sizes. A percentage of a small group can look dramatic while meaning little.\n\n### Common mistakes\n- Reporting an average without looking at outliers.\n- Comparing groups without showing how many records each contains.\n\n### Check yourself\n**Q:** The mean salary is far above the median. What does that suggest?\n\n**A:** A few very high salaries are pulling the mean up, so the data is skewed.",
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Group summaries",
+              "code": "summary = df.groupby(\"city\")[\"amount\"].agg([\"count\", \"mean\", \"median\"])\nprint(summary.sort_values(\"mean\", ascending=False))"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "For the values 10, 12, 11, 13, 200 calculate the mean and the median and explain which describes a typical value better.",
+              "starterCode": null,
+              "solutionNote": "The mean is 49.2 and the median is 12. The outlier 200 distorts the mean."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Cleaning and Exploring Data: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which statistic is least affected by an extreme outlier?",
+            "options": [
+              "Median",
+              "Mean",
+              "Sum"
+            ],
+            "correctIndex": 0,
+            "explanation": "The median depends on the middle position, not the extremes."
+          },
+          {
+            "prompt": "Why keep the raw data file unchanged?",
+            "options": [
+              "So your cleaning can be repeated and checked",
+              "To save disk space",
+              "Because cleaning is not allowed"
+            ],
+            "correctIndex": 0,
+            "explanation": "Raw data is the evidence your work starts from."
+          },
+          {
+            "prompt": "What does a group summary do?",
+            "options": [
+              "Repeats a calculation for each category",
+              "Deletes categories",
+              "Draws a map"
+            ],
+            "correctIndex": 0,
+            "explanation": "For example, average order value for each city."
+          }
+        ]
+      }
+    },
+    {
+      "title": "SQL and Python Analysis",
+      "summary": "Ask precise questions of a table and automate the work.",
+      "lessons": [
+        {
+          "title": "Querying data with SQL",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**SQL** reads and summarises data stored in databases. **SELECT** chooses columns, **WHERE** filters rows, **GROUP BY** makes one row per group and **ORDER BY** sorts. Aggregate functions such as COUNT, SUM and AVG work on groups. A **JOIN** combines two tables using a shared key, for example orders with customers. Filter first, then group, then sort, and read the query from the inside out.\n\n### In depth\nThink in the order SQL runs: FROM and JOIN choose the tables, WHERE filters rows, GROUP BY forms groups, HAVING filters groups, SELECT chooses columns and ORDER BY sorts. Use an INNER JOIN when you need only matching rows and a LEFT JOIN to keep every row from the first table even without a match. Always check row counts after a join: an unexpected increase usually means a many-to-many match on the key.\n\n### Common mistakes\n- Joining on the wrong column and silently multiplying rows.\n- Filtering grouped results with WHERE instead of HAVING.\n\n### Check yourself\n**Q:** Which clause filters groups after aggregation?\n\n**A:** HAVING filters groups; WHERE filters individual rows before grouping.",
+          "codeExamples": [
+            {
+              "language": "sql",
+              "title": "Revenue per city",
+              "code": "SELECT c.city, COUNT(*) AS orders, SUM(o.amount) AS revenue\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE o.paid = true\nGROUP BY c.city\nORDER BY revenue DESC;"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a query that returns the five biggest paid orders from an orders table, showing order_id and amount.",
+              "starterCode": "SELECT",
+              "solutionNote": "Use WHERE paid = true, ORDER BY amount DESC and LIMIT 5."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Analysing with Python and pandas",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**pandas** is a Python library for tables, called DataFrames. You can load a CSV, filter rows, add calculated columns, group and summarise, all in a few lines, and the script can be re-run on tomorrow's data. Work in small steps and print results often. Use clear column names, and write down assumptions as comments so a colleague can follow your reasoning.\n\n### In depth\nBuild an analysis in small, checked steps: load, inspect with head and info, clean, calculate, then summarise. Keep the script in a file so it can be re-run when new data arrives. Prefer clear names, avoid changing a DataFrame in many hidden places, and verify results against a calculation you can do by hand on a small sample. Notebooks are useful for exploring but a final script is easier to repeat.\n\n### Common mistakes\n- Never looking at the first rows and the column types after loading.\n- Changing data in place so that the original values cannot be recovered.\n\n### Check yourself\n**Q:** Why verify a pandas result by hand on a small sample?\n\n**A:** It catches mistakes in filters, joins or formulas that still run without errors.",
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Filter, calculate, summarise",
+              "code": "df = pd.read_csv(\"orders_clean.csv\")\npaid = df[df[\"paid\"] == True].copy()\npaid[\"month\"] = paid[\"order_date\"].dt.to_period(\"M\")\nmonthly = paid.groupby(\"month\")[\"amount\"].sum()\nprint(monthly)"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Using any small CSV you have, load it, filter to one category and print the total of one numeric column.",
+              "starterCode": null,
+              "solutionNote": "Use df[df[\"column\"] == value] and then .sum() on the column."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "SQL and Python Analysis: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which SQL clause filters rows before grouping?",
+            "options": [
+              "WHERE",
+              "ORDER BY",
+              "LIMIT"
+            ],
+            "correctIndex": 0,
+            "explanation": "WHERE removes rows before GROUP BY runs."
+          },
+          {
+            "prompt": "What does a JOIN do?",
+            "options": [
+              "Combines rows from two tables using a shared key",
+              "Deletes a table",
+              "Renames a column"
+            ],
+            "correctIndex": 0,
+            "explanation": "Joins link related tables."
+          },
+          {
+            "prompt": "What is a pandas DataFrame?",
+            "options": [
+              "A table of rows and columns",
+              "A chart type",
+              "A database server"
+            ],
+            "correctIndex": 0,
+            "explanation": "A DataFrame is pandas' table structure."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Visualising and Presenting",
+      "summary": "Show the answer clearly and honestly.",
+      "lessons": [
+        {
+          "title": "Choosing the right chart",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Pick the chart for the question. Use a **line chart** for change over time, a **bar chart** to compare categories, a **histogram** for the spread of one number and a **scatter plot** for the relationship between two numbers. Start bar charts at zero, label axes with units, use few colours and give the chart a title that states the finding. Avoid 3D effects and pie charts with many slices because they are hard to read accurately.\n\n### In depth\nDecide what the reader should notice and design for that. Sort bars by value unless there is a natural order, direct-label lines instead of using a legend where possible, and use colour to highlight one thing rather than to decorate. Keep consistent scales when charts are compared side by side. Check that the chart is readable in greyscale and by people who cannot distinguish certain colours.\n\n### Common mistakes\n- Using a truncated axis that makes a small change look huge.\n- Putting too many categories or colours in one chart.\n\n### Check yourself\n**Q:** Which chart suits the link between study hours and exam score?\n\n**A:** A scatter plot, because it shows the relationship between two numeric variables.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "For each question choose a chart type: monthly revenue over a year, revenue by city, and the link between ad spend and sales.",
+              "starterCode": null,
+              "solutionNote": "Line chart, bar chart and scatter plot."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Telling a data story",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Findings only matter if people understand and act on them. Structure the story as **context** (the question), **finding** (what the data shows, with one or two key numbers), **meaning** (why it matters) and **recommendation** (what to do). Be honest about limits: sample size, missing data and correlation that is not proof of cause. Keep the audience in mind and lead with the answer, not the method.\n\n### In depth\nLead with the answer, then support it with the one or two charts that matter most. Name the decision the audience can take. Explain uncertainty in plain language, for example 'based on 120 responses from one city'. Anticipate the first question a sceptical reader will ask, and answer it. Share the data and method in an appendix so that others can check your work.\n\n### Common mistakes\n- Showing every analysis you tried instead of the one that matters.\n- Presenting a correlation as though it proves a cause.\n\n### Check yourself\n**Q:** What belongs at the start of a data story?\n\n**A:** The main finding and why it matters, before the method.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Write a five-sentence summary of a finding for a manager, following context, finding, meaning, limits and recommendation.",
+              "starterCode": null,
+              "solutionNote": "Put the most important number in the first or second sentence."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Visualising and Presenting: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which chart best shows change over time?",
+            "options": [
+              "Line chart",
+              "Pie chart with many slices",
+              "Scatter plot of unrelated values"
+            ],
+            "correctIndex": 0,
+            "explanation": "Line charts show trends along a time axis."
+          },
+          {
+            "prompt": "Why should bar charts start at zero?",
+            "options": [
+              "Bar length represents value, so a cut axis exaggerates differences",
+              "Zero looks nicer",
+              "It is a software rule"
+            ],
+            "correctIndex": 0,
+            "explanation": "A truncated bar misleads the reader."
+          },
+          {
+            "prompt": "Does correlation prove one thing causes another?",
+            "options": [
+              "No, it only shows the values move together",
+              "Yes, always",
+              "Only for small data"
+            ],
+            "correctIndex": 0,
+            "explanation": "Other factors may explain the pattern."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Data Analytics: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "What should an analysis start with?",
+        "options": [
+          "A decision or question the answer will inform",
+          "A chart type",
+          "A large dataset"
+        ],
+        "correctIndex": 0,
+        "explanation": "The question decides which data and metric you need."
+      },
+      {
+        "prompt": "Which is a duplicate-handling step in cleaning?",
+        "options": [
+          "Remove repeated rows after checking they are true duplicates",
+          "Delete the whole file",
+          "Ignore them"
+        ],
+        "correctIndex": 0,
+        "explanation": "Duplicates inflate counts and totals."
+      },
+      {
+        "prompt": "Which SQL keyword combines tables?",
+        "options": [
+          "JOIN",
+          "ORDER",
+          "LIMIT"
+        ],
+        "correctIndex": 0,
+        "explanation": "JOIN links rows using a shared key."
+      },
+      {
+        "prompt": "A histogram shows what?",
+        "options": [
+          "The spread of one numeric variable",
+          "A trend in time only",
+          "Parts of a whole"
+        ],
+        "correctIndex": 0,
+        "explanation": "Histograms bin values to show their distribution."
+      },
+      {
+        "prompt": "What is an honest way to present limits?",
+        "options": [
+          "State sample size, missing data and that correlation is not causation",
+          "Hide uncertain results",
+          "Use bigger fonts"
+        ],
+        "correctIndex": 0,
+        "explanation": "Honest limits build trust."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Clean and summarise a dataset",
+      "brief": "Take a small public or self-made CSV, clean it and produce three group summaries with notes on what you changed.",
+      "deliverables": [
+        "The raw and cleaned files",
+        "A short log of cleaning steps",
+        "Three summary tables with one-sentence findings"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "End-to-end analysis and report",
+      "brief": "Choose a question, find or create a dataset of at least 200 rows, clean it, analyse it with SQL or pandas, make three honest charts and present a one-page data story.",
+      "deliverables": [
+        "The question and metric definition",
+        "Cleaning log and the cleaned data",
+        "The queries or script used",
+        "Three charts with titles that state the finding",
+        "A one-page story with limits and a recommendation"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "pandas getting started",
+      "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+      "kind": "docs"
+    },
+    {
+      "title": "Kaggle Learn",
+      "url": "https://www.kaggle.com/learn",
+      "kind": "docs"
+    },
+    {
+      "title": "Khan Academy statistics and probability",
+      "url": "https://www.khanacademy.org/math/statistics-probability",
+      "kind": "docs"
+    }
+  ]
+}

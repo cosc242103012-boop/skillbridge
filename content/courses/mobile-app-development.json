@@ -1,0 +1,453 @@
+{
+  "slug": "mobile-app-development",
+  "title": "Mobile App Development",
+  "pathKey": "mobile-app-development",
+  "category": "Mobile",
+  "summary": "Create cross-platform apps for iOS and Android with React Native.",
+  "overview": "With React Native and Expo you write one JavaScript or TypeScript codebase that runs on both iOS and Android. This path teaches the core components, layout, navigation, state, device features and how to release an app.",
+  "objectives": [
+    "Create and run an Expo project on a phone or emulator",
+    "Build screens with core components and Flexbox layout",
+    "Handle user input, lists and state",
+    "Navigate between screens",
+    "Use device features such as storage",
+    "Fetch data from an API and prepare a release build"
+  ],
+  "prerequisites": [
+    "JavaScript and basic React (components, props, state)",
+    "Node.js installed"
+  ],
+  "difficulty": "INTERMEDIATE",
+  "estimatedHours": 18,
+  "coverImageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70",
+  "badge": null,
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: cross-platform fundamentals, building UI with components, navigation and device features, then data and releasing your app.",
+  "modules": [
+    {
+      "title": "Cross-platform Fundamentals",
+      "summary": "How React Native works and how to start a project.",
+      "lessons": [
+        {
+          "title": "What React Native is and how to start",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "React Native lets you build native mobile interfaces with React. Your components render real native views, not web pages. **Expo** is a toolkit that makes development easier: you can run your app on a real phone with the Expo Go app and see changes instantly. Start a project from the terminal.\n\n### In depth\nReact Native lets you build native iOS and Android apps with React and JavaScript or TypeScript. Components such as `View` and `Text` render real native widgets, not web pages. Expo is the quickest way to start: create a project, scan a QR code to run on your phone, and use Expo's libraries for camera, storage and more. You write one codebase and adjust platform differences with `Platform.OS` when needed.\n\n### Common mistakes\n- Using HTML elements such as `div` and `p`, which do not exist in React Native.\n- Testing only in a simulator and never on a real phone.\n\n### Check yourself\n**Q:** Which component displays text in React Native?\n\n**A:** `Text` (all visible text must be inside it).",
+          "codeExamples": [
+            {
+              "language": "bash",
+              "title": "Create and run an app",
+              "code": "npx create-expo-app@latest my-app\ncd my-app\nnpx expo start"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create an Expo project, run it on your phone or an emulator, and change the text on the first screen.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Core components and styling",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Instead of div and span you use `View` and `Text`. Styles are JavaScript objects created with `StyleSheet`, and layout uses **Flexbox** with the main axis vertical by default. Common components are `Image`, `Pressable`, `TextInput`, `ScrollView` and `FlatList`.\n\n### In depth\nCore components include `View`, `Text`, `Image`, `ScrollView`, `TextInput` and `Pressable`. Style with `StyleSheet.create` objects using camelCase properties (`backgroundColor`). Layout uses Flexbox, and the default direction is **column**, unlike the web. Sizes are density-independent units, so you rarely use pixels. Use `SafeAreaView` to keep content out of notches and system bars.\n\n### Common mistakes\n- Assuming Flexbox rows are the default.\n- Ignoring the safe area, so content is hidden behind the notch.\n\n### Check yourself\n**Q:** What is the default `flexDirection` in React Native?\n\n**A:** `column`.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "A simple screen",
+              "code": "import { View, Text, Pressable, StyleSheet } from \"react-native\";\n\nexport default function Welcome() {\n  return (\n    <View style={styles.container}>\n      <Text style={styles.title}>Welcome to SkillBridge</Text>\n      <Pressable style={styles.button} onPress={() => alert(\"Hello!\")}>\n        <Text style={styles.buttonText}>Start</Text>\n      </Pressable>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: { flex: 1, alignItems: \"center\", justifyContent: \"center\", padding: 24 },\n  title: { fontSize: 24, fontWeight: \"700\", marginBottom: 16 },\n  button: { backgroundColor: \"#3478f6\", paddingVertical: 12, paddingHorizontal: 24, borderRadius: 12 },\n  buttonText: { color: \"#fff\", fontWeight: \"600\" },\n});"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Build a profile card with an image, a name, a short bio and a button.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Cross-platform Fundamentals: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does Expo provide?",
+            "options": [
+              "Tools that make developing and running React Native apps easier",
+              "A database",
+              "A new language"
+            ],
+            "correctIndex": 0,
+            "explanation": "Expo simplifies setup, testing and building."
+          },
+          {
+            "prompt": "Which component replaces div for layout?",
+            "options": [
+              "Box",
+              "View",
+              "Section"
+            ],
+            "correctIndex": 1,
+            "explanation": "View is the basic container."
+          },
+          {
+            "prompt": "What is the default main axis for Flexbox in React Native?",
+            "options": [
+              "Vertical (column)",
+              "Horizontal (row)",
+              "Diagonal"
+            ],
+            "correctIndex": 0,
+            "explanation": "Flex direction defaults to column."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Building the Interface",
+      "summary": "Lists, input and state.",
+      "lessons": [
+        {
+          "title": "Lists and forms",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Use `FlatList` for long lists because it renders only the items on screen. Give each item a stable `keyExtractor`. For forms use `TextInput` with state, set the correct `keyboardType`, and show validation messages near the field.\n\nHandle the keyboard's submit key so users can finish a form without leaving the keyboard. Wrap forms in `KeyboardAvoidingView` so the keyboard does not hide fields, and show validation messages when a field loses focus.\n\n### In depth\nRender long lists with `FlatList`, which creates only the visible rows. Provide a stable `keyExtractor` and a `renderItem` function, and handle empty and loading states. For forms use `TextInput` with the right `keyboardType`, `secureTextEntry` for passwords and `autoCapitalize` settings; keep values in state and validate before submitting. Wrap forms in `KeyboardAvoidingView` so the keyboard does not cover the inputs.\n\n### Common mistakes\n- Using `ScrollView` with `map` for thousands of items.\n- Forgetting that the on-screen keyboard can hide inputs.\n\n### Check yourself\n**Q:** Why prefer FlatList over ScrollView for long lists?\n\n**A:** FlatList renders only visible items, saving memory and keeping scrolling smooth.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "A list of courses",
+              "code": "import { FlatList, Text, View } from \"react-native\";\n\nconst courses = [\n  { id: \"1\", title: \"Web Development\" },\n  { id: \"2\", title: \"Python\" },\n];\n\nexport default function CourseList() {\n  return (\n    <FlatList\n      data={courses}\n      keyExtractor={(c) => c.id}\n      renderItem={({ item }) => (\n        <View style={{ padding: 16 }}>\n          <Text>{item.title}</Text>\n        </View>\n      )}\n    />\n  );\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Build a screen with a TextInput and an Add button that adds typed items to a FlatList.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "State and reusable components",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Use `useState` for local state and lift it up when several components need it. Extract repeated UI into small components with clear props. For app-wide state such as the signed-in user, use React Context.\n\nKeep state as close as possible to where it is used and lift it up only when two components need it. A component that only displays data and calls functions it receives is easier to reuse and test than one that owns everything.\n\n### In depth\nKeep state as close as possible to where it is used, and lift it up when siblings must share it. For app-wide data such as the signed-in user, use Context or a state library. Build reusable components (Button, Card, Input) with props for variations and a consistent style, then use them everywhere. Memoise expensive components only after measuring a real problem.\n\n### Common mistakes\n- Prop drilling through many layers instead of using context.\n- Copying styles into every screen.\n\n### Check yourself\n**Q:** When should state be lifted up?\n\n**A:** When two or more components need to read or change the same data; move it to their closest common parent.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Create a reusable Button component with a title and a variant prop (primary or secondary) and use it three times.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Building the Interface: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why use FlatList instead of mapping a ScrollView?",
+            "options": [
+              "It renders only visible items, which saves memory",
+              "It is prettier",
+              "ScrollView is deprecated"
+            ],
+            "correctIndex": 0,
+            "explanation": "FlatList virtualizes long lists."
+          },
+          {
+            "prompt": "What does keyExtractor provide?",
+            "options": [
+              "A stable unique key for each item",
+              "The item's color",
+              "The screen title"
+            ],
+            "correctIndex": 0,
+            "explanation": "Keys help React track items."
+          },
+          {
+            "prompt": "Which prop shows a numeric keyboard on TextInput?",
+            "options": [
+              "keyboardType=\"numeric\"",
+              "inputType=\"number\"",
+              "mode=\"digits\""
+            ],
+            "correctIndex": 0,
+            "explanation": "keyboardType controls the keyboard."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Navigation and Device Features",
+      "summary": "Move between screens and use the device.",
+      "lessons": [
+        {
+          "title": "Navigation",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Expo Router or React Navigation lets users move between screens. A **stack** pushes screens on top of each other, and **tabs** switch between main sections. Pass small parameters such as an id and load the full data on the destination screen.\n\nKeep the bottom tab bar for the three to five main sections only. Deep links such as `myapp://course/42` open the right screen directly, and Expo Router supports them because every screen is a file with its own path.\n\n### In depth\nMobile apps use stacks (push and pop screens), tabs and drawers. React Navigation provides these: define screens, navigate with `navigation.navigate('Details', { id })` and read params from `route.params`. Keep navigation types typed, handle the Android back button and deep links, and decide how signed-out and signed-in users see different stacks. Keep each screen's data loading inside the screen, not the navigator.\n\n### Common mistakes\n- Passing big objects as params instead of an id.\n- Forgetting to handle the Android back button.\n\n### Check yourself\n**Q:** What should you pass as a navigation parameter for a detail screen?\n\n**A:** A small identifier (such as an id); load the full data in the detail screen.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "Navigating with Expo Router",
+              "code": "import { Link, useLocalSearchParams } from \"expo-router\";\nimport { Text, View } from \"react-native\";\n\nexport function Home() {\n  return <Link href=\"/course/42\">Open course 42</Link>;\n}\n\nexport function CourseScreen() {\n  const { id } = useLocalSearchParams();\n  return <View><Text>Course {id}</Text></View>;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a tab layout with Home and Profile, and a detail screen opened from Home.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Storage and device features",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Save small data on the device with AsyncStorage, and secrets such as tokens with SecureStore. Many features need **permissions**, such as camera and location: ask only when needed and explain why. Always handle the case where the user says no.\n\nStorage can fail or be empty, so always provide a default value and wrap reads in `try / catch`. Do not keep large files or secrets in AsyncStorage because it is not encrypted.\n\n### In depth\nUse `AsyncStorage` or `SecureStore` for small data; use `SecureStore` (keychain/keystore) for tokens and secrets, never plain storage. For larger structured data use SQLite. Device features such as camera, location and notifications require **permissions**: explain why you need them, request at the moment of use, and handle denial gracefully with a fallback. Respect battery and privacy: ask for the least access you need.\n\n### Common mistakes\n- Storing tokens in unencrypted storage.\n- Requesting every permission at app launch.\n\n### Check yourself\n**Q:** Where should authentication tokens be stored on a device?\n\n**A:** In secure storage backed by the platform keychain/keystore, not plain AsyncStorage.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Saving a value",
+              "code": "import AsyncStorage from \"@react-native-async-storage/async-storage\";\n\nexport async function saveTheme(theme) {\n  await AsyncStorage.setItem(\"theme\", theme);\n}\n\nexport async function loadTheme() {\n  return (await AsyncStorage.getItem(\"theme\")) ?? \"light\";\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Save the user's name on the device and show it again after the app restarts.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Navigation and Device Features: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Where should an authentication token be stored?",
+            "options": [
+              "In secure storage",
+              "In plain text in the app code",
+              "In the app name"
+            ],
+            "correctIndex": 0,
+            "explanation": "SecureStore uses the platform's secure storage."
+          },
+          {
+            "prompt": "What should you do if a user denies a permission?",
+            "options": [
+              "Handle it gracefully and explain what feature is unavailable",
+              "Crash",
+              "Ask repeatedly"
+            ],
+            "correctIndex": 0,
+            "explanation": "Respect the user's choice."
+          },
+          {
+            "prompt": "What does a stack navigator do?",
+            "options": [
+              "Pushes and pops screens",
+              "Stores data",
+              "Draws charts"
+            ],
+            "correctIndex": 0,
+            "explanation": "Stacks model forward and back navigation."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Data and Releasing Your App",
+      "summary": "Call APIs and ship to the stores.",
+      "lessons": [
+        {
+          "title": "Fetching data from an API",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Use `fetch` inside `useEffect`, keep results in state, and always show loading and error states. Mobile networks fail often, so provide a retry button and avoid blocking the whole screen. Read the base URL from configuration, not hard-coded in every call.\n\n### In depth\nFetch data with `fetch` or a client, show loading and error states, and support retry. Mobile networks are slow and unreliable: cache responses, handle offline mode, use timeouts and paginate. Keep the API base URL in configuration and never ship secrets inside the app, because apps can be unpacked. Authenticate with short-lived tokens and refresh them securely.\n\n### Common mistakes\n- Assuming the network is always fast and available.\n- Embedding private API keys in the app bundle.\n\n### Check yourself\n**Q:** Why can't you keep secret keys inside a mobile app?\n\n**A:** The app package can be inspected, so anything inside it can be extracted.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "Loading data",
+              "code": "import { useEffect, useState } from \"react\";\nimport { ActivityIndicator, Text } from \"react-native\";\n\nexport default function Courses() {\n  const [data, setData] = useState(null);\n  const [error, setError] = useState(\"\");\n\n  useEffect(() => {\n    fetch(\"https://api.example.com/courses\")\n      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(\"Request failed\"))))\n      .then(setData)\n      .catch((e) => setError(e.message));\n  }, []);\n\n  if (error) return <Text>{error}</Text>;\n  if (!data) return <ActivityIndicator />;\n  return <Text>{data.length} courses</Text>;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Show a list from a public API with a spinner while loading and a Retry button if it fails.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Testing and publishing",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Test on both iOS and Android and on small and large screens. Use **EAS Build** to create store-ready builds. You need developer accounts for the Apple App Store and Google Play, app icons, screenshots, a privacy policy and a clear description. Release to a small test group first.\n\n### In depth\nTest logic with unit tests, components with React Native Testing Library and key flows on real devices. Prepare for release: app icon and splash screen, version and build numbers, privacy policy, store screenshots and descriptions. Build with EAS or your own pipeline, test with internal testers (TestFlight, Play internal testing), and then release gradually. Monitor crashes and reviews after launch.\n\n### Common mistakes\n- Submitting without testing on real devices.\n- Missing a privacy policy, which stores require.\n\n### Check yourself\n**Q:** Why release gradually?\n\n**A:** Problems affect only a few users first, so you can fix them before everyone gets the update.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Write a pre-release checklist for your app covering devices, permissions, offline behaviour and store assets.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Data and Releasing Your App: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why show a retry option for network errors?",
+            "options": [
+              "Mobile connections are unreliable",
+              "To confuse users",
+              "It is required by React"
+            ],
+            "correctIndex": 0,
+            "explanation": "Users can recover without restarting the app."
+          },
+          {
+            "prompt": "What does EAS Build do?",
+            "options": [
+              "Creates store-ready app builds in the cloud",
+              "Writes your code",
+              "Designs icons"
+            ],
+            "correctIndex": 0,
+            "explanation": "It produces iOS and Android binaries."
+          },
+          {
+            "prompt": "What should you do before a public release?",
+            "options": [
+              "Test with a small group of real users first",
+              "Release immediately",
+              "Skip testing"
+            ],
+            "correctIndex": 0,
+            "explanation": "Early feedback catches problems."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Mobile App Development: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "What does React Native render?",
+        "options": [
+          "Real native views",
+          "Only web pages",
+          "Images only"
+        ],
+        "correctIndex": 0,
+        "explanation": "Components map to native UI elements."
+      },
+      {
+        "prompt": "Which component is best for long lists?",
+        "options": [
+          "FlatList",
+          "View",
+          "Text"
+        ],
+        "correctIndex": 0,
+        "explanation": "FlatList renders only what is visible."
+      },
+      {
+        "prompt": "Where should small non-sensitive settings be stored?",
+        "options": [
+          "AsyncStorage",
+          "The source code",
+          "The icon"
+        ],
+        "correctIndex": 0,
+        "explanation": "AsyncStorage keeps simple key-value data."
+      },
+      {
+        "prompt": "Which tool builds store-ready apps in the cloud?",
+        "options": [
+          "EAS Build",
+          "Photoshop",
+          "npm audit"
+        ],
+        "correctIndex": 0,
+        "explanation": "EAS Build creates release binaries."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Task manager app",
+      "brief": "Build an app to add, complete and delete tasks, saved on the device so they remain after restart.",
+      "deliverables": [
+        "FlatList of tasks",
+        "Add and complete actions",
+        "Saved with AsyncStorage"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Course explorer app",
+      "brief": "Build a two-tab app that loads courses from an API, shows a detail screen, saves favourites on the device and handles loading, error and offline states.",
+      "deliverables": [
+        "Tab and stack navigation",
+        "API data with loading and error states",
+        "Favourites stored locally",
+        "Tested on iOS and Android",
+        "A README with screenshots"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "React Native docs",
+      "url": "https://reactnative.dev/docs/getting-started",
+      "kind": "docs"
+    },
+    {
+      "title": "Expo documentation",
+      "url": "https://docs.expo.dev/",
+      "kind": "docs"
+    },
+    {
+      "title": "Expo Router",
+      "url": "https://docs.expo.dev/router/introduction/",
+      "kind": "docs"
+    }
+  ]
+}

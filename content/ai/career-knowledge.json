@@ -1,0 +1,1057 @@
+{
+  "_note": "Knowledge base for the career assistant fallback and the skill recommender. Courses and assessments must exist (tested). evidenceTerms must appear in the mapped course text (tested), so a skill is never linked to a course that does not teach it. An empty courses list is deliberate: no SkillBridge course covers it yet.",
+  "skills": [
+    {
+      "name": "HTML & CSS",
+      "aliases": [
+        "HTML",
+        "CSS",
+        "HTML and CSS",
+        "HTML/CSS"
+      ],
+      "courses": [
+        "web-development",
+        "frontend-development"
+      ],
+      "assessments": [
+        "web-fundamentals"
+      ],
+      "evidenceTerms": [
+        "css",
+        "html"
+      ],
+      "relatedTo": [
+        "JavaScript",
+        "React"
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "aliases": [
+        "JS",
+        "ECMAScript"
+      ],
+      "courses": [
+        "javascript",
+        "web-development"
+      ],
+      "assessments": [
+        "javascript-fundamentals"
+      ],
+      "evidenceTerms": [
+        "javascript"
+      ],
+      "relatedTo": [
+        "TypeScript",
+        "React",
+        "Node.js"
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "aliases": [
+        "TS"
+      ],
+      "courses": [],
+      "assessments": [],
+      "evidenceTerms": [],
+      "relatedTo": [
+        "JavaScript",
+        "React"
+      ],
+      "practice": "Convert one of your JavaScript projects to TypeScript and add it to your portfolio."
+    },
+    {
+      "name": "React",
+      "aliases": [
+        "React.js",
+        "ReactJS"
+      ],
+      "courses": [
+        "frontend-development",
+        "web-development"
+      ],
+      "assessments": [],
+      "evidenceTerms": [
+        "react"
+      ],
+      "relatedTo": [
+        "JavaScript",
+        "TypeScript",
+        "HTML & CSS"
+      ]
+    },
+    {
+      "name": "Node.js",
+      "aliases": [
+        "Node",
+        "NodeJS",
+        "Express"
+      ],
+      "courses": [
+        "backend-development",
+        "web-development"
+      ],
+      "assessments": [
+        "backend-api-security"
+      ],
+      "evidenceTerms": [
+        "node",
+        "express"
+      ],
+      "relatedTo": [
+        "JavaScript",
+        "REST APIs",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "REST APIs",
+      "aliases": [
+        "REST",
+        "API",
+        "APIs",
+        "Backend & APIs",
+        "Web APIs"
+      ],
+      "courses": [
+        "backend-development",
+        "full-stack-development"
+      ],
+      "assessments": [
+        "backend-api-security"
+      ],
+      "evidenceTerms": [
+        "rest",
+        "api"
+      ],
+      "relatedTo": [
+        "Node.js",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "SQL",
+      "aliases": [
+        "SQL & Databases",
+        "Databases",
+        "Database"
+      ],
+      "courses": [
+        "database-development"
+      ],
+      "assessments": [
+        "sql-and-databases"
+      ],
+      "evidenceTerms": [
+        "sql"
+      ],
+      "relatedTo": [
+        "PostgreSQL",
+        "Data Analysis"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "aliases": [
+        "Postgres"
+      ],
+      "courses": [
+        "database-development"
+      ],
+      "assessments": [
+        "sql-and-databases"
+      ],
+      "evidenceTerms": [
+        "postgresql"
+      ],
+      "relatedTo": [
+        "SQL",
+        "Node.js"
+      ]
+    },
+    {
+      "name": "Python",
+      "aliases": [
+        "Python 3"
+      ],
+      "courses": [
+        "python-programming"
+      ],
+      "assessments": [
+        "python-fundamentals"
+      ],
+      "evidenceTerms": [
+        "python"
+      ],
+      "relatedTo": [
+        "Data Analysis",
+        "SQL",
+        "Machine Learning"
+      ]
+    },
+    {
+      "name": "Data Analysis",
+      "aliases": [
+        "Data Analytics",
+        "Analytics Basics"
+      ],
+      "courses": [
+        "data-analytics",
+        "python-programming",
+        "database-development"
+      ],
+      "assessments": [
+        "data-analytics-fundamentals",
+        "python-fundamentals",
+        "sql-and-databases"
+      ],
+      "evidenceTerms": [
+        "python",
+        "sql"
+      ],
+      "relatedTo": [
+        "Python",
+        "SQL",
+        "Data Visualization",
+        "Statistics"
+      ]
+    },
+    {
+      "name": "Java",
+      "aliases": [
+        "Core Java"
+      ],
+      "courses": [
+        "java-programming"
+      ],
+      "assessments": [
+        "java-fundamentals"
+      ],
+      "evidenceTerms": [
+        "java"
+      ],
+      "relatedTo": [
+        "Android Development"
+      ]
+    },
+    {
+      "name": "Android Development",
+      "aliases": [
+        "Android",
+        "Kotlin"
+      ],
+      "courses": [
+        "android-app-development"
+      ],
+      "assessments": [],
+      "evidenceTerms": [
+        "android",
+        "kotlin"
+      ],
+      "relatedTo": [
+        "Java",
+        "Mobile Development"
+      ]
+    },
+    {
+      "name": "Mobile Development",
+      "aliases": [
+        "Mobile Apps",
+        "React Native"
+      ],
+      "courses": [
+        "mobile-app-development"
+      ],
+      "assessments": [],
+      "evidenceTerms": [
+        "react native",
+        "mobile"
+      ],
+      "relatedTo": [
+        "React",
+        "Android Development"
+      ]
+    },
+    {
+      "name": "Accessibility",
+      "aliases": [
+        "A11y",
+        "Web Accessibility"
+      ],
+      "courses": [
+        "frontend-development",
+        "ui-ux-design"
+      ],
+      "assessments": [],
+      "evidenceTerms": [
+        "accessib"
+      ],
+      "relatedTo": [
+        "HTML & CSS",
+        "User Research"
+      ]
+    },
+    {
+      "name": "Wireframing",
+      "aliases": [
+        "Wireframes"
+      ],
+      "courses": [
+        "ui-ux-design"
+      ],
+      "assessments": [
+        "ui-ux-fundamentals"
+      ],
+      "evidenceTerms": [
+        "wireframe"
+      ],
+      "relatedTo": [
+        "Prototyping",
+        "Figma"
+      ]
+    },
+    {
+      "name": "Prototyping",
+      "aliases": [
+        "Prototype"
+      ],
+      "courses": [
+        "ui-ux-design"
+      ],
+      "assessments": [
+        "ui-ux-fundamentals"
+      ],
+      "evidenceTerms": [
+        "prototype"
+      ],
+      "relatedTo": [
+        "Wireframing",
+        "Figma"
+      ]
+    },
+    {
+      "name": "User Research",
+      "aliases": [
+        "UX Research"
+      ],
+      "courses": [
+        "ui-ux-design"
+      ],
+      "assessments": [
+        "ui-ux-fundamentals"
+      ],
+      "evidenceTerms": [
+        "research"
+      ],
+      "relatedTo": [
+        "Wireframing",
+        "Design Systems"
+      ]
+    },
+    {
+      "name": "Figma",
+      "aliases": [],
+      "courses": [],
+      "assessments": [],
+      "evidenceTerms": [],
+      "relatedTo": [
+        "Wireframing",
+        "Prototyping",
+        "Design Systems"
+      ],
+      "practice": "Recreate a page of a product you like in Figma, then design your own version."
+    },
+    {
+      "name": "Design Systems",
+      "aliases": [
+        "Design System"
+      ],
+      "courses": [],
+      "assessments": [],
+      "evidenceTerms": [],
+      "relatedTo": [
+        "Figma",
+        "Prototyping"
+      ],
+      "practice": "Build a small component library (buttons, inputs, cards) with documented rules and add it to your portfolio."
+    },
+    {
+      "name": "Git",
+      "aliases": [
+        "GitHub",
+        "Version Control"
+      ],
+      "courses": [
+        "cloud-and-devops"
+      ],
+      "assessments": [
+        "cloud-and-devops-fundamentals"
+      ],
+      "evidenceTerms": [
+        "branch",
+        "commit"
+      ],
+      "relatedTo": [
+        "JavaScript",
+        "Python"
+      ],
+      "practice": "Put every project on GitHub with clear commits and a README. Employers read them."
+    },
+    {
+      "name": "SEO",
+      "aliases": [
+        "Search Engine Optimization"
+      ],
+      "courses": [
+        "digital-marketing"
+      ],
+      "assessments": [
+        "digital-marketing-fundamentals"
+      ],
+      "evidenceTerms": [
+        "seo"
+      ],
+      "relatedTo": [
+        "Content Marketing",
+        "Google Analytics"
+      ]
+    },
+    {
+      "name": "Google Analytics",
+      "aliases": [
+        "Analytics",
+        "Web Analytics"
+      ],
+      "courses": [
+        "digital-marketing"
+      ],
+      "assessments": [
+        "digital-marketing-fundamentals"
+      ],
+      "evidenceTerms": [
+        "analytics"
+      ],
+      "relatedTo": [
+        "SEO",
+        "Data Analysis"
+      ]
+    },
+    {
+      "name": "Content Marketing",
+      "aliases": [
+        "Copywriting"
+      ],
+      "courses": [
+        "digital-marketing"
+      ],
+      "assessments": [
+        "digital-marketing-fundamentals"
+      ],
+      "evidenceTerms": [
+        "content marketing"
+      ],
+      "relatedTo": [
+        "SEO",
+        "Social Media"
+      ]
+    },
+    {
+      "name": "Social Media",
+      "aliases": [
+        "Social Media Marketing"
+      ],
+      "courses": [
+        "digital-marketing"
+      ],
+      "assessments": [
+        "digital-marketing-fundamentals"
+      ],
+      "evidenceTerms": [
+        "social media"
+      ],
+      "relatedTo": [
+        "Content Marketing",
+        "Google Analytics"
+      ]
+    },
+    {
+      "name": "Data Visualization",
+      "aliases": [
+        "Data Visualisation",
+        "Charts",
+        "Dashboards"
+      ],
+      "courses": [
+        "data-analytics"
+      ],
+      "assessments": [
+        "data-analytics-fundamentals"
+      ],
+      "evidenceTerms": [
+        "chart"
+      ],
+      "relatedTo": [
+        "Data Analysis",
+        "Statistics"
+      ]
+    },
+    {
+      "name": "Statistics",
+      "aliases": [
+        "Statistical Analysis",
+        "Descriptive Statistics"
+      ],
+      "courses": [
+        "data-analytics"
+      ],
+      "assessments": [
+        "data-analytics-fundamentals"
+      ],
+      "evidenceTerms": [
+        "median"
+      ],
+      "relatedTo": [
+        "Data Analysis",
+        "Machine Learning"
+      ]
+    },
+    {
+      "name": "Machine Learning",
+      "aliases": [
+        "ML",
+        "Scikit-learn",
+        "Deep Learning",
+        "Artificial Intelligence"
+      ],
+      "courses": [
+        "machine-learning-ai"
+      ],
+      "assessments": [
+        "machine-learning-fundamentals"
+      ],
+      "evidenceTerms": [
+        "model",
+        "overfitting"
+      ],
+      "relatedTo": [
+        "Python",
+        "Statistics",
+        "Data Analysis"
+      ]
+    },
+    {
+      "name": "Cybersecurity",
+      "aliases": [
+        "Security",
+        "Information Security",
+        "InfoSec",
+        "Cyber Security"
+      ],
+      "courses": [
+        "cybersecurity-fundamentals"
+      ],
+      "assessments": [
+        "cybersecurity-fundamentals"
+      ],
+      "evidenceTerms": [
+        "phishing",
+        "encryption"
+      ],
+      "relatedTo": [
+        "Web Security",
+        "Cloud Computing"
+      ]
+    },
+    {
+      "name": "Web Security",
+      "aliases": [
+        "OWASP",
+        "Application Security",
+        "AppSec",
+        "Secure Coding"
+      ],
+      "courses": [
+        "cybersecurity-fundamentals"
+      ],
+      "assessments": [
+        "cybersecurity-fundamentals"
+      ],
+      "evidenceTerms": [
+        "injection",
+        "access control"
+      ],
+      "relatedTo": [
+        "Cybersecurity",
+        "REST APIs"
+      ]
+    },
+    {
+      "name": "Docker",
+      "aliases": [
+        "Containers",
+        "Containerization",
+        "Dockerfile"
+      ],
+      "courses": [
+        "cloud-and-devops"
+      ],
+      "assessments": [
+        "cloud-and-devops-fundamentals"
+      ],
+      "evidenceTerms": [
+        "container",
+        "dockerfile"
+      ],
+      "relatedTo": [
+        "CI/CD",
+        "Cloud Computing",
+        "Git"
+      ]
+    },
+    {
+      "name": "CI/CD",
+      "aliases": [
+        "Continuous Integration",
+        "Continuous Delivery",
+        "GitHub Actions",
+        "DevOps",
+        "Pipelines"
+      ],
+      "courses": [
+        "cloud-and-devops"
+      ],
+      "assessments": [
+        "cloud-and-devops-fundamentals"
+      ],
+      "evidenceTerms": [
+        "pipeline",
+        "continuous integration"
+      ],
+      "relatedTo": [
+        "Git",
+        "Docker"
+      ]
+    },
+    {
+      "name": "Cloud Computing",
+      "aliases": [
+        "Cloud",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "GCP"
+      ],
+      "courses": [
+        "cloud-and-devops"
+      ],
+      "assessments": [
+        "cloud-and-devops-fundamentals"
+      ],
+      "evidenceTerms": [
+        "cloud",
+        "secrets"
+      ],
+      "relatedTo": [
+        "Docker",
+        "CI/CD",
+        "Cybersecurity"
+      ]
+    }
+  ],
+  "starter": [
+    "HTML & CSS",
+    "JavaScript",
+    "Python",
+    "SQL"
+  ],
+  "roles": [
+    {
+      "key": "frontend-developer",
+      "title": "Frontend Developer",
+      "aliases": [
+        "frontend",
+        "front-end",
+        "front end",
+        "web developer",
+        "ui developer"
+      ],
+      "summary": "Builds the parts of websites and apps that people see and use.",
+      "core": [
+        "HTML & CSS",
+        "JavaScript",
+        "React",
+        "Git"
+      ],
+      "growth": [
+        "TypeScript",
+        "Accessibility"
+      ],
+      "courses": [
+        "web-development",
+        "frontend-development"
+      ],
+      "interview": [
+        "Be ready to explain how you would build a small page from a design, step by step.",
+        "Know the difference between layout with flexbox and grid and when you would use each.",
+        "Walk through one project: the problem, your choices, and what you would improve."
+      ]
+    },
+    {
+      "key": "backend-developer",
+      "title": "Backend Developer",
+      "aliases": [
+        "backend",
+        "back-end",
+        "back end",
+        "api developer",
+        "server side"
+      ],
+      "summary": "Builds the servers, databases and APIs behind applications.",
+      "core": [
+        "JavaScript",
+        "Node.js",
+        "REST APIs",
+        "SQL"
+      ],
+      "growth": [
+        "PostgreSQL",
+        "Git"
+      ],
+      "courses": [
+        "backend-development",
+        "database-development"
+      ],
+      "interview": [
+        "Explain what happens between a browser request and the response from your API.",
+        "Be able to design a small database schema and write a join.",
+        "Describe how you would protect an endpoint (authentication, validation, rate limits)."
+      ]
+    },
+    {
+      "key": "full-stack-developer",
+      "title": "Full-Stack Developer",
+      "aliases": [
+        "full stack",
+        "fullstack",
+        "full-stack"
+      ],
+      "summary": "Works across the interface, the API and the database.",
+      "core": [
+        "HTML & CSS",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "SQL"
+      ],
+      "growth": [
+        "REST APIs",
+        "TypeScript",
+        "Git"
+      ],
+      "courses": [
+        "full-stack-development",
+        "web-development"
+      ],
+      "interview": [
+        "Take one feature and describe it from the button click to the database row.",
+        "Explain where you validate data and why in more than one place.",
+        "Show one finished project that you deployed yourself."
+      ]
+    },
+    {
+      "key": "ui-ux-designer",
+      "title": "UI/UX Designer",
+      "aliases": [
+        "ux designer",
+        "ui designer",
+        "product designer",
+        "designer",
+        "ui/ux",
+        "ux"
+      ],
+      "summary": "Designs products that are easy and pleasant to use.",
+      "core": [
+        "User Research",
+        "Wireframing",
+        "Prototyping",
+        "Figma"
+      ],
+      "growth": [
+        "Design Systems",
+        "Accessibility"
+      ],
+      "courses": [
+        "ui-ux-design"
+      ],
+      "interview": [
+        "Present one case study: problem, research, options you rejected, result.",
+        "Explain how you would test a design with five users.",
+        "Show how you handle feedback you disagree with."
+      ]
+    },
+    {
+      "key": "digital-marketer",
+      "title": "Digital Marketer",
+      "aliases": [
+        "marketing",
+        "marketer",
+        "seo specialist",
+        "social media manager",
+        "content marketer"
+      ],
+      "summary": "Plans and measures campaigns that reach the right people online.",
+      "core": [
+        "SEO",
+        "Content Marketing",
+        "Social Media",
+        "Google Analytics"
+      ],
+      "growth": [
+        "Data Analysis"
+      ],
+      "courses": [
+        "digital-marketing"
+      ],
+      "interview": [
+        "Bring numbers: what you ran, what changed, what you learned.",
+        "Explain how you decide which channel to try first with a small budget.",
+        "Describe a campaign that failed and what you changed."
+      ]
+    },
+    {
+      "key": "data-analyst",
+      "title": "Data Analyst",
+      "aliases": [
+        "data analysis",
+        "analyst",
+        "data analytics",
+        "data"
+      ],
+      "summary": "Turns raw data into answers people can act on.",
+      "core": [
+        "SQL",
+        "Python",
+        "Data Analysis",
+        "Data Visualization"
+      ],
+      "growth": [
+        "Statistics",
+        "PostgreSQL",
+        "Google Analytics"
+      ],
+      "courses": [
+        "data-analytics",
+        "database-development",
+        "python-programming"
+      ],
+      "interview": [
+        "Be ready to write a query with joins and grouping live.",
+        "Explain how you would clean a messy dataset before analysing it.",
+        "Describe how you would present a finding to someone who is not technical."
+      ]
+    },
+    {
+      "key": "mobile-developer",
+      "title": "Mobile Developer",
+      "aliases": [
+        "mobile",
+        "android developer",
+        "app developer",
+        "ios developer"
+      ],
+      "summary": "Builds apps for phones and tablets.",
+      "core": [
+        "Mobile Development",
+        "JavaScript",
+        "React"
+      ],
+      "growth": [
+        "Android Development",
+        "REST APIs",
+        "Git"
+      ],
+      "courses": [
+        "mobile-app-development",
+        "android-app-development"
+      ],
+      "interview": [
+        "Explain how an app keeps working on a slow or missing connection.",
+        "Describe how you would structure screens and navigation for a small app.",
+        "Show one app you built, even a small one, running on a real device."
+      ]
+    },
+    {
+      "key": "java-developer",
+      "title": "Java Developer",
+      "aliases": [
+        "java",
+        "software engineer java"
+      ],
+      "summary": "Builds reliable applications and services in Java.",
+      "core": [
+        "Java",
+        "SQL",
+        "REST APIs"
+      ],
+      "growth": [
+        "Git",
+        "Android Development"
+      ],
+      "courses": [
+        "java-programming",
+        "database-development"
+      ],
+      "interview": [
+        "Be ready to explain object-oriented ideas with an example from your own code.",
+        "Know collections and when you would choose each.",
+        "Describe how you would test a class that talks to a database."
+      ]
+    },
+    {
+      "key": "python-developer",
+      "title": "Python Developer",
+      "aliases": [
+        "python",
+        "python programmer"
+      ],
+      "summary": "Builds applications, automation and data tools in Python.",
+      "core": [
+        "Python",
+        "SQL",
+        "Git"
+      ],
+      "growth": [
+        "REST APIs",
+        "Data Analysis"
+      ],
+      "courses": [
+        "python-programming",
+        "database-development"
+      ],
+      "interview": [
+        "Be ready to solve a small problem live and talk through your thinking.",
+        "Explain lists versus dictionaries and when you would use each.",
+        "Show a script or tool you built that saves someone time."
+      ]
+    },
+    {
+      "key": "security-analyst",
+      "title": "Security Analyst",
+      "aliases": [
+        "security analyst",
+        "cybersecurity analyst",
+        "security engineer",
+        "cyber security",
+        "infosec",
+        "security"
+      ],
+      "summary": "Protects systems and people by finding weaknesses, watching for attacks and helping teams respond.",
+      "core": [
+        "Cybersecurity",
+        "Web Security",
+        "Python"
+      ],
+      "growth": [
+        "Cloud Computing",
+        "SQL"
+      ],
+      "courses": [
+        "cybersecurity-fundamentals",
+        "python-programming"
+      ],
+      "interview": [
+        "Be ready to explain the CIA triad and give an example of each property being broken.",
+        "Describe how you would investigate a suspected phishing email, step by step.",
+        "Explain how SQL injection and cross-site scripting work and how each is prevented."
+      ]
+    },
+    {
+      "key": "devops-engineer",
+      "title": "DevOps Engineer",
+      "aliases": [
+        "devops",
+        "devops engineer",
+        "cloud engineer",
+        "site reliability engineer",
+        "sre",
+        "platform engineer"
+      ],
+      "summary": "Builds the pipelines and infrastructure that let teams release software quickly and safely.",
+      "core": [
+        "Docker",
+        "CI/CD",
+        "Cloud Computing",
+        "Git"
+      ],
+      "growth": [
+        "Cybersecurity",
+        "Python"
+      ],
+      "courses": [
+        "cloud-and-devops"
+      ],
+      "interview": [
+        "Be ready to describe what happens from a git push to the code running in production.",
+        "Explain what a container is and how it differs from a virtual machine.",
+        "Describe how you would roll back a bad release and how you would notice it was bad."
+      ]
+    },
+    {
+      "key": "machine-learning-engineer",
+      "title": "Machine Learning Engineer",
+      "aliases": [
+        "machine learning engineer",
+        "ml engineer",
+        "data scientist",
+        "data science",
+        "ai engineer",
+        "ai developer",
+        "machine learning"
+      ],
+      "summary": "Builds, evaluates and deploys models that learn from data.",
+      "core": [
+        "Python",
+        "Machine Learning",
+        "Statistics"
+      ],
+      "growth": [
+        "SQL",
+        "Data Visualization"
+      ],
+      "courses": [
+        "machine-learning-ai",
+        "python-programming"
+      ],
+      "interview": [
+        "Be ready to explain overfitting and three ways to reduce it.",
+        "Explain why accuracy can be misleading and which metric you would use instead.",
+        "Walk through a project from the problem and data to evaluation and monitoring."
+      ]
+    }
+  ],
+  "tips": {
+    "resume": [
+      "Keep it to one page and lead with your strongest projects and skills.",
+      "For each project say what you built, the tools you used and one result that can be checked.",
+      "Match the wording of the listing where it is honest: if it asks for React and you know it, say React.",
+      "Link your SkillBridge portfolio and verified certificates so employers can check your claims."
+    ],
+    "interview": [
+      "Practise explaining one project out loud in two minutes.",
+      "Prepare two stories: something that went wrong and what you did, and something you learned quickly.",
+      "Ask the employer a real question about the team or the work.",
+      "Be honest about what you do not know yet and say how you would find out."
+    ],
+    "portfolio": [
+      "Three finished projects beat ten half-finished ones.",
+      "Add a screenshot or live link and a clear description of your role to every project.",
+      "Publish it only when you are happy with it, then share the link in applications."
+    ],
+    "applications": [
+      "Apply to roles where you match most of the skills and be honest about the rest.",
+      "Write a short note that names the role and one relevant project.",
+      "Follow up once after a week if you have not heard back."
+    ]
+  }
+}

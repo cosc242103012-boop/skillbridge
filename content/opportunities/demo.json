@@ -1,0 +1,46 @@
+{
+  "_note": "Demo listings for the seeded 'Demo Company' employer. They are sample data for trying the platform, not real vacancies. deadlineInDays is added to the seeding date.",
+  "listings": [
+    { "type": "JOB", "title": "Junior Frontend Developer", "category": "Development", "location": "Lahore, Pakistan", "workMode": "HYBRID", "deadlineInDays": 45,
+      "description": "Join the product team to build and maintain responsive web interfaces with React and TypeScript. You will turn designs into accessible components, fix bugs, write small tests and learn from code reviews with senior engineers.",
+      "requirements": ["Comfortable with HTML, CSS and modern JavaScript", "Built at least one small React project", "Able to read and write basic TypeScript", "Clear written English"],
+      "skills": ["React", "TypeScript", "HTML & CSS", "JavaScript"], "salaryRange": "PKR 90,000 - 140,000 per month" },
+    { "type": "JOB", "title": "Backend Developer (Node.js)", "category": "Development", "location": "Remote (Pakistan)", "workMode": "REMOTE", "deadlineInDays": 60,
+      "description": "Design and ship REST APIs for a growing learning platform. You will work with Node.js, Express and PostgreSQL, write migrations, add automated tests and help keep the service secure and fast.",
+      "requirements": ["Experience building REST APIs", "Understands SQL and relational modelling", "Knows authentication basics (sessions or JWT)", "Writes tests for the code you ship"],
+      "skills": ["Node.js", "PostgreSQL", "REST APIs", "JavaScript"], "salaryRange": "PKR 150,000 - 230,000 per month" },
+    { "type": "JOB", "title": "UI/UX Designer", "category": "Design", "location": "Karachi, Pakistan", "workMode": "ONSITE", "deadlineInDays": 30,
+      "description": "Own the design of key flows from research to hand-off. You will run quick user interviews, create wireframes and prototypes in Figma, maintain the design system and work closely with developers during build.",
+      "requirements": ["A portfolio with at least two case studies", "Proficiency in Figma", "Understanding of accessibility basics", "Able to present and explain design decisions"],
+      "skills": ["Figma", "User Research", "Prototyping", "Design Systems"], "salaryRange": "PKR 110,000 - 170,000 per month" },
+    { "type": "JOB", "title": "Digital Marketing Executive", "category": "Marketing", "location": "Islamabad, Pakistan", "workMode": "HYBRID", "deadlineInDays": 40,
+      "description": "Plan and run paid and organic campaigns across search and social. You will write copy, track results in analytics dashboards, report weekly on what worked and propose the next experiments.",
+      "requirements": ["Experience running small campaigns", "Comfortable with analytics tools", "Strong writing skills", "Interest in testing and measuring ideas"],
+      "skills": ["SEO", "Content Marketing", "Google Analytics", "Social Media"], "salaryRange": "PKR 80,000 - 120,000 per month" },
+    { "type": "JOB", "title": "Junior Data Analyst", "category": "Data", "location": "Remote", "workMode": "REMOTE", "deadlineInDays": 50,
+      "description": "Clean data, build dashboards and answer business questions with SQL and Python. You will present findings to non-technical colleagues and help define the metrics the company tracks.",
+      "requirements": ["Good SQL (joins, grouping, filtering)", "Basic Python with pandas", "Can explain results clearly", "Attention to detail"],
+      "skills": ["SQL", "Python", "Data Analysis"], "salaryRange": "PKR 100,000 - 150,000 per month" },
+    { "type": "INTERNSHIP", "title": "Web Development Intern", "category": "Development", "location": "Lahore, Pakistan", "workMode": "HYBRID", "deadlineInDays": 35, "durationWeeks": 12,
+      "description": "A 12-week paid internship working on real tickets with a mentor. You will contribute to the website and dashboards, join stand-ups, and present a small feature at the end of the programme.",
+      "requirements": ["Finished an introductory web development course", "Can use Git for basic workflows", "Willing to ask questions and take feedback"],
+      "skills": ["HTML & CSS", "JavaScript", "Git"], "stipend": "PKR 40,000 per month" },
+    { "type": "INTERNSHIP", "title": "UI/UX Design Intern", "category": "Design", "location": "Remote", "workMode": "REMOTE", "deadlineInDays": 28, "durationWeeks": 8,
+      "description": "Support the design team with research summaries, wireframes and design-system upkeep. You will get weekly feedback on your work and finish with a case study you can add to your portfolio.",
+      "requirements": ["Familiar with Figma basics", "Has at least one practice design project", "Curious about how people use products"],
+      "skills": ["Figma", "Wireframing", "User Research"], "stipend": "PKR 30,000 per month" },
+    { "type": "INTERNSHIP", "title": "Digital Marketing Intern", "category": "Marketing", "location": "Islamabad, Pakistan", "workMode": "ONSITE", "deadlineInDays": 25, "durationWeeks": 10,
+      "description": "Help schedule content, write social posts and compile weekly campaign reports. You will learn how campaigns are planned, measured and improved, with a named mentor on the marketing team.",
+      "requirements": ["Interest in social media and content", "Good written communication", "Basic spreadsheet skills"],
+      "skills": ["Social Media", "Content Marketing", "Google Analytics"], "stipend": "PKR 25,000 per month" }
+  ],
+  "demoPortfolio": {
+    "title": "Demo Student — Frontend Portfolio",
+    "about": "Aspiring frontend developer who learns by building. I enjoy turning designs into clean, accessible interfaces and I am currently working through the Web Development path on SkillBridge. This is a seeded demo portfolio.",
+    "skills": [ { "name": "HTML & CSS", "level": 4 }, { "name": "JavaScript", "level": 3 }, { "name": "React", "level": 3 }, { "name": "Git", "level": 3 } ],
+    "projects": [
+      { "title": "Personal Landing Page", "description": "A responsive one-page site with a hero section, project grid and contact form, built with semantic HTML and modern CSS. Focused on accessibility and fast loading.", "techStack": ["HTML", "CSS", "JavaScript"], "role": "Designer and developer", "featured": true },
+      { "title": "Task Tracker", "description": "A small React app for adding, filtering and completing tasks, with data kept in local storage. Written with hooks and tested with a few unit tests.", "techStack": ["React", "TypeScript"], "role": "Solo project", "featured": false }
+    ]
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "slug": "android-app-development",
+  "title": "Android App Development",
+  "pathKey": "android-app-development",
+  "category": "Mobile",
+  "summary": "Build native Android apps with Kotlin and Jetpack Compose.",
+  "overview": "Android runs on billions of devices. This path teaches modern Android development with Kotlin, the recommended language, and Jetpack Compose, the modern toolkit for building user interfaces. You will build screens, navigate between them, keep state correct, load data and prepare an app for release.",
+  "objectives": [
+    "Set up Android Studio and run an app on an emulator or device",
+    "Write Kotlin using variables, functions, classes and null safety",
+    "Build screens with Jetpack Compose",
+    "Navigate between screens and manage state",
+    "Store data locally and call web APIs",
+    "Prepare an app for release"
+  ],
+  "prerequisites": [
+    "Basic programming experience in any language",
+    "A computer that can run Android Studio"
+  ],
+  "difficulty": "INTERMEDIATE",
+  "estimatedHours": 20,
+  "coverImageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=70",
+  "badge": null,
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: Android and Kotlin basics, building screens with Jetpack Compose, navigation and state, then data, networking and publishing.",
+  "modules": [
+    {
+      "title": "Android and Kotlin Basics",
+      "summary": "Set up your tools and learn the Kotlin you need.",
+      "lessons": [
+        {
+          "title": "Android Studio and app structure",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Android Studio is the official tool for building Android apps. A project has a **manifest** (which declares the app, its activities and permissions), source code, and **resources** such as strings and images. An **Activity** is the entry point that shows your screen. Run apps on the built-in emulator or on a real phone with USB debugging.\n\n### In depth\nAndroid Studio is the official IDE. A project contains the `AndroidManifest.xml` (declares the app, its activities and permissions), source code in `app/src/main/java` or `kotlin`, resources in `res/` (strings, images, themes) and Gradle files for build settings. Use the emulator or a real device with USB debugging to run the app. Put text in `strings.xml` so it can be translated.\n\n### Common mistakes\n- Hard-coding user-visible text in code.\n- Requesting permissions that the app does not need.\n\n### Check yourself\n**Q:** Which file declares an app's permissions and activities?\n\n**A:** `AndroidManifest.xml`.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Install Android Studio, create an Empty Activity project, run it on an emulator and change the greeting text.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Kotlin essentials",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Declare values with `val` (read-only) and `var` (changeable). Kotlin has **null safety**: a type like `String?` can be null and the compiler makes you handle it. Functions use `fun`, data holders use `data class`, and collections have helpful functions such as `map` and `filter`.\n\n### In depth\nKotlin is concise and null-safe. Use `val` for read-only and `var` for changeable values. Types that can be null are written `String?`, and you handle them with `?.`, `?:` or `let` instead of risking a `NullPointerException`. Data classes (`data class User(val name: String)`) generate equality and copy for free, and lambdas and collection functions (`map`, `filter`) express transformations clearly.\n\n### Common mistakes\n- Using `!!` everywhere to silence null checks.\n- Using `var` when `val` would do.\n\n### Check yourself\n**Q:** What does the safe call `user?.name` do when user is null?\n\n**A:** It returns null instead of throwing an exception.",
+          "codeExamples": [
+            {
+              "language": "kotlin",
+              "title": "Kotlin basics",
+              "code": "data class Course(val title: String, val hours: Int)\n\nfun longCourses(courses: List<Course>): List<String> =\n    courses.filter { it.hours >= 10 }.map { it.title }\n\nfun main() {\n    val courses = listOf(Course(\"Kotlin\", 12), Course(\"Compose\", 8))\n    val name: String? = null\n    println(longCourses(courses))\n    println(name?.length ?: 0)\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a data class for a student and a function that returns the names of students who passed (mark of 50 or more).",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Android and Kotlin Basics: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does the Android manifest declare?",
+            "options": [
+              "The app's components and permissions",
+              "The app's images only",
+              "The Kotlin version"
+            ],
+            "correctIndex": 0,
+            "explanation": "The manifest describes the app to the system."
+          },
+          {
+            "prompt": "What does the ? in String? mean?",
+            "options": [
+              "The value can be null",
+              "The value is required",
+              "The value is private"
+            ],
+            "correctIndex": 0,
+            "explanation": "Kotlin makes nullability explicit."
+          },
+          {
+            "prompt": "Which keyword declares a read-only variable?",
+            "options": [
+              "var",
+              "val",
+              "let"
+            ],
+            "correctIndex": 1,
+            "explanation": "val cannot be reassigned."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Building Screens with Jetpack Compose",
+      "summary": "Describe interfaces with composable functions.",
+      "lessons": [
+        {
+          "title": "Composables and layouts",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "In Compose you describe the interface with **composable functions** marked `@Composable`. `Column` and `Row` arrange children, `Box` stacks them, and **modifiers** change size, padding and behaviour. Text, Button and Image are built-in. Build small composables and combine them.\n\n### In depth\nJetpack Compose builds UI with functions annotated `@Composable`. Layouts are `Column`, `Row` and `Box`; `Modifier` chains control size, padding, click handling and appearance, and their order matters (`padding` before or after `background` looks different). Use `LazyColumn` for long lists. Preview composables with `@Preview` for fast feedback, and keep composables small and focused.\n\n### Common mistakes\n- Putting too much logic inside composables.\n- Using `Column` with many items instead of `LazyColumn`.\n\n### Check yourself\n**Q:** Why does the order of modifiers matter?\n\n**A:** Each modifier wraps the result of the previous one, so padding before or after a background changes the outcome.",
+          "codeExamples": [
+            {
+              "language": "kotlin",
+              "title": "A simple screen",
+              "code": "@Composable\nfun CourseCard(title: String, hours: Int) {\n    Column(modifier = Modifier.padding(16.dp)) {\n        Text(text = title, style = MaterialTheme.typography.titleMedium)\n        Text(text = \"$hours hours\")\n    }\n}\n\n@Composable\nfun CourseList(courses: List<Pair<String, Int>>) {\n    LazyColumn {\n        items(courses) { (title, hours) -> CourseCard(title, hours) }\n    }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Build a profile screen with an avatar placeholder, a name, a short bio and a Follow button.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "State in Compose",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "UI is a function of **state**. When state changes, Compose redraws the parts that depend on it. Keep state with `remember { mutableStateOf(...) }` and use **state hoisting**: the composable receives the value and a callback, so the caller owns the state. For screen-level state, use a `ViewModel` so it survives rotation.\n\n### In depth\nCompose redraws when state changes. Hold state with `remember { mutableStateOf(...) }`, and use **state hoisting**: the composable takes the value and an `onChange` lambda from its caller, which makes it reusable and testable. Use `rememberSaveable` to survive rotation. Keep long-lived state in a ViewModel rather than in the UI.\n\n### Common mistakes\n- Keeping important data only in `remember`, losing it on configuration changes.\n- Mutating state outside the Compose state system.\n\n### Check yourself\n**Q:** What is state hoisting?\n\n**A:** Moving state up to the caller and passing it down with an event callback, so the composable becomes stateless.",
+          "codeExamples": [
+            {
+              "language": "kotlin",
+              "title": "State hoisting",
+              "code": "@Composable\nfun LikeButton(liked: Boolean, onToggle: () -> Unit) {\n    Button(onClick = onToggle) { Text(if (liked) \"Liked\" else \"Like\") }\n}\n\n@Composable\nfun Screen() {\n    var liked by remember { mutableStateOf(false) }\n    LikeButton(liked = liked, onToggle = { liked = !liked })\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Build a counter with plus and minus buttons that never goes below zero.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Building Screens with Jetpack Compose: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which annotation marks a function that describes UI in Compose?",
+            "options": [
+              "@Composable",
+              "@UI",
+              "@View"
+            ],
+            "correctIndex": 0,
+            "explanation": "Composable functions describe the interface."
+          },
+          {
+            "prompt": "What is state hoisting?",
+            "options": [
+              "Moving state up so the caller owns it and passes it down",
+              "Deleting state",
+              "Saving state to disk"
+            ],
+            "correctIndex": 0,
+            "explanation": "It keeps composables reusable and testable."
+          },
+          {
+            "prompt": "Which Compose component efficiently shows a long list?",
+            "options": [
+              "Column",
+              "LazyColumn",
+              "Box"
+            ],
+            "correctIndex": 1,
+            "explanation": "LazyColumn only composes visible items."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Navigation and Architecture",
+      "summary": "Move between screens and structure the app.",
+      "lessons": [
+        {
+          "title": "Navigation",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Use the Navigation component for Compose. A `NavHost` holds the screens (**destinations**) and a `NavController` moves between them. Give each destination a route string, and pass small values such as ids as arguments rather than whole objects.\n\nKeep navigation at the top of your app and pass lambdas such as `onOpenCourse` down to screens, so each screen stays easy to preview and test. The system Back button should return users to the previous screen without extra code.\n\n### In depth\nNavigation Compose defines a `NavHost` with routes; `navController.navigate(\"detail/42\")` moves between screens and arguments are read from the back-stack entry. Keep a single source of truth for routes (constants or a sealed class), pass ids rather than whole objects, and decide what the Back button should do. Use deep links for links from outside the app.\n\n### Common mistakes\n- Typing route strings by hand in many places.\n- Passing large objects through navigation.\n\n### Check yourself\n**Q:** What should be passed to a detail destination: a whole object or an id?\n\n**A:** An id; the destination loads its own data.",
+          "codeExamples": [
+            {
+              "language": "kotlin",
+              "title": "A two-screen app",
+              "code": "@Composable\nfun AppNav() {\n    val nav = rememberNavController()\n    NavHost(navController = nav, startDestination = \"home\") {\n        composable(\"home\") {\n            Button(onClick = { nav.navigate(\"detail/42\") }) { Text(\"Open course\") }\n        }\n        composable(\"detail/{id}\") { entry ->\n            Text(\"Course \" + entry.arguments?.getString(\"id\"))\n        }\n    }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a list screen and a detail screen that receives the clicked item's id.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "ViewModel and app architecture",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Split the app into layers: the **UI** shows state, a **ViewModel** holds screen state and logic, and a **repository** gets data from the network or database. The UI observes a `StateFlow` and reacts to changes. This keeps screens simple and logic testable.\n\n### In depth\nA `ViewModel` holds screen state and survives rotation. Expose immutable `StateFlow` to the UI, and keep business logic in the ViewModel and data access in a repository. This layering (UI, ViewModel, repository, data source) keeps each part testable. Use coroutines (`viewModelScope.launch`) for asynchronous work, and model UI as one state object with loading, content and error.\n\n### Common mistakes\n- Putting network calls directly in composables.\n- Exposing mutable state to the UI.\n\n### Check yourself\n**Q:** Why use a repository?\n\n**A:** It hides where data comes from (network, database, cache) so the rest of the app does not depend on it.",
+          "codeExamples": [
+            {
+              "language": "kotlin",
+              "title": "A ViewModel",
+              "code": "class CoursesViewModel(private val repo: CourseRepository) : ViewModel() {\n    private val _state = MutableStateFlow<List<Course>>(emptyList())\n    val state: StateFlow<List<Course>> = _state\n\n    init {\n        viewModelScope.launch { _state.value = repo.loadCourses() }\n    }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Move the list data of your app into a ViewModel and expose it as a StateFlow.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Navigation and Architecture: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does a NavHost contain?",
+            "options": [
+              "The app's navigation destinations",
+              "The database",
+              "The images"
+            ],
+            "correctIndex": 0,
+            "explanation": "It maps routes to screens."
+          },
+          {
+            "prompt": "What is the ViewModel's role?",
+            "options": [
+              "Holds screen state and logic and survives rotation",
+              "Draws pixels",
+              "Stores images"
+            ],
+            "correctIndex": 0,
+            "explanation": "It separates logic from UI."
+          },
+          {
+            "prompt": "What should you pass as a navigation argument?",
+            "options": [
+              "Small values such as an id",
+              "Large objects",
+              "Entire lists"
+            ],
+            "correctIndex": 0,
+            "explanation": "Load the rest from the repository."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Data, Networking and Publishing",
+      "summary": "Store data, call APIs and release your app.",
+      "lessons": [
+        {
+          "title": "Local storage with Room",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**Room** is the recommended library for a local SQLite database. You define an `@Entity` (a table), a `@Dao` (the queries) and a `@Database`. Queries run off the main thread, and a `Flow` return type updates the UI when data changes.\n\nCreate one database instance for the whole app and never run queries on the main thread; Room blocks that by default. When you change the schema, raise the database version and provide a migration so users keep their data.\n\n### In depth\nRoom is a type-safe layer over SQLite. Define an `@Entity` for each table, a `@Dao` interface with `@Query`, `@Insert`, `@Update` and `@Delete`, and a `@Database` class. Queries can return `Flow` so the UI updates automatically when data changes. Never run database operations on the main thread; Room enforces this. Plan schema changes with migrations so users keep their data on app updates.\n\n### Common mistakes\n- Changing the schema without a migration, causing crashes or data loss on update.\n- Doing database work on the main thread.\n\n### Check yourself\n**Q:** What does returning `Flow` from a DAO query give you?\n\n**A:** Automatic updates: the UI receives new results whenever the data changes.",
+          "codeExamples": [
+            {
+              "language": "kotlin",
+              "title": "Room entity and DAO",
+              "code": "@Entity\ndata class Note(@PrimaryKey(autoGenerate = true) val id: Int = 0, val text: String)\n\n@Dao\ninterface NoteDao {\n    @Query(\"SELECT * FROM Note ORDER BY id DESC\")\n    fun all(): Flow<List<Note>>\n\n    @Insert\n    suspend fun add(note: Note)\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Build a notes screen that saves notes with Room and shows them in a list.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Networking and releasing your app",
+          "type": "READING",
+          "estimatedMinutes": 16,
+          "content": "Use **Retrofit** with a JSON converter to call REST APIs from a coroutine, and always show loading and error states. Add the `INTERNET` permission in the manifest. To release, set a version, create a signing key, build an Android App Bundle, test on real devices and publish through the Google Play Console with a privacy policy.\n\n### In depth\nUse Retrofit or Ktor for HTTP, convert JSON with a serialisation library and perform requests in coroutines. Handle errors and offline use, and add timeouts. For release: set a unique application id, increase `versionCode`, enable code shrinking, sign the app with your own key (keep it safe and backed up) and upload an Android App Bundle to the Play Console. Test on several screen sizes and Android versions, and follow Play policies including privacy declarations.\n\n### Common mistakes\n- Losing the signing key, which prevents future updates.\n- Testing only on a single device.\n\n### Check yourself\n**Q:** Why must you keep the app signing key safe and backed up?\n\n**A:** It identifies you as the publisher; if it is lost or stolen you cannot publish updates normally.",
+          "codeExamples": [
+            {
+              "language": "kotlin",
+              "title": "A Retrofit interface",
+              "code": "interface Api {\n    @GET(\"courses\")\n    suspend fun courses(): List<CourseDto>\n}\n\nval api = Retrofit.Builder()\n    .baseUrl(\"https://api.example.com/\")\n    .addConverterFactory(GsonConverterFactory.create())\n    .build()\n    .create(Api::class.java)"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Fetch a list from a public API, show a progress indicator while loading and an error message with a retry button if it fails.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Data, Networking and Publishing: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does a Room DAO contain?",
+            "options": [
+              "The database queries",
+              "The UI",
+              "The app icon"
+            ],
+            "correctIndex": 0,
+            "explanation": "A DAO defines how you access data."
+          },
+          {
+            "prompt": "Which manifest permission does an app need to use the internet?",
+            "options": [
+              "INTERNET",
+              "NETWORK_ONLY",
+              "WEB"
+            ],
+            "correctIndex": 0,
+            "explanation": "Declare android.permission.INTERNET."
+          },
+          {
+            "prompt": "Which file format is used to publish to Google Play?",
+            "options": [
+              "Android App Bundle",
+              "ZIP",
+              "EXE"
+            ],
+            "correctIndex": 0,
+            "explanation": "Play expects an app bundle."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Android App Development: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "Which language is recommended for new Android apps?",
+        "options": [
+          "Kotlin",
+          "COBOL",
+          "Perl"
+        ],
+        "correctIndex": 0,
+        "explanation": "Google recommends Kotlin."
+      },
+      {
+        "prompt": "In Compose, what happens when state changes?",
+        "options": [
+          "The affected UI is recomposed",
+          "The app restarts",
+          "Nothing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Compose redraws parts that read the state."
+      },
+      {
+        "prompt": "Which library is recommended for local databases?",
+        "options": [
+          "Room",
+          "Excel",
+          "JSON files only"
+        ],
+        "correctIndex": 0,
+        "explanation": "Room wraps SQLite."
+      },
+      {
+        "prompt": "What is an Activity?",
+        "options": [
+          "An entry point that shows a screen",
+          "A database table",
+          "A network request"
+        ],
+        "correctIndex": 0,
+        "explanation": "Activities host the app's UI."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Habit tracker",
+      "brief": "Build a Compose app where users add daily habits, tick them off and see a streak count. Save the data with Room.",
+      "deliverables": [
+        "A list screen and an add screen",
+        "State handled correctly across rotation",
+        "Data persisted locally"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Course companion app",
+      "brief": "Build an app that loads a list of courses from an API, lets users open a detail screen, save favourites locally and view them offline.",
+      "deliverables": [
+        "Navigation between list, detail and favourites",
+        "ViewModel and repository structure",
+        "Retrofit networking with loading and error states",
+        "Room storage for favourites",
+        "A signed release build"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "Android Basics with Compose",
+      "url": "https://developer.android.com/courses/android-basics-compose/course",
+      "kind": "docs"
+    },
+    {
+      "title": "Kotlin documentation",
+      "url": "https://kotlinlang.org/docs/home.html",
+      "kind": "docs"
+    },
+    {
+      "title": "Jetpack Compose",
+      "url": "https://developer.android.com/develop/ui/compose",
+      "kind": "docs"
+    }
+  ]
+}

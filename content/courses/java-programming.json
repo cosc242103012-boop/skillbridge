@@ -1,0 +1,463 @@
+{
+  "slug": "java-programming",
+  "title": "Java Programming",
+  "pathKey": "java-programming",
+  "category": "Programming",
+  "summary": "Object-oriented Java for real-world applications.",
+  "overview": "Java is a strongly typed, object-oriented language used for enterprise systems, Android and large backends. This path starts from zero and builds up to classes, collections and a finished project.\n\nYou will write and run code in each lesson and test yourself with quizzes.",
+  "objectives": [
+    "Compile and run Java programs",
+    "Use variables, types, operators and control flow",
+    "Write and call methods",
+    "Design classes with encapsulation, inheritance and interfaces",
+    "Use ArrayList and HashMap",
+    "Handle exceptions and build a small project"
+  ],
+  "prerequisites": [
+    "Install JDK 17 or newer",
+    "No programming experience required"
+  ],
+  "difficulty": "BEGINNER",
+  "estimatedHours": 18,
+  "coverImageUrl": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=70",
+  "badge": null,
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: Java basics, control flow and methods, object-oriented programming, then collections, exceptions and projects.",
+  "modules": [
+    {
+      "title": "Java Basics",
+      "summary": "Write your first program and learn types, variables and operators.",
+      "lessons": [
+        {
+          "title": "Your first program and types",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Every Java program lives in a **class**, and execution starts in the `main` method. Java is **statically typed**: you declare a type for each variable, such as `int`, `double`, `boolean`, `char` or `String`. Compile with `javac` and run with `java`.\n\nClass names start with a capital letter and match the file name, so `Main` lives in `Main.java`. Statements end with a semicolon, and Java is case sensitive: `String` and `string` are different. Read compiler errors from the first one down, because later errors are often caused by the first.\n\n### In depth\nEvery Java program lives in a class, and execution starts at `public static void main(String[] args)`. Java is *statically typed*: you declare a type (`int`, `double`, `boolean`, `char`, `String`) and the compiler checks it before the program runs. Compile with `javac Hello.java` and run with `java Hello`. Use `final` for values that must not change and follow naming conventions: `camelCase` for variables, `PascalCase` for classes.\n\n### Common mistakes\n- Assuming `String` is a primitive. It is a class, and strings are compared with `.equals()`, not `==`.\n- Naming the file differently from the public class.\n\n### Check yourself\n**Q:** How should two strings be compared for equal content?\n\n**A:** With `a.equals(b)`; `==` compares object references.",
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Hello Java",
+              "code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Sara\";\n        int age = 21;\n        double height = 1.65;\n        System.out.println(name + \" is \" + age + \" and \" + height + \" m tall.\");\n    }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a program that stores two numbers in variables and prints their sum, difference and product.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Operators and user input",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Arithmetic uses `+ - * / %`. Dividing two ints gives an int, so `7 / 2` is `3`; use a double for decimals. Read input with `Scanner`. Compare strings with `.equals()`, never `==`.\n\nIncrease a number with `i++` and combine assignment with `+=`. Be careful: `\"5\" + 3` joins text and gives `53`, while `5 + 3` gives `8`. Close the Scanner when you are finished, or let a try-with-resources block do it.\n\n### In depth\nInteger division truncates: `7 / 2` is `3`, so cast one operand (`(double) 7 / 2`) to get `3.5`. Read input with `Scanner scanner = new Scanner(System.in);` and `scanner.nextInt()`, `nextLine()`. After `nextInt()`, an unread newline remains, so call `nextLine()` once before reading a full line. Validate input and handle `InputMismatchException` so wrong input does not crash the program.\n\n### Common mistakes\n- Forgetting that `nextInt()` leaves the newline behind.\n- Dividing two ints and expecting decimals.\n\n### Check yourself\n**Q:** What is the result of `5 / 2` when both are ints?\n\n**A:** 2: integer division discards the remainder.",
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Reading input",
+              "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        System.out.print(\"Your name: \");\n        String name = in.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Ask for a temperature in Celsius and print it in Fahrenheit.",
+              "starterCode": null,
+              "solutionNote": "Fahrenheit = celsius * 9 / 5 + 32. Use double so you keep decimals."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Java Basics: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Where does a Java program start running?",
+            "options": [
+              "The first line of the file",
+              "The main method",
+              "The constructor"
+            ],
+            "correctIndex": 1,
+            "explanation": "main is the entry point."
+          },
+          {
+            "prompt": "How should you compare two Strings for equal text?",
+            "options": [
+              "==",
+              "equals()",
+              "="
+            ],
+            "correctIndex": 1,
+            "explanation": "equals compares contents; == compares references."
+          },
+          {
+            "prompt": "What is 7 / 2 when both are ints?",
+            "options": [
+              "3.5",
+              "3",
+              "4"
+            ],
+            "correctIndex": 1,
+            "explanation": "Integer division drops the remainder."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Control Flow and Methods",
+      "summary": "Decisions, loops and reusable methods.",
+      "lessons": [
+        {
+          "title": "Conditions and loops",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Use `if / else if / else` and `switch` for decisions. Loop with `for`, `while` or `do...while`; the enhanced `for` loop reads each item in an array. Arrays have a fixed size and zero-based indexes.\n\nCombine conditions with `&&` (and), `||` (or) and `!` (not). Always use braces even for one-line blocks, because skipping them is a common cause of bugs. Watch for off-by-one errors: an array of length 3 has indexes 0, 1 and 2.\n\n### In depth\n`if/else if/else` and `switch` choose paths; modern `switch` expressions (`case 1 -> ...`) are shorter and safer. Loops: `for (int i = 0; i < n; i++)`, the enhanced `for (String s : list)`, `while` and `do/while`. Watch off-by-one errors: arrays run from index 0 to `length - 1`. Use `break` and `continue` sparingly and keep loop bodies small.\n\n### Common mistakes\n- Using `<=` with `array.length`, which causes `ArrayIndexOutOfBoundsException`.\n- Putting `;` right after `if (...)` or `for (...)`, which creates an empty body.\n\n### Check yourself\n**Q:** What is the last valid index of an array with 5 elements?\n\n**A:** 4.",
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Loops and arrays",
+              "code": "int[] scores = {72, 45, 88};\nint total = 0;\nfor (int s : scores) {\n    total += s;\n}\nSystem.out.println(\"Average: \" + (double) total / scores.length);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Find the largest number in an int array without using a library method.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Methods",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A **method** is a named block of code with a return type and parameters. Use `void` when nothing is returned. **Overloading** lets several methods share a name with different parameters. Small methods that do one job are easier to read and test.\n\nParameters are copies of the values you pass in, so changing a number inside a method does not change the caller's variable. Name methods with verbs such as `calculateTotal` and keep them short enough to understand at a glance.\n\n### In depth\nA method has a return type, a name and parameters: `static int add(int a, int b) { return a + b; }`. Java passes arguments **by value**: a method receives a copy of a primitive, or a copy of the reference to an object, so it can change an object's contents but cannot make the caller's variable point elsewhere. *Overloading* allows several methods with the same name and different parameters. Write small methods with one purpose and a name that says what they do.\n\n### Common mistakes\n- Believing a method can swap two int variables passed to it.\n- Writing one very long `main` method instead of splitting the work.\n\n### Check yourself\n**Q:** What is method overloading?\n\n**A:** Defining several methods with the same name but different parameter lists.",
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Methods",
+              "code": "public static int max(int a, int b) {\n    return a > b ? a : b;\n}\n\npublic static double average(int[] values) {\n    int sum = 0;\n    for (int v : values) sum += v;\n    return (double) sum / values.length;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write isPrime(int n) and print all primes up to 50.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Control Flow and Methods: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is the first index of a Java array?",
+            "options": [
+              "0",
+              "1",
+              "-1"
+            ],
+            "correctIndex": 0,
+            "explanation": "Arrays are zero-based."
+          },
+          {
+            "prompt": "What does void mean for a method?",
+            "options": [
+              "It returns zero",
+              "It returns nothing",
+              "It is private"
+            ],
+            "correctIndex": 1,
+            "explanation": "void methods do not return a value."
+          },
+          {
+            "prompt": "What is method overloading?",
+            "options": [
+              "Methods with the same name and different parameters",
+              "Calling a method too often",
+              "A method that never ends"
+            ],
+            "correctIndex": 0,
+            "explanation": "Overloads differ by parameter lists."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Object-Oriented Programming",
+      "summary": "Classes, encapsulation, inheritance and interfaces.",
+      "lessons": [
+        {
+          "title": "Classes, objects and encapsulation",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "A **class** defines fields (data) and methods (behaviour); an **object** is an instance made with `new`. **Encapsulation** means keeping fields `private` and exposing safe methods, so the object controls its own data. A **constructor** sets up a new object.\n\n### In depth\nA class is a blueprint and an object is one instance made with `new`. **Encapsulation** means keeping fields `private` and exposing behaviour through methods, so an object can protect its own rules (for example, a balance that never goes below zero). Constructors set an object up in a valid state. Use `this` to refer to the current object and `static` only for things that belong to the class, not to each object.\n\n### Common mistakes\n- Making every field public, so any code can break the object's rules.\n- Overusing `static`, which makes code hard to test.\n\n### Check yourself\n**Q:** Why make fields private?\n\n**A:** So the class controls how its data changes and can enforce its own rules.",
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "An encapsulated class",
+              "code": "public class Account {\n    private double balance;\n\n    public Account(double opening) { this.balance = opening; }\n\n    public void deposit(double amount) {\n        if (amount <= 0) throw new IllegalArgumentException(\"Amount must be positive\");\n        balance += amount;\n    }\n\n    public double getBalance() { return balance; }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a Student class with a private name and grade, a constructor, getters, and a method that says whether the student passed.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Inheritance and interfaces",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "**Inheritance** lets a class reuse another with `extends`. Override a method to change its behaviour. An **interface** lists methods a class promises to provide, and a class can implement several. Prefer interfaces to describe abilities and inheritance for true \"is a\" relationships.\n\n### In depth\n`extends` lets a subclass reuse and override a parent's behaviour. An **interface** describes what a type can do without saying how; a class can implement several. Program to the interface (`List<String> names = new ArrayList<>();`) so implementations can be swapped. *Polymorphism* means calling the same method on different objects and getting behaviour that suits each. Prefer interfaces and composition, and use inheritance only for true 'is-a' relationships.\n\n### Common mistakes\n- Deep inheritance chains that are hard to follow.\n- Forgetting `@Override`, which lets typos silently create a new method.\n\n### Check yourself\n**Q:** Why declare a variable as `List` instead of `ArrayList`?\n\n**A:** So the code depends on the behaviour, not one implementation, and can switch easily.",
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Interface and implementation",
+              "code": "interface Shape { double area(); }\n\nclass Circle implements Shape {\n    private final double r;\n    Circle(double r) { this.r = r; }\n    public double area() { return Math.PI * r * r; }\n}\n\nclass Square implements Shape {\n    private final double side;\n    Square(double side) { this.side = side; }\n    public double area() { return side * side; }\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Add a Triangle class to the example and print the total area of a list of shapes.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Object-Oriented Programming: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why make fields private?",
+            "options": [
+              "So only the class controls how its data changes",
+              "To make code slower",
+              "Java requires it"
+            ],
+            "correctIndex": 0,
+            "explanation": "Encapsulation protects data."
+          },
+          {
+            "prompt": "What keyword makes a class inherit from another?",
+            "options": [
+              "implements",
+              "extends",
+              "inherits"
+            ],
+            "correctIndex": 1,
+            "explanation": "extends is used for class inheritance."
+          },
+          {
+            "prompt": "What does an interface contain?",
+            "options": [
+              "Methods a class promises to provide",
+              "Only variables",
+              "A main method"
+            ],
+            "correctIndex": 0,
+            "explanation": "Implementing classes fill in the behaviour."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Collections, Exceptions and Projects",
+      "summary": "Use ArrayList and HashMap, handle errors and finish a project.",
+      "lessons": [
+        {
+          "title": "Collections",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "`ArrayList` is a resizable list and `HashMap` stores key-value pairs. Use generics so the compiler knows the type: `List<String>`. Prefer the interface type on the left (`List`, `Map`) and the class on the right.\n\nUse `list.size()`, `list.get(i)` and `list.remove(i)` for lists, and `map.containsKey(k)` before reading a key. A `HashMap` does not keep insertion order; use `LinkedHashMap` if you need it and `TreeMap` for sorted keys.\n\n### In depth\nThe collections framework offers `ArrayList` (ordered, fast access by index), `HashMap` (key to value, fast lookup), `HashSet` (unique values) and `LinkedList`. Use generics (`List<Integer>`) so the compiler checks types. Iterate with enhanced `for`, and use streams (`list.stream().filter(...).map(...).toList()`) for readable transformations. Modifying a collection while iterating over it throws `ConcurrentModificationException`; use an `Iterator` or build a new list.\n\n### Common mistakes\n- Using raw types such as `List` without a type parameter.\n- Removing items inside a `for-each` loop.\n\n### Check yourself\n**Q:** Which collection stores key-value pairs?\n\n**A:** `Map` (for example `HashMap`).",
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "List and map",
+              "code": "import java.util.*;\n\nList<String> names = new ArrayList<>();\nnames.add(\"Sara\");\nnames.add(\"Omar\");\n\nMap<String, Integer> scores = new HashMap<>();\nscores.put(\"Sara\", 82);\nscores.put(\"Omar\", 67);\n\nfor (String n : names) {\n    System.out.println(n + \": \" + scores.get(n));\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Count how many times each word appears in an array of words using a HashMap.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Exceptions and finishing a project",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "An **exception** signals an error. Use `try / catch` for errors you can handle and `finally` for cleanup. Checked exceptions must be declared or caught; unchecked ones such as `NullPointerException` usually mean a bug. For projects, plan classes first, build the smallest working version, then add features.\n\n### In depth\nChecked exceptions (such as `IOException`) must be caught or declared; unchecked exceptions (such as `NullPointerException`) signal bugs. Use `try / catch / finally`, or try-with-resources, which closes files automatically. Catch the most specific exception, give useful messages and never leave a `catch` block empty. To finish a project: write unit tests with JUnit, handle invalid input, keep classes small and document how to build and run it.\n\n### Common mistakes\n- Catching `Exception` everywhere and ignoring it.\n- Skipping tests because 'it worked once'.\n\n### Check yourself\n**Q:** What does try-with-resources do?\n\n**A:** It automatically closes resources (files, connections) when the block ends.",
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Catching an exception",
+              "code": "try {\n    int n = Integer.parseInt(\"abc\");\n} catch (NumberFormatException e) {\n    System.out.println(\"Please enter a number\");\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Read a number from the user and keep asking until they enter a valid integer.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Collections, Exceptions and Projects: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does generics in List<String> provide?",
+            "options": [
+              "Compile-time type safety",
+              "Faster loops",
+              "Automatic sorting"
+            ],
+            "correctIndex": 0,
+            "explanation": "The compiler rejects non-String values."
+          },
+          {
+            "prompt": "Which block always runs after try and catch?",
+            "options": [
+              "else",
+              "finally",
+              "default"
+            ],
+            "correctIndex": 1,
+            "explanation": "finally is used for cleanup."
+          },
+          {
+            "prompt": "Which collection stores key-value pairs?",
+            "options": [
+              "ArrayList",
+              "HashMap",
+              "int[]"
+            ],
+            "correctIndex": 1,
+            "explanation": "A Map links keys to values."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Java Programming: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "Which keyword creates a new object?",
+        "options": [
+          "create",
+          "new",
+          "make"
+        ],
+        "correctIndex": 1,
+        "explanation": "new allocates an object and calls the constructor."
+      },
+      {
+        "prompt": "Which type holds true or false?",
+        "options": [
+          "boolean",
+          "bit",
+          "Boolean int"
+        ],
+        "correctIndex": 0,
+        "explanation": "boolean is the primitive true/false type."
+      },
+      {
+        "prompt": "What does extends do?",
+        "options": [
+          "Makes a class inherit from another",
+          "Imports a package",
+          "Creates an interface"
+        ],
+        "correctIndex": 0,
+        "explanation": "It sets up inheritance."
+      },
+      {
+        "prompt": "How do you handle an error you expect?",
+        "options": [
+          "try and catch",
+          "Ignore it",
+          "Restart"
+        ],
+        "correctIndex": 0,
+        "explanation": "Catch specific exceptions."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Student grade manager",
+      "brief": "Build a console program that stores students and their marks in a list, and prints the average and the highest mark.",
+      "deliverables": [
+        "A Student class with private fields",
+        "Uses ArrayList and a loop"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Library management system",
+      "brief": "Build a console application to add books, borrow and return them, and list available books. Model it with classes and interfaces.",
+      "deliverables": [
+        "Book, Member and Library classes with encapsulation",
+        "A collection to store books and members",
+        "Exception handling for invalid actions",
+        "README with run instructions"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "Dev.java learning path",
+      "url": "https://dev.java/learn/",
+      "kind": "docs"
+    },
+    {
+      "title": "Java documentation",
+      "url": "https://docs.oracle.com/en/java/",
+      "kind": "docs"
+    },
+    {
+      "title": "Java Tutorials",
+      "url": "https://docs.oracle.com/javase/tutorial/",
+      "kind": "article"
+    }
+  ]
+}

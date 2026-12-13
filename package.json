@@ -1,0 +1,40 @@
+{
+  "name": "skillbridge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SkillBridge - learning and career platform (monorepo)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "install:ci": "npm ci && npm ci --prefix backend && npm ci --prefix frontend",
+    "lock:create": "npm install --package-lock-only && npm install --package-lock-only --prefix backend && npm install --package-lock-only --prefix frontend",
+    "db:setup": "npm run db:setup --prefix backend",
+    "db:seed": "npm run db:seed --prefix backend",
+    "db:migrate": "npm run db:migrate --prefix backend",
+    "db:verify": "npm run db:verify --prefix backend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "typecheck": "npm run typecheck --prefix backend && npm run typecheck --prefix frontend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "test": "npm test --prefix backend && npm test --prefix frontend",
+    "verify": "node scripts/verify-wiring.mjs && npm run db:smoke --prefix backend",
+    "check:all": "npm run typecheck && npm test && npm run verify && npm run build",
+    "collect": "node scripts/collect-results.mjs",
+    "test:db": "npm run test:db --prefix backend",
+    "ai:probe": "npm run ai:probe --prefix backend",
+    "mail:probe": "npm run mail:probe --prefix backend",
+    "content:refresh": "npm run content:refresh --prefix backend",
+    "content:check-videos": "npm run content:check-videos --prefix backend",
+    "e2e": "node scripts/e2e-api.mjs",
+    "check:config": "node scripts/check-config.mjs",
+    "e2e:browser": "node scripts/e2e-browser.mjs",
+    "check:lockfiles": "node scripts/check-lockfiles.mjs",
+    "audit": "node scripts/run-audit.mjs",
+    "visual": "node scripts/visual-check.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

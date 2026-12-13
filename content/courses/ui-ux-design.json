@@ -1,0 +1,435 @@
+{
+  "slug": "ui-ux-design",
+  "title": "UI/UX Design",
+  "pathKey": "ui-ux-design",
+  "category": "Design",
+  "summary": "Create stunning, usable experiences with a research-led design process.",
+  "overview": "UX (user experience) is how a product works and feels for the people using it; UI (user interface) is how it looks and responds. Good design starts with understanding people, not with colors.\n\nThis path follows the real design process: research, structure, visual design, prototype and test. You can use any design tool, including free ones.",
+  "objectives": [
+    "Describe the design process and the difference between UX and UI",
+    "Plan and run simple user research",
+    "Create user flows and wireframes",
+    "Apply layout, typography, color and contrast",
+    "Design accessible interfaces",
+    "Prototype, test with users and present a case study"
+  ],
+  "prerequisites": [
+    "No design or coding experience required",
+    "A free design tool such as Figma, or paper and pens"
+  ],
+  "difficulty": "BEGINNER",
+  "estimatedHours": 10,
+  "coverImageUrl": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=900&q=70",
+  "badge": "New",
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: design foundations and research, wireframes and flows, visual design and accessibility, then prototyping, testing and your portfolio case study.",
+  "modules": [
+    {
+      "title": "Foundations and Research",
+      "summary": "Understand the design process and the people you design for.",
+      "lessons": [
+        {
+          "title": "The design process and UX principles",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Designers work in a loop: **understand** the people and problem, **define** what to solve, **ideate** many options, **prototype** one, and **test** it, then repeat. Good interfaces follow principles such as clarity, consistency, feedback (the system always shows what is happening) and error prevention. **Usability** means people can reach their goals quickly and without frustration.\n\n> **Tip:** Design for a specific person with a specific goal. \"Everyone\" is not a user.\n\n### In depth\nA common process is: understand (research), define (the problem), ideate (many options), prototype, test, then iterate. UX principles to remember: visibility of system status, match with the real world, user control, consistency, error prevention, recognition over recall, and simplicity. Design for real tasks, not for screens in isolation, and treat every decision as a hypothesis you can test.\n\n### Common mistakes\n- Jumping to visual polish before understanding the problem.\n- Designing for yourself instead of the user.\n\n### Check yourself\n**Q:** Why prototype and test before building?\n\n**A:** Changing a prototype is cheap; fixing a built product is expensive.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Pick an app you use daily. Write down one task you do in it, how many steps it takes and one moment where you felt confused.",
+              "starterCode": null,
+              "solutionNote": "Think about missing feedback, unclear labels or hidden actions."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "User research and personas",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Research reduces guessing. Methods include **interviews** (ask open questions like \"Tell me about the last time you...\"), **surveys** and **observation**. Five interviews often reveal the biggest problems. Summarise findings as a **persona**: a short profile with goals, frustrations and context, based on real data. Write a **problem statement**: \"Busy students need a way to find study time because their schedules change daily.\"\n\n### In depth\nResearch finds out what people really do and need. Interviews reveal motivations ('tell me about the last time you...'), observation reveals behaviour, and surveys measure how common something is. Ask open questions, avoid leading ones, and listen more than you talk. A **persona** summarises a group of real users (goals, frustrations, context) based on evidence, not imagination. Use it to keep decisions grounded.\n\n### Common mistakes\n- Asking leading questions such as 'Wouldn't you love feature X?'.\n- Inventing personas without research.\n\n### Check yourself\n**Q:** Which is a better interview question: 'Do you like this app?' or 'Tell me about the last time you used it'?\n\n**A:** The second: it is open and focuses on real behaviour.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "Persona template",
+              "code": "Name: Sara, 21, university student\nGoal: Find a regular 30-minute study slot each day\nFrustrations: Timetable changes weekly; reminders are too generic\nContext: Uses her phone on the bus and a laptop at home\nQuote: \"I always plan to study, then the day gets away from me.\"\nProblem statement: Busy students need a flexible way to find study time because their schedules change daily."
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Interview two people about how they plan their study week. Write three insights and one problem statement.",
+              "starterCode": null,
+              "solutionNote": "Ask open questions and listen more than you talk. Do not suggest solutions during the interview."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Foundations and Research: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which is an open interview question?",
+            "options": [
+              "Do you like this app?",
+              "Tell me about the last time you used this app.",
+              "Is the button blue?"
+            ],
+            "correctIndex": 1,
+            "explanation": "Open questions invite stories and reveal real behaviour."
+          },
+          {
+            "prompt": "What is a persona?",
+            "options": [
+              "A research-based profile of a typical user with goals and frustrations",
+              "A made-up celebrity",
+              "A color palette"
+            ],
+            "correctIndex": 0,
+            "explanation": "Personas keep the team focused on real needs."
+          },
+          {
+            "prompt": "What does the principle of feedback mean?",
+            "options": [
+              "The system shows users what is happening after their actions",
+              "Users must email the team",
+              "Screens must be colorful"
+            ],
+            "correctIndex": 0,
+            "explanation": "Visible feedback builds confidence."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Wireframes and Flows",
+      "summary": "Structure the experience before styling it.",
+      "lessons": [
+        {
+          "title": "User flows and information architecture",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A **user flow** maps the steps a person takes to finish a task, from entry to goal, including decisions and errors. **Information architecture** (IA) organises content so people can find it: group related items, use clear labels in the words users use, and keep navigation shallow. A card-sorting exercise, where users group items on cards, shows how people expect things to be organised.\n\n### In depth\nA **user flow** maps the steps from a trigger to a goal, including decisions and error paths. **Information architecture** organises content so people can find it: group related items, use labels people already know, and keep navigation shallow and consistent. Card sorting shows how users group content, and tree testing checks whether they can find things in your structure.\n\n### Common mistakes\n- Naming sections with internal jargon.\n- Mapping only the happy path.\n\n### Check yourself\n**Q:** What does card sorting reveal?\n\n**A:** How users naturally group and label content, which guides navigation structure.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Draw the user flow for \"sign up and enroll in a course\" including what happens if the email is already used.",
+              "starterCode": null,
+              "solutionNote": "Use boxes for screens and diamonds for decisions, with an arrow for each possible outcome."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Sketching and wireframing",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A **wireframe** is a simple black-and-white layout that shows structure and priority without color or images. Start with quick paper sketches, test layout ideas cheaply, then refine in a tool. Use a **grid** (for example 12 columns on desktop, 4 on mobile) and place the most important content and action first. Design mobile first.\n\n### In depth\nStart with quick sketches to explore many ideas, then build low-fidelity wireframes that show layout, hierarchy and content, not colour or style. Use real content where possible, because placeholder text hides layout problems. Mark the primary action on each screen and design for small screens first. Wireframes are cheap to change, which is why feedback should happen at this stage.\n\n### Common mistakes\n- Polishing visuals while the structure is still unproven.\n- Using 'Lorem ipsum' everywhere so long names and empty states are never tested.\n\n### Check yourself\n**Q:** Why use real content in wireframes?\n\n**A:** It exposes layout problems such as long names, empty states and awkward wording early.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Sketch three different layouts for a course page, choose one, and make a clean wireframe of it for mobile and desktop.",
+              "starterCode": null,
+              "solutionNote": "Show the course title, a primary Enroll button, a short description and the lessons list. Keep the main button prominent."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Wireframes and Flows: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does a user flow show?",
+            "options": [
+              "The steps a person takes to complete a task",
+              "The brand colors",
+              "The database"
+            ],
+            "correctIndex": 0,
+            "explanation": "Flows reveal friction and missing screens."
+          },
+          {
+            "prompt": "Why design wireframes without color?",
+            "options": [
+              "To focus on structure and priority first",
+              "Color is forbidden",
+              "Tools cannot do color"
+            ],
+            "correctIndex": 0,
+            "explanation": "Structure decisions come before styling."
+          },
+          {
+            "prompt": "What is information architecture?",
+            "options": [
+              "Organising and labelling content so people can find it",
+              "A type of coding",
+              "A painting style"
+            ],
+            "correctIndex": 0,
+            "explanation": "Good IA makes navigation obvious."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Visual Design and Accessibility",
+      "summary": "Typography, color, spacing, contrast and inclusive design.",
+      "lessons": [
+        {
+          "title": "Typography, color and spacing",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Use at most two typefaces. Create a **type scale** (for example 14, 16, 20, 28, 40 px) so sizes feel related, and keep body text at 16 px or larger with a line height of about 1.5. Choose a limited color palette: one primary action color, neutrals for text and backgrounds, and colors for success, warning and error. Use consistent **spacing** based on a unit such as 8 px, and use size, weight and whitespace to show hierarchy.\n\n### In depth\nCreate hierarchy with size, weight and spacing, using a type scale (for example 14, 16, 20, 24, 32) and at most two typefaces. Keep body text around 16px with line height about 1.5 and a comfortable line length (45 to 75 characters). Choose a small palette: one brand colour, neutral greys and clear success, warning and error colours. Check contrast ratios and never rely on colour alone to convey meaning. Use a spacing scale (4, 8, 16, 24...) for rhythm.\n\n### Common mistakes\n- Using too many font sizes and weights.\n- Light grey text on white that fails contrast.\n\n### Check yourself\n**Q:** What is the minimum contrast ratio WCAG asks for normal-size text?\n\n**A:** 4.5 to 1.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "Design tokens example",
+              "code": "Type scale (px): 14, 16, 20, 28, 40\nSpacing unit: 8 px -> 8, 16, 24, 32, 48\nPrimary action color: #3478F6 (white text, contrast 4.1 to 1 on large text only)\nText: #1B2236 on #FFFFFF (contrast 15 to 1)\nError: #B42318 with an icon and the words \"Invalid email\""
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Design a card for a course using a type scale, an 8 px spacing system and one primary color. Check that the title is clearly the most important element.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Accessible and inclusive design",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Accessibility makes products usable by people with different abilities and situations. Rules of thumb: text contrast of at least 4.5 to 1, never use color alone to show meaning (add an icon or text), make touch targets at least 44 by 44 px, provide text alternatives for images, and make everything reachable by keyboard. Test with real people and with tools that check contrast.\n\n### In depth\nDesign for a range of abilities and situations: low vision, colour blindness, hearing loss, motor limits, a broken arm or bright sunlight. Provide text alternatives, captions for video, large tap targets (about 44px), clear focus states and logical reading order. Write in plain language and give error messages that explain how to fix the problem. Test with a screen reader and with keyboard only.\n\n### Common mistakes\n- Error messages such as 'Invalid input' without guidance.\n- Tiny tap targets placed close together.\n\n### Check yourself\n**Q:** Name two ways to avoid relying on colour alone.\n\n**A:** Add text labels, icons or patterns (for example an error icon and message next to a red field).",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Check the contrast of your card's text with a contrast checker and fix any text that is below 4.5 to 1.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Visual Design and Accessibility: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is a good minimum body text size on screens?",
+            "options": [
+              "16 px",
+              "8 px",
+              "40 px"
+            ],
+            "correctIndex": 0,
+            "explanation": "16 px is comfortable to read."
+          },
+          {
+            "prompt": "Why should color not be the only way to show an error?",
+            "options": [
+              "Some users cannot distinguish certain colors",
+              "Color is expensive",
+              "It looks bad"
+            ],
+            "correctIndex": 0,
+            "explanation": "Add icons or text so everyone understands."
+          },
+          {
+            "prompt": "What is a recommended minimum touch target size?",
+            "options": [
+              "About 44 by 44 px",
+              "10 by 10 px",
+              "100 by 20 px"
+            ],
+            "correctIndex": 0,
+            "explanation": "Large targets prevent mistakes."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Prototyping, Testing and Portfolio",
+      "summary": "Make it clickable, test it with people and present your work.",
+      "lessons": [
+        {
+          "title": "Prototyping and usability testing",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "A **prototype** is a clickable model of your design. Link your screens in your design tool and test them before any code is written. In a **usability test**, give a person a realistic task (\"Find and enroll in a Python course\") and watch silently while they think aloud. Note where they hesitate or fail. Testing with five people usually finds most major issues. Then fix the biggest problems and test again.\n\n### In depth\nA prototype simulates the experience so you can test it before building. Test with five or so representative users: give realistic tasks without hints, ask them to think aloud and observe where they hesitate. Record problems, rate how serious they are, fix the most severe first and test again. Measure success rate, time on task and errors, not just opinions.\n\n### Common mistakes\n- Explaining the interface while the user is trying to use it.\n- Collecting feedback and never changing the design.\n\n### Check yourself\n**Q:** Why give participants tasks instead of asking whether they like the design?\n\n**A:** Tasks reveal real behaviour and problems; opinions alone can be polite but misleading.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "Usability test script",
+              "code": "Task: You want to start a Python course. Find it and enroll.\nAsk the person to think aloud as they go.\nObserve: Where did they hesitate? Did they succeed? How long did it take?\nAfter: What was the most confusing part? What would you change?\nRecord: success (yes/no), time, number of errors, one quote."
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a clickable prototype of three screens and test it with three people, writing down every point where they hesitated.",
+              "starterCode": null,
+              "solutionNote": "Do not help them. If they cannot continue, that is a result, and it tells you what to improve."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Presenting a case study",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "A strong case study tells a story: the **problem**, who the users are, what you learned, the options you considered, the final design and what changed because of testing. Show your process with sketches and screens, explain your decisions, and be honest about what you would improve. Keep it short and visual.\n\n### In depth\nA strong portfolio case study tells a story: the problem and context, your role, the process (research, key decisions, iterations), the solution and the result, including what you learned. Show real artefacts (sketches, flows, wireframes, test findings) and explain *why* you chose things. Be honest about constraints and mistakes. Keep it scannable with headings and images, and finish with a clear outcome.\n\n### Common mistakes\n- Showing only final screens with no process.\n- Taking credit for team work without describing your own part.\n\n### Check yourself\n**Q:** What is the most important thing to show besides the final design?\n\n**A:** Your process and reasoning: the problem, decisions, evidence and results.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Write the outline of a case study for your project using the headings Problem, Research, Ideas, Design, Testing, Result.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Prototyping, Testing and Portfolio: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "In a usability test, what should the moderator do while the user attempts a task?",
+            "options": [
+              "Stay quiet and observe",
+              "Explain each step",
+              "Click for them"
+            ],
+            "correctIndex": 0,
+            "explanation": "Silent observation shows real problems."
+          },
+          {
+            "prompt": "How many users often reveal most major usability issues in one round?",
+            "options": [
+              "About five",
+              "One thousand",
+              "Zero"
+            ],
+            "correctIndex": 0,
+            "explanation": "Small rounds repeated often work well."
+          },
+          {
+            "prompt": "What makes a case study convincing?",
+            "options": [
+              "A clear story of the problem, process and results",
+              "Only final screenshots",
+              "A list of tool names"
+            ],
+            "correctIndex": 0,
+            "explanation": "Employers want to see your thinking."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "UI/UX Design: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "What does UX stand for?",
+        "options": [
+          "User experience",
+          "Ultimate extra",
+          "Unified exchange"
+        ],
+        "correctIndex": 0,
+        "explanation": "UX is how a product feels to use."
+      },
+      {
+        "prompt": "Which research method asks people open questions one-to-one?",
+        "options": [
+          "Interviews",
+          "Pixel peeping",
+          "Compiling"
+        ],
+        "correctIndex": 0,
+        "explanation": "Interviews reveal motives and context."
+      },
+      {
+        "prompt": "Why test a prototype before building?",
+        "options": [
+          "It finds problems when they are cheap to fix",
+          "It is required by law",
+          "It makes designs prettier"
+        ],
+        "correctIndex": 0,
+        "explanation": "Early testing saves time."
+      },
+      {
+        "prompt": "What contrast ratio is recommended for normal text?",
+        "options": [
+          "At least 4.5 to 1",
+          "1 to 1",
+          "2 to 1"
+        ],
+        "correctIndex": 0,
+        "explanation": "That is the WCAG AA guideline."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Redesign one screen",
+      "brief": "Choose one screen of an existing app that frustrates you. Document the problems, sketch three alternatives and produce a polished redesign of the best one.",
+      "deliverables": [
+        "A list of at least three usability problems with evidence",
+        "Three sketches and a final high-fidelity screen",
+        "A short explanation of your decisions"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Complete UX case study",
+      "brief": "Choose a real problem for a specific group of users and design a small mobile app solution through the full process, from research to a tested prototype.",
+      "deliverables": [
+        "Research summary with two interviews and a persona",
+        "User flow and wireframes",
+        "Visual design that passes a contrast check",
+        "A clickable prototype tested with three people",
+        "A written case study"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "Laws of UX",
+      "url": "https://lawsofux.com/",
+      "kind": "article"
+    },
+    {
+      "title": "Nielsen Norman Group articles",
+      "url": "https://www.nngroup.com/articles/",
+      "kind": "article"
+    },
+    {
+      "title": "WCAG 2.2 quick reference",
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "kind": "docs"
+    }
+  ]
+}

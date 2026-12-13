@@ -1,0 +1,195 @@
+{
+  "slug": "python-fundamentals",
+  "title": "Python Fundamentals",
+  "skill": "Python",
+  "description": "Core Python: types, control flow, collections, files and classes, with practical output questions.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "python-programming",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "What type does input() always return?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "int",
+        "str",
+        "float",
+        "bool"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Convert it with int() or float() before doing maths.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does 7 // 2 evaluate to?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "3.5",
+        "3",
+        "4",
+        "2"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "// is whole-number (floor) division.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which of these creates a dictionary?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "[\"a\", 1]",
+        "(\"a\", 1)",
+        "{\"a\": 1}",
+        "{\"a\", 1}"
+      ],
+      "correctIndex": 2,
+      "correctIndexes": [
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Curly braces with key: value pairs make a dict; without colons they make a set.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "How does Python mark which lines belong to a block?",
+      "code": null,
+      "topic": "Control flow and functions",
+      "options": [
+        "Curly braces",
+        "Indentation",
+        "Semicolons",
+        "Keywords like begin and end"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Consistent indentation is part of the syntax.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does range(1, 4) produce?",
+      "code": null,
+      "topic": "Control flow and functions",
+      "options": [
+        "1, 2, 3, 4",
+        "1, 2, 3",
+        "0, 1, 2, 3",
+        "0, 1, 2"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "range stops before the end value.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these types are mutable? (select all that apply)",
+      "code": null,
+      "topic": "Control flow and functions",
+      "options": [
+        "list",
+        "dict",
+        "set",
+        "tuple",
+        "str"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Tuples and strings cannot be changed in place.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why open files with a with block?",
+      "code": null,
+      "topic": "Files and classes",
+      "options": [
+        "It closes the file automatically, even after an error",
+        "It makes the file read-only",
+        "It loads the file faster",
+        "It encrypts the file"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "with handles cleanup for you.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does self refer to inside a method?",
+      "code": null,
+      "topic": "Files and classes",
+      "options": [
+        "The class itself",
+        "The object the method was called on",
+        "The parent class",
+        "A global variable"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "self is the current instance.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What does this code print?",
+      "code": "print(\"ab\" * 2)",
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "abab"
+      ],
+      "explanation": "Multiplying a string repeats it.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What does this code print?",
+      "code": "nums = [4, 8, 15]\nprint(nums[-1])",
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanation": "A negative index counts from the end.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

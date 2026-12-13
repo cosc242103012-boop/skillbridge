@@ -1,0 +1,195 @@
+{
+  "slug": "sql-and-databases",
+  "title": "SQL and Databases",
+  "skill": "SQL & Databases",
+  "description": "Keys, queries, joins, aggregates, indexes and transactions, with two practical query questions.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "database-development",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "What uniquely identifies each row in a table?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "The primary key",
+        "The foreign key",
+        "The first column",
+        "The table name"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Every table should have a primary key.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does a foreign key do?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "Encrypts a column",
+        "Links a row to a row in another table",
+        "Sorts the table",
+        "Makes a column unique"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Foreign keys store relationships.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which type is best for storing prices?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "FLOAT",
+        "NUMERIC(10,2)",
+        "TEXT",
+        "BOOLEAN"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "NUMERIC avoids rounding errors that floating-point types can cause.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which clause filters groups after GROUP BY?",
+      "code": null,
+      "topic": "Querying",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "WHERE filters rows before grouping; HAVING filters groups after.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which join keeps every row from the left table, even without a match?",
+      "code": null,
+      "topic": "Querying",
+      "options": [
+        "INNER JOIN",
+        "LEFT JOIN",
+        "CROSS JOIN",
+        "SELF JOIN"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Unmatched right-side columns are NULL.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these are aggregate functions? (select all that apply)",
+      "code": null,
+      "topic": "Querying",
+      "options": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "WHERE",
+        "ORDER BY"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "WHERE and ORDER BY are clauses, not functions.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why create an index on a column?",
+      "code": null,
+      "topic": "Integrity and performance",
+      "options": [
+        "To speed up searches and joins that use it",
+        "To make the column unique",
+        "To save disk space",
+        "To encrypt the column"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Indexes speed up reads and cost a little on writes.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a transaction?",
+      "code": null,
+      "topic": "Integrity and performance",
+      "options": [
+        "A group of steps that all succeed or all fail together",
+        "A single SELECT statement",
+        "A backup of the database",
+        "A type of index"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Transactions keep data consistent.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "Which SQL keyword removes duplicate rows from the result of a SELECT? (one word)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "DISTINCT"
+      ],
+      "explanation": "SELECT DISTINCT returns each unique row once.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "The students table has these ages: 18, 21, 25, 20, 30. What number does this query return?",
+      "code": "SELECT COUNT(*) FROM students WHERE age > 20;",
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "3"
+      ],
+      "explanation": "21, 25 and 30 are greater than 20.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

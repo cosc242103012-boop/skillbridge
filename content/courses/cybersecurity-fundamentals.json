@@ -1,0 +1,440 @@
+{
+  "slug": "cybersecurity-fundamentals",
+  "title": "Cybersecurity Fundamentals",
+  "pathKey": "cybersecurity-fundamentals",
+  "category": "Security",
+  "summary": "Learn how attacks work and how to protect people, accounts, networks and web applications.",
+  "overview": "Cybersecurity protects information and systems from misuse, theft and damage. This path teaches the core ideas (confidentiality, integrity and availability), the most common attacks and, above all, the practical defences that individuals and small teams can apply. All hands-on work is defensive and should be done only on systems you own or have permission to test.",
+  "objectives": [
+    "Explain confidentiality, integrity and availability",
+    "Recognise phishing, malware and social engineering",
+    "Create strong, unique passwords and use multi-factor authentication",
+    "Explain encryption, hashing and HTTPS at a basic level",
+    "Describe common web vulnerabilities such as injection and cross-site scripting",
+    "Apply least privilege and keep software updated",
+    "Follow a simple incident response process",
+    "Carry out a basic security review of a small application"
+  ],
+  "prerequisites": [
+    "Basic computer and internet skills",
+    "No programming required, though some lessons show short code examples"
+  ],
+  "difficulty": "BEGINNER",
+  "estimatedHours": 10,
+  "coverImageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=70",
+  "badge": "New",
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: security principles and threats, protecting accounts and devices, network and web application security, then incident response and a practical security review.",
+  "modules": [
+    {
+      "title": "Principles and Threats",
+      "summary": "What we protect and what we protect it from.",
+      "lessons": [
+        {
+          "title": "The CIA triad and risk",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Security protects three properties. **Confidentiality** means only authorised people can see data. **Integrity** means data is accurate and not changed without permission. **Availability** means systems work when people need them. **Risk** is the chance that a **threat** uses a **vulnerability** to harm an **asset**, multiplied by the impact. You cannot remove all risk, so you rank risks and spend effort where the harm would be greatest.\n\n### In depth\nSecurity work is a trade-off between protection, cost and convenience. Estimate risk by asking how likely an event is and how bad it would be, then act first on the high-likelihood, high-impact items. Controls come in three kinds: preventive (stop it), detective (notice it) and corrective (recover from it). A layered approach, sometimes called defence in depth, means that one failure does not expose everything.\n\n### Common mistakes\n- Spending heavily on rare threats while ignoring basic ones like weak passwords.\n- Thinking security is only about keeping secrets and forgetting availability.\n\n### Check yourself\n**Q:** What is the difference between a threat and a vulnerability?\n\n**A:** A threat is something that could cause harm; a vulnerability is a weakness that it could use.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Choose a school's student records system. For each of confidentiality, integrity and availability, write one thing that could go wrong.",
+              "starterCode": null,
+              "solutionNote": "Think of leaked grades, altered marks and a system outage on exam day."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Phishing, malware and social engineering",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "Most breaches start with people, not code. **Phishing** uses fake messages to trick someone into giving a password or opening a file. **Social engineering** manipulates trust and urgency, for example a caller pretending to be IT support. **Malware** is harmful software such as ransomware, which locks files for payment. Warning signs are urgency, unexpected attachments, mismatched sender addresses and links whose real destination differs from the text.\n\n### In depth\nAttackers research targets and copy real brands, so messages can look convincing. Verify unexpected requests through a second, trusted channel, such as calling a known number. Hover over links to see the real address, and treat attachments that ask you to enable macros as dangerous. Report suspicious messages quickly: early warnings help protect colleagues.\n\n### Common mistakes\n- Believing that only careless people are fooled.\n- Entering a password on a page reached from an email link instead of typing the address.\n\n### Check yourself\n**Q:** What is a safe response to an unexpected email asking you to reset your password?\n\n**A:** Do not use its link; go to the site directly and check, and report the email.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Write a checklist of five signs of a phishing email and what to do when you see one.",
+              "starterCode": null,
+              "solutionNote": "Do not click; check the sender and link; report it; and use a different channel to confirm."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Principles and Threats: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does integrity mean in security?",
+            "options": [
+              "Data stays accurate and is not altered without permission",
+              "Data is hidden from everyone",
+              "Systems are always fast"
+            ],
+            "correctIndex": 0,
+            "explanation": "Integrity protects accuracy and trustworthiness."
+          },
+          {
+            "prompt": "Which is a common sign of phishing?",
+            "options": [
+              "Urgent pressure to click a link or give a password",
+              "A message from a known colleague about a normal task",
+              "A clear company address"
+            ],
+            "correctIndex": 0,
+            "explanation": "Urgency is a classic manipulation tactic."
+          },
+          {
+            "prompt": "What is ransomware?",
+            "options": [
+              "Malware that locks files until payment is demanded",
+              "A password manager",
+              "A firewall"
+            ],
+            "correctIndex": 0,
+            "explanation": "Backups are the best defence."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Protecting Accounts and Devices",
+      "summary": "Everyday defences that stop most attacks.",
+      "lessons": [
+        {
+          "title": "Passwords and multi-factor authentication",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Attackers reuse passwords leaked from one site on others, so every account needs a **unique** password. Length matters more than tricks: a long passphrase beats a short complex string. A **password manager** creates and stores unique passwords so you remember only one strong one. **Multi-factor authentication** (MFA) adds a second proof such as an app code or a security key, so a stolen password alone is not enough. Prefer app or hardware codes over SMS where possible.\n\n### In depth\nA long random passphrase from a password manager is strong because attackers guess billions of short passwords per second. Not all MFA is equal: security keys and authenticator apps resist phishing better than text messages. Keep recovery codes somewhere safe and offline. Secure your email account most carefully, because password resets are sent there.\n\n### Common mistakes\n- Reusing one password with small changes across sites.\n- Saving recovery codes in the same account they protect.\n\n### Check yourself\n**Q:** Why is an email account the most important one to protect?\n\n**A:** Password resets for other accounts are sent to it, so taking it over unlocks them.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "List your five most important accounts and note which have MFA turned on. Turn it on for any that do not.",
+              "starterCode": null,
+              "solutionNote": "Start with email, because it can reset all your other passwords."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Updates, backups and least privilege",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Most attacks use known flaws that have already been fixed, so install **updates** promptly. Keep **backups** following the 3-2-1 idea: three copies, on two kinds of storage, one stored off-site, and test restoring them. Apply **least privilege**: give each user and program only the access it needs, and use a standard account for daily work instead of an administrator account. Remove access when people change roles or leave.\n\n### In depth\nTurn on automatic updates for operating systems, browsers and apps, and remove software you no longer use. For backups, include an offline or immutable copy so ransomware cannot encrypt it, and test restores on a schedule. For least privilege, review who has access regularly and remove old accounts. Separate duties so that no single person can approve and carry out a risky action alone.\n\n### Common mistakes\n- Postponing updates for months because they are inconvenient.\n- Giving a broad admin role because it is quicker than working out the right permissions.\n\n### Check yourself\n**Q:** Why keep one backup copy offline?\n\n**A:** Malware that reaches connected storage cannot change a copy that is disconnected.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Describe a backup plan for a small shop, including what is copied, where copies are kept and how often you test a restore.",
+              "starterCode": null,
+              "solutionNote": "A backup you have never restored is only a hope."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Protecting Accounts and Devices: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why use a unique password for every account?",
+            "options": [
+              "A leak at one site cannot unlock your other accounts",
+              "It is easier to remember",
+              "Sites require it"
+            ],
+            "correctIndex": 0,
+            "explanation": "Credential reuse is a main cause of account takeover."
+          },
+          {
+            "prompt": "What does the 3-2-1 backup idea mean?",
+            "options": [
+              "Three copies, two storage types, one off-site",
+              "One copy on three disks",
+              "Three passwords, two users, one admin"
+            ],
+            "correctIndex": 0,
+            "explanation": "It protects against failure, theft and disasters."
+          },
+          {
+            "prompt": "What is least privilege?",
+            "options": [
+              "Giving only the access needed for the task",
+              "Giving everyone admin rights",
+              "Removing all passwords"
+            ],
+            "correctIndex": 0,
+            "explanation": "Limited access limits damage when something goes wrong."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Network and Web Application Security",
+      "summary": "Protect data in transit and the code that handles it.",
+      "lessons": [
+        {
+          "title": "Encryption, hashing and HTTPS",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "**Encryption** scrambles data so only someone with the key can read it; **HTTPS** uses it to protect data between your browser and a website. **Hashing** turns data into a fixed-length fingerprint that cannot be reversed, which is how systems should store passwords. Use a slow, salted password hashing algorithm such as bcrypt or Argon2, never plain text or fast hashes alone. Never invent your own cryptography: use well-reviewed libraries.\n\n### In depth\nSymmetric encryption uses one shared key and is fast; asymmetric encryption uses a public and private key pair and helps two parties start a secure conversation. HTTPS uses certificates so your browser can check that it is talking to the real site. Hashing is for checking and storing, not for hiding data you need to read back. Protect keys more carefully than the data they guard.\n\n### Common mistakes\n- Using encoding such as Base64 and calling it encryption.\n- Storing encryption keys in the same place as the encrypted data.\n\n### Check yourself\n**Q:** Can a hashed password be turned back into the original?\n\n**A:** No; hashes are one-way, so systems compare the hash of an attempt with the stored hash.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Hashing is one-way (idea only)",
+              "code": "// Store only the hash, never the password.\nconst stored = await hashPassword(userPassword);   // e.g. Argon2 or bcrypt\nconst ok = await verifyPassword(stored, attemptedPassword);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Explain in your own words why a website should store a password hash and not the password, and what a salt adds.",
+              "starterCode": null,
+              "solutionNote": "If the database leaks, hashes are far harder to use than plain passwords; a salt makes identical passwords hash differently."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Common web vulnerabilities",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "The **OWASP Top 10** lists the most serious web risks. **Injection** happens when untrusted input is run as a command, such as SQL; prevent it with parameterised queries. **Cross-site scripting (XSS)** lets an attacker run script in other users' browsers; prevent it by encoding output. **Broken access control** lets users reach data they should not; check permissions on the server for every request. Validate input, return safe error messages and keep dependencies updated.\n\n### In depth\nSecurity flaws usually come from trusting input or skipping checks. Treat all data from users as untrusted: validate its shape on arrival, use parameterised queries for databases and encode data for the place it is displayed. For access control, check on every request that this user may perform this action on this record, which prevents users from changing an id in a URL to see someone else's data. Keep third-party libraries updated.\n\n### Common mistakes\n- Assuming that hidden fields and disabled buttons protect anything.\n- Showing detailed error messages and stack traces to visitors.\n\n### Check yourself\n**Q:** A user changes /orders/12 to /orders/13 and sees another person's order. What is the flaw?\n\n**A:** Broken access control: the server did not check that the order belongs to that user.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Parameterised query instead of string joining",
+              "code": "// Unsafe: \"SELECT * FROM users WHERE email = '\" + email + \"'\"\nconst rows = await db.query(\"SELECT * FROM users WHERE email = $1\", [email]);"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Explain why checking permissions only in the browser is not enough to protect data.",
+              "starterCode": null,
+              "solutionNote": "An attacker can send requests directly to the server and skip the browser entirely."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Network and Web Application Security: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "How should passwords be stored?",
+            "options": [
+              "As salted hashes from a slow algorithm such as bcrypt or Argon2",
+              "In plain text",
+              "Encrypted with a shared key in the page"
+            ],
+            "correctIndex": 0,
+            "explanation": "Hashes limit damage after a database leak."
+          },
+          {
+            "prompt": "What prevents SQL injection?",
+            "options": [
+              "Parameterised queries",
+              "Longer table names",
+              "Hiding the login page"
+            ],
+            "correctIndex": 0,
+            "explanation": "Parameters keep data separate from commands."
+          },
+          {
+            "prompt": "Where must access control be enforced?",
+            "options": [
+              "On the server for every request",
+              "Only by hiding buttons",
+              "Only in CSS"
+            ],
+            "correctIndex": 0,
+            "explanation": "Client checks can be bypassed."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Response and Practical Review",
+      "summary": "Prepare for incidents and review a real system.",
+      "lessons": [
+        {
+          "title": "Incident response basics",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "When something goes wrong, a calm process limits harm. The usual stages are **prepare** (contacts, backups, logging), **detect and analyse** (what happened, what is affected), **contain** (isolate accounts or machines), **eradicate and recover** (remove the cause, restore from clean backups) and **review** (what to change). Write down a timeline as you go. Tell the right people early, and never delete evidence that investigators may need.\n\n### In depth\nPreparation decides how an incident goes. Keep an up-to-date contact list, know where logs are kept and practise the plan in a short exercise. During an incident, assign one person to lead and one to keep notes. After recovery, hold a blameless review that asks what happened, how it was detected, how long it took to contain and which changes will prevent a repeat.\n\n### Common mistakes\n- Wiping a machine immediately and losing evidence of how the attacker got in.\n- Skipping the review once things are working again.\n\n### Check yourself\n**Q:** Why hold a blameless review?\n\n**A:** People share facts openly, so the real causes are found and fixed.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Write a one-page response plan for a lost laptop containing work files: who to tell, what to disable and what to check afterwards.",
+              "starterCode": null,
+              "solutionNote": "Disable accounts and sessions, remotely lock or wipe if available, and check whether the disk was encrypted."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Running a basic security review",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "A **security review** checks a system against a list of known good practices. For a small web app, check: HTTPS everywhere, hashed passwords, MFA available, input validation, parameterised queries, server-side access checks, rate limiting on login, updated dependencies, safe error messages, backups and logging. Record each finding with its **severity**, evidence and a suggested fix. Test only systems you own or have written permission to examine.\n\n### In depth\nUse a written checklist so results are repeatable, and rate findings by impact and ease of exploitation. Include evidence such as a screenshot or a request and response, so the owner can see and reproduce the issue. Suggest realistic fixes in priority order and offer to re-test afterwards. Report problems responsibly and privately to the owner before sharing details publicly.\n\n### Common mistakes\n- Listing issues without severity so everything seems equally urgent.\n- Testing a system without clear written permission.\n\n### Check yourself\n**Q:** What should each finding in a review include?\n\n**A:** A description, severity, evidence and a suggested fix.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Create a ten-line checklist for reviewing a small web app and mark each item as pass, fail or unknown for a project of your own.",
+              "starterCode": null,
+              "solutionNote": "Use the practices named in the lesson and write one fix for each failure."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Response and Practical Review: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is a sensible first response step when an account is compromised?",
+            "options": [
+              "Contain it by resetting credentials and ending active sessions",
+              "Ignore it",
+              "Delete all logs"
+            ],
+            "correctIndex": 0,
+            "explanation": "Containment limits further harm and logs help the investigation."
+          },
+          {
+            "prompt": "Why record a timeline during an incident?",
+            "options": [
+              "It supports analysis and later review",
+              "It is required by browsers",
+              "It speeds up the internet"
+            ],
+            "correctIndex": 0,
+            "explanation": "A record shows what happened and when."
+          },
+          {
+            "prompt": "When may you test a system's security?",
+            "options": [
+              "Only when you own it or have written permission",
+              "Any public website",
+              "Any system you can reach"
+            ],
+            "correctIndex": 0,
+            "explanation": "Unauthorised testing is illegal and harmful."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Cybersecurity Fundamentals: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "Which three properties make up the CIA triad?",
+        "options": [
+          "Confidentiality, integrity and availability",
+          "Cost, input and access",
+          "Code, internet and apps"
+        ],
+        "correctIndex": 0,
+        "explanation": "They describe what security protects."
+      },
+      {
+        "prompt": "What extra protection does MFA add?",
+        "options": [
+          "A second proof so a stolen password is not enough",
+          "A faster login",
+          "A longer password"
+        ],
+        "correctIndex": 0,
+        "explanation": "MFA blocks many account takeovers."
+      },
+      {
+        "prompt": "Which defence best prevents SQL injection?",
+        "options": [
+          "Parameterised queries",
+          "Client-side validation only",
+          "Hiding error pages only"
+        ],
+        "correctIndex": 0,
+        "explanation": "Parameters stop input becoming commands."
+      },
+      {
+        "prompt": "What does least privilege mean?",
+        "options": [
+          "Users and programs get only the access they need",
+          "Everyone shares one account",
+          "Admins never log in"
+        ],
+        "correctIndex": 0,
+        "explanation": "It limits the damage of mistakes and attacks."
+      },
+      {
+        "prompt": "What is the purpose of testing a backup restore?",
+        "options": [
+          "To confirm the backup actually works when needed",
+          "To use more storage",
+          "To delete old data"
+        ],
+        "correctIndex": 0,
+        "explanation": "Untested backups often fail at the worst time."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Personal security checkup",
+      "brief": "Audit your own accounts and devices and fix what you find.",
+      "deliverables": [
+        "A list of important accounts with MFA status",
+        "A password manager set-up note",
+        "A backup plan with a tested restore"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Security review report for a small app",
+      "brief": "Review a small web application that you built or have permission to test, using a checklist based on the OWASP Top 10, and write a report.",
+      "deliverables": [
+        "A scope statement and permission note",
+        "A checklist with pass, fail and unknown results",
+        "Findings with severity, evidence and suggested fixes",
+        "A prioritised action plan"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "kind": "docs"
+    },
+    {
+      "title": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/",
+      "kind": "docs"
+    },
+    {
+      "title": "CISA cybersecurity resources",
+      "url": "https://www.cisa.gov/topics/cybersecurity-best-practices",
+      "kind": "docs"
+    }
+  ]
+}

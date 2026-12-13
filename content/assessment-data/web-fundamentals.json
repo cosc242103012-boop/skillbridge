@@ -1,0 +1,196 @@
+{
+  "slug": "web-fundamentals",
+  "title": "HTML and CSS Fundamentals",
+  "skill": "HTML & CSS",
+  "description": "Check your understanding of semantic HTML, forms, the CSS box model, Flexbox and responsive design.",
+  "estimatedMinutes": 12,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "web-development",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "Which element is best for the main navigation links of a page?",
+      "code": null,
+      "topic": "HTML",
+      "options": [
+        "<div>",
+        "<nav>",
+        "<section>",
+        "<span>"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "nav is a semantic element that tells browsers and screen readers this is navigation.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which attribute gives screen readers a description of an image?",
+      "code": null,
+      "topic": "HTML",
+      "options": [
+        "title",
+        "alt",
+        "src",
+        "name"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Alt text is read aloud and shown if the image fails to load.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which element should normally appear only once per page as the main heading?",
+      "code": null,
+      "topic": "HTML",
+      "options": [
+        "<h1>",
+        "<h2>",
+        "<header>",
+        "<title>"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "One h1 describes the page; sub-sections use h2 and below.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these are semantic HTML elements? (select all that apply)",
+      "code": null,
+      "topic": "HTML",
+      "options": [
+        "<article>",
+        "<footer>",
+        "<div>",
+        "<main>",
+        "<span>"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "acceptedAnswers": [],
+      "explanation": "article, footer and main describe their purpose; div and span do not.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "In the CSS box model, what is the order from the inside to the outside?",
+      "code": null,
+      "topic": "CSS",
+      "options": [
+        "margin, border, padding, content",
+        "content, padding, border, margin",
+        "content, border, padding, margin",
+        "padding, content, margin, border"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Content is surrounded by padding, then the border, then the margin.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which declaration makes an element's width include its padding and border?",
+      "code": null,
+      "topic": "CSS",
+      "options": [
+        "display: block",
+        "box-sizing: border-box",
+        "overflow: hidden",
+        "position: relative"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "border-box makes sizes easier to predict.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which CSS feature is designed for laying out items in a single row or column?",
+      "code": null,
+      "topic": "CSS",
+      "options": [
+        "float",
+        "Flexbox",
+        "position: absolute",
+        "table-layout"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Flexbox is a one-dimensional layout system.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does a media query do?",
+      "code": null,
+      "topic": "CSS",
+      "options": [
+        "Applies styles only when conditions such as screen width are met",
+        "Plays audio and video",
+        "Loads images faster",
+        "Checks for JavaScript errors"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Media queries make responsive layouts possible.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "Write the CSS declaration (property and value) that centres the text inside an element.",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "text-align: center",
+        "text-align: center;"
+      ],
+      "explanation": "text-align: center centres inline content horizontally.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "Which HTML attribute stops a form from being submitted when a field is empty? (one word)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "required"
+      ],
+      "explanation": "The required attribute triggers the browser's built-in validation.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

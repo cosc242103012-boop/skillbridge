@@ -1,0 +1,198 @@
+{
+  "slug": "ui-ux-fundamentals",
+  "title": "UI/UX Design Fundamentals",
+  "skill": "UI/UX Design",
+  "description": "The design process, research, accessibility and usability testing, with two practical measurement questions.",
+  "estimatedMinutes": 12,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "ui-ux-design",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "Which step of the design process is about learning who your users are and what they need?",
+      "code": null,
+      "topic": "Process and research",
+      "options": [
+        "Research",
+        "Prototyping",
+        "Visual design",
+        "Launch"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Research comes first so design decisions are based on evidence.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a persona?",
+      "code": null,
+      "topic": "Process and research",
+      "options": [
+        "A research-based profile of a typical user with goals and frustrations",
+        "A famous person who endorses the product",
+        "A colour palette",
+        "A type of wireframe"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Personas keep the team focused on real needs.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does a user flow show?",
+      "code": null,
+      "topic": "Process and research",
+      "options": [
+        "The steps a person takes to complete a task",
+        "The brand colours",
+        "The database tables",
+        "The server structure"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Flows reveal friction and missing screens.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a comfortable minimum size for body text on screens?",
+      "code": null,
+      "topic": "Visual design and accessibility",
+      "options": [
+        "8 px",
+        "11 px",
+        "16 px",
+        "30 px"
+      ],
+      "correctIndex": 2,
+      "correctIndexes": [
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "16 px or larger is easy to read.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why should colour not be the only way to show an error?",
+      "code": null,
+      "topic": "Visual design and accessibility",
+      "options": [
+        "Some users cannot tell certain colours apart",
+        "Colour is expensive to print",
+        "Screens cannot show red",
+        "It is against copyright rules"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Add an icon or text so everyone understands.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these make an interface more accessible? (select all that apply)",
+      "code": null,
+      "topic": "Visual design and accessibility",
+      "options": [
+        "Sufficient colour contrast",
+        "Full keyboard navigation",
+        "Text alternatives for images",
+        "Very small touch targets",
+        "Showing status using colour only"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "The last two make interfaces harder to use.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What should the facilitator do while a participant attempts a task in a usability test?",
+      "code": null,
+      "topic": "Testing",
+      "options": [
+        "Stay quiet and observe",
+        "Explain each step",
+        "Click for them",
+        "Ask them to hurry"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Silent observation shows real problems.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "How many participants in one round often reveal most major usability problems?",
+      "code": null,
+      "topic": "Testing",
+      "options": [
+        "1",
+        "About 5",
+        "About 50",
+        "About 500"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Small, repeated rounds work well.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What minimum contrast ratio does WCAG AA recommend for normal-size body text? (write it as n:1)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "4.5:1",
+        "4.5 to 1",
+        "4.5"
+      ],
+      "explanation": "4.5 to 1 is the AA minimum for normal text.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "Following WCAG 2.5.5 and common guidance, a touch target should be at least how many pixels wide and tall? (one number)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "44",
+        "44px"
+      ],
+      "explanation": "44 by 44 pixels is the commonly cited minimum.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "slug": "full-stack-development",
+  "title": "Full Stack Development",
+  "pathKey": "full-stack-development",
+  "category": "Development",
+  "summary": "Ship complete products from database to browser.",
+  "overview": "Full stack developers take a feature from idea to production. This path assumes you know the basics of frontend and backend and focuses on what connects them: architecture, data flow, authentication, quality and deployment.",
+  "objectives": [
+    "Plan an application's data, API and screens before coding",
+    "Connect a React frontend to an Express and PostgreSQL backend",
+    "Implement secure authentication with roles",
+    "Handle errors, loading states and validation across both sides",
+    "Deploy and configure an application for production",
+    "Deliver a complete capstone product"
+  ],
+  "prerequisites": [
+    "JavaScript, React and Node.js basics",
+    "Basic SQL"
+  ],
+  "difficulty": "ADVANCED",
+  "estimatedHours": 30,
+  "coverImageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=70",
+  "badge": null,
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: architecture and planning, connecting frontend and API, authentication and data, then deployment and a capstone product.",
+  "modules": [
+    {
+      "title": "Architecture and Planning",
+      "summary": "Turn an idea into data models, routes and screens.",
+      "lessons": [
+        {
+          "title": "From idea to plan",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Start with users and their goals. Write user stories (\"As a student I can resume my course\"), then list the **data** (entities and relationships), the **API** (routes and who may call them) and the **screens**. Choose the smallest version that delivers value, called the minimum viable product, and decide what to leave out.\n\n### In depth\nWrite a one-paragraph problem statement, list the users and their top three tasks, and turn those into user stories ('As a student I can ... so that ...'). Choose the smallest first release that delivers value. Sketch screens, list the data you must store and the API calls each screen needs. A plan on one page beats a perfect plan nobody reads; revise it as you learn.\n\n### Common mistakes\n- Starting to code before knowing who the users are and what they need.\n- Planning every feature before shipping anything.\n\n### Check yourself\n**Q:** What is a user story?\n\n**A:** A short description of what a user wants to do and why, written from the user's point of view.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Pick an app idea. Write five user stories, then sketch its tables, ten API routes and the main screens.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Project structure and conventions",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Use a monorepo with `frontend` and `backend` folders, a shared naming style, and one README that explains setup. Keep layers separate: routes call services, services call the database. Use the same validation rules on both sides where you can, and agree on a single JSON error shape.\n\n### In depth\nKeep frontend, backend and shared documentation in clear folders, and agree on conventions early: naming, file layout, error format, date format (ISO 8601 in UTC), and how environment variables are named. Use a linter and formatter so style is automatic, Git branches with small pull requests, and meaningful commit messages. Write the README as if a stranger will run the project tomorrow.\n\n### Common mistakes\n- Different naming styles in different files.\n- A README that is out of date.\n\n### Check yourself\n**Q:** Why store timestamps in UTC?\n\n**A:** It avoids timezone confusion; convert to the user's timezone only when displaying.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "A clear structure",
+              "code": "my-app/\n  backend/\n    prisma/schema.prisma\n    src/routes/  src/services/  src/middleware/\n  frontend/\n    src/pages/  src/components/  src/lib/api.ts\n  README.md"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create the folder structure for your app and write a README with the steps to run both parts.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Architecture and Planning: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is a minimum viable product?",
+            "options": [
+              "The smallest version that delivers real value",
+              "A product with every feature",
+              "A prototype drawing"
+            ],
+            "correctIndex": 0,
+            "explanation": "MVP focuses effort on what matters first."
+          },
+          {
+            "prompt": "What should you design first?",
+            "options": [
+              "The data and who can do what",
+              "The colors",
+              "The logo"
+            ],
+            "correctIndex": 0,
+            "explanation": "Data and permissions shape everything else."
+          },
+          {
+            "prompt": "Why keep routes, services and data access separate?",
+            "options": [
+              "Each layer can change and be tested independently",
+              "It makes files longer",
+              "Frameworks require it"
+            ],
+            "correctIndex": 0,
+            "explanation": "Separation reduces coupling."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Frontend and API Integration",
+      "summary": "One typed API client, consistent states and error handling.",
+      "lessons": [
+        {
+          "title": "A single API client",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Wrap `fetch` in one function that sends cookies, sets headers, parses JSON and turns failures into one error type. Every screen then handles loading, success and error the same way. In development, proxy `/api` to the backend so the browser sees one origin and cookies work without CORS trouble.\n\n### In depth\nPut every request in one module that knows the base URL, sends cookies or tokens, parses JSON, and converts failures into one error type with a message and field errors. Components then call `api('/courses')` without repeating fetch boilerplate, and a change such as a new header happens in one place. Handle 401 centrally (send the user to sign in) and type responses so mistakes are caught early.\n\n### Common mistakes\n- Calling `fetch` directly in dozens of components.\n- Treating a failed request as success because `fetch` did not throw.\n\n### Check yourself\n**Q:** What is the main benefit of a single API client?\n\n**A:** Request handling, authentication and error conversion live in one place and stay consistent.",
+          "codeExamples": [
+            {
+              "language": "typescript",
+              "title": "An API helper",
+              "code": "export class ApiError extends Error {\n  constructor(public status: number, message: string) { super(message); }\n}\n\nexport async function api<T>(path: string, body?: unknown, method = \"GET\"): Promise<T> {\n  const res = await fetch(`/api${path}`, {\n    method: body !== undefined && method === \"GET\" ? \"POST\" : method,\n    credentials: \"include\",\n    headers: body !== undefined ? { \"Content-Type\": \"application/json\" } : undefined,\n    body: body !== undefined ? JSON.stringify(body) : undefined,\n  });\n  const data = await res.json().catch(() => null);\n  if (!res.ok) throw new ApiError(res.status, data?.error ?? \"Something went wrong\");\n  return data as T;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Add a useApi hook on top of the helper that returns data, error, loading and a reload function.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Forms, validation and optimistic updates",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Validate on the client for quick feedback and on the server for safety, and show server field errors next to the fields. For actions like marking a lesson complete, you can **update the screen optimistically** and roll back if the request fails, which feels instant to users.\n\n### In depth\nShare validation rules between layers when possible: the client gives fast feedback, the server decides. An **optimistic update** changes the screen immediately and then confirms with the server; if the request fails, roll the screen back and explain. Use it for low-risk actions (like, save, reorder), not for payments. Always keep the user's input when an error occurs.\n\n### Common mistakes\n- Optimistic updates with no rollback path.\n- Showing 'success' before the server answered for important actions.\n\n### Check yourself\n**Q:** What must an optimistic update always include?\n\n**A:** A way to undo the visible change and tell the user if the server rejects it.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Implement a Mark complete button that updates immediately and reverts with a message if the API call fails.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Frontend and API Integration: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Why proxy /api to the backend in development?",
+            "options": [
+              "The browser sees one origin, so cookies work without CORS issues",
+              "It makes the app faster",
+              "It encrypts requests"
+            ],
+            "correctIndex": 0,
+            "explanation": "A proxy avoids cross-origin complications."
+          },
+          {
+            "prompt": "What is an optimistic update?",
+            "options": [
+              "Updating the screen before the server confirms, and reverting on failure",
+              "Ignoring errors",
+              "Caching forever"
+            ],
+            "correctIndex": 0,
+            "explanation": "It makes interfaces feel fast."
+          },
+          {
+            "prompt": "Where should server validation errors be shown?",
+            "options": [
+              "Next to the fields they belong to",
+              "Only in the console",
+              "In an alert for every field"
+            ],
+            "correctIndex": 0,
+            "explanation": "Clear placement helps users fix them."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication, Data and Security",
+      "summary": "Sessions, roles, data ownership and safe defaults.",
+      "lessons": [
+        {
+          "title": "Sessions, roles and protected routes",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Use an httpOnly session cookie, a `/me` endpoint to learn who is signed in, and a `ProtectedRoute` component on the frontend. The frontend guard only improves the experience; the **backend must enforce** every rule. Return 401 when logged out and 403 when the role is wrong.\n\n### In depth\nAuthentication proves who someone is; **roles** decide what they can do (student, employer, admin). The frontend hides what a user cannot use, but the *backend* must refuse it: every protected endpoint checks the session and the role. Protect pages with a route guard that redirects visitors to sign in and remembers where they were going. Sign out must end the session on the server.\n\n### Common mistakes\n- Relying only on hidden buttons for security.\n- Giving every account the same permissions.\n\n### Check yourself\n**Q:** Where must permissions be enforced?\n\n**A:** On the server for every request; the frontend only improves the experience.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "A protected route",
+              "code": "function ProtectedRoute({ roles, children }) {\n  const { user, loading } = useAuth();\n  if (loading) return <Spinner />;\n  if (!user) return <Navigate to=\"/login\" replace />;\n  if (!roles.includes(user.role)) return <Navigate to=\"/\" replace />;\n  return children;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Add an admin-only page and prove with a request from outside the browser that the API also rejects a student.",
+              "starterCode": null,
+              "solutionNote": "Log in as a student, copy the cookie, and call the admin endpoint with curl. You should get a 403."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Data ownership and safe defaults",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Every query for private data must include the owner, such as `where: { userId }`. Select only the fields you need so you never return password hashes. Rate-limit login, limit request sizes, set security headers and keep dependencies updated.\n\nWrite the owner check once in a helper and reuse it everywhere, so no route can forget it. Log security events such as failed logins, but never log passwords or tokens.\n\n### In depth\nEvery record belongs to someone, and every query must respect that: fetch by id **and** owner. Return the same 'not found' for missing and forbidden records so ids cannot be probed. Choose safe defaults: new accounts have the lowest permissions, new content is private until published, and optional sharing is opt-in. Validate sizes, rate-limit sensitive endpoints, and log security-relevant events.\n\n### Common mistakes\n- Loading a record by id alone.\n- Making profiles public by default.\n\n### Check yourself\n**Q:** Why return the same error for 'missing' and 'not yours'?\n\n**A:** So attackers cannot discover which ids exist.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "Scoped query",
+              "code": "const application = await prisma.application.findFirst({\n  where: { id, opportunity: { employerId: req.employer.id } },\n  select: { id: true, status: true, user: { select: { fullName: true } } },\n});\nif (!application) return res.status(404).json({ error: \"Not found\" });"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Review three of your routes and list which user fields each one returns. Remove anything not needed.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Authentication, Data and Security: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Who enforces authorization rules?",
+            "options": [
+              "The backend, on every request",
+              "The frontend only",
+              "The database client"
+            ],
+            "correctIndex": 0,
+            "explanation": "Frontend guards are convenience only."
+          },
+          {
+            "prompt": "What should a query for private data always include?",
+            "options": [
+              "The owner's id in the filter",
+              "A random number",
+              "A sort order"
+            ],
+            "correctIndex": 0,
+            "explanation": "Scoping prevents one user reading another's data."
+          },
+          {
+            "prompt": "Which fields should an API never return?",
+            "options": [
+              "Password hashes",
+              "Display names",
+              "Course titles"
+            ],
+            "correctIndex": 0,
+            "explanation": "Select only what the client needs."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Deployment and Capstone",
+      "summary": "Prepare for production and deliver a finished product.",
+      "lessons": [
+        {
+          "title": "Preparing for production",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Move all settings to environment variables. Build the frontend into static files and serve them from a CDN or static host; run the backend on a host that supports Node.js. Run migrations before starting the new version, enable HTTPS, set `secure` cookies, add logging and a health check, and keep a backup of the database.\n\n### In depth\nProduction readiness means: configuration through environment variables, a production build, HTTPS, secure cookies, a real database with backups, migrations run as part of deployment, health checks, logs you can search, and error monitoring. Test the full flow on a staging copy. Document how to deploy and roll back, and who to contact when something breaks.\n\n### Common mistakes\n- Deploying with development settings and debug output on.\n- No backup, or a backup that has never been restored.\n\n### Check yourself\n**Q:** Why test a backup restore?\n\n**A:** A backup is only useful if it can actually be restored; the only way to know is to try.",
+          "codeExamples": [
+            {
+              "language": "bash",
+              "title": "A release checklist",
+              "code": "npm run build\nnpx prisma migrate deploy\nNODE_ENV=production node dist/server.js\ncurl https://your-api.example/api/health"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a deployment checklist for your app, including environment variables, migrations and a rollback plan.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Delivering the capstone",
+          "type": "READING",
+          "estimatedMinutes": 20,
+          "content": "Build the capstone in slices: one complete user flow at a time, from database to screen. After each slice test it as a real user, fix issues and commit. Finish with a README, seeded demo data, screenshots and a short write-up of the decisions you made and what you would improve.\n\n### In depth\nDeliver the capstone like a product: a live URL, a README with screenshots, a short demo video or walkthrough, test instructions and a list of known limitations. Prepare a two-minute explanation covering the problem, your decisions, one hard bug and what you would do next. Ask a friend to use it without help and fix the first three things that confuse them.\n\n### Common mistakes\n- Presenting features without explaining the problem they solve.\n- Hiding known limitations instead of stating them honestly.\n\n### Check yourself\n**Q:** What should a capstone presentation explain besides what the app does?\n\n**A:** The problem it solves, key decisions and trade-offs, a challenge you overcame and next steps.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "List the first three vertical slices of your capstone and the acceptance test for each.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Deployment and Capstone: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "When should database migrations run during a release?",
+            "options": [
+              "Before the new version starts serving requests",
+              "Never",
+              "After deleting the database"
+            ],
+            "correctIndex": 0,
+            "explanation": "The code expects the new schema."
+          },
+          {
+            "prompt": "What is a vertical slice?",
+            "options": [
+              "One complete flow from database to screen",
+              "Only the frontend",
+              "Only the styling"
+            ],
+            "correctIndex": 0,
+            "explanation": "Slices deliver usable value early."
+          },
+          {
+            "prompt": "Which cookie flag requires HTTPS?",
+            "options": [
+              "Secure",
+              "HttpOnly",
+              "Path"
+            ],
+            "correctIndex": 0,
+            "explanation": "Secure cookies are sent only over HTTPS."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Full Stack Development: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "Where must authorization rules be enforced?",
+        "options": [
+          "On the backend",
+          "Only in the browser",
+          "Nowhere"
+        ],
+        "correctIndex": 0,
+        "explanation": "The backend is the source of truth."
+      },
+      {
+        "prompt": "What does a /me endpoint do?",
+        "options": [
+          "Returns the currently signed-in user",
+          "Deletes the user",
+          "Lists all users"
+        ],
+        "correctIndex": 0,
+        "explanation": "The frontend uses it to restore the session."
+      },
+      {
+        "prompt": "Why use environment variables for settings?",
+        "options": [
+          "So secrets and settings stay out of the code",
+          "To slow the app",
+          "They are required by React"
+        ],
+        "correctIndex": 0,
+        "explanation": "Different environments need different values."
+      },
+      {
+        "prompt": "What is the benefit of building in vertical slices?",
+        "options": [
+          "You get a working flow early and can test it",
+          "You write less code",
+          "You skip planning"
+        ],
+        "correctIndex": 0,
+        "explanation": "Early feedback reduces risk."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Authenticated notes app",
+      "brief": "Build a small app where users sign up, log in and manage their own private notes through a React interface and an Express API.",
+      "deliverables": [
+        "Signup, login and logout",
+        "Notes scoped to the signed-in user",
+        "Loading, error and empty states"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Capstone product",
+      "brief": "Design, build and deploy a complete product of your choice with at least two user roles, a relational database, secure authentication and a responsive interface.",
+      "deliverables": [
+        "A written plan with data model, routes and screens",
+        "Role-based authorization enforced on the backend",
+        "Migrations and seed data",
+        "Automated tests for key logic",
+        "A live deployment and a README"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "The Twelve-Factor App",
+      "url": "https://12factor.net/",
+      "kind": "docs"
+    },
+    {
+      "title": "Prisma documentation",
+      "url": "https://www.prisma.io/docs",
+      "kind": "docs"
+    },
+    {
+      "title": "OWASP Top Ten",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "kind": "docs"
+    }
+  ]
+}

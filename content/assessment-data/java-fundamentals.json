@@ -1,0 +1,195 @@
+{
+  "slug": "java-fundamentals",
+  "title": "Java Fundamentals",
+  "skill": "Java",
+  "description": "Types, classes, inheritance, collections and exceptions, with practical output questions.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "java-programming",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "Where does a Java program start running?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "The first line of the file",
+        "The main method",
+        "The constructor",
+        "The static block"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "main is the entry point.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which type holds true or false?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "bit",
+        "Bool",
+        "boolean",
+        "int"
+      ],
+      "correctIndex": 2,
+      "correctIndexes": [
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "boolean is the primitive true/false type.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is 7 / 2 when both numbers are int?",
+      "code": null,
+      "topic": "Basics",
+      "options": [
+        "3.5",
+        "3",
+        "4",
+        "2"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Integer division drops the remainder.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why are fields usually made private?",
+      "code": null,
+      "topic": "Object-oriented programming",
+      "options": [
+        "So the class controls how its data changes",
+        "To make the program run faster",
+        "Java requires it",
+        "To save memory"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "That is encapsulation.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which keyword makes a class inherit from another class?",
+      "code": null,
+      "topic": "Object-oriented programming",
+      "options": [
+        "implements",
+        "extends",
+        "inherits",
+        "super"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "implements is used for interfaces.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these are primitive types in Java? (select all that apply)",
+      "code": null,
+      "topic": "Object-oriented programming",
+      "options": [
+        "int",
+        "double",
+        "boolean",
+        "String",
+        "Integer"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "String and Integer are classes, not primitives.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which collection stores key-value pairs?",
+      "code": null,
+      "topic": "Collections and exceptions",
+      "options": [
+        "ArrayList",
+        "HashMap",
+        "int[]",
+        "StringBuilder"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "A Map links keys to values.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which block always runs after try and catch?",
+      "code": null,
+      "topic": "Collections and exceptions",
+      "options": [
+        "else",
+        "finally",
+        "default",
+        "end"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "finally is used for cleanup.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What does this code print?",
+      "code": "String s = \"Java\";\nSystem.out.println(s.length());",
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "The string has four characters.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What does this code print?",
+      "code": "int x = 5;\nx += 3;\nSystem.out.println(x * 2);",
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "16"
+      ],
+      "explanation": "x becomes 8, then 8 * 2 = 16.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

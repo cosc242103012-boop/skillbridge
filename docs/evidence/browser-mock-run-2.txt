@@ -1,0 +1,131 @@
+MOCK-BACKEND BROWSER RUN (not the real backend). Real frontend components in Chromium; API answered by a harness; no compiled CSS.
+See TESTING_REPORT.md section 1c for exactly what this does and does not prove.
+
+SkillBridge real-browser end-to-end check
+Site: http://127.0.0.1:5199
+Date: 2026-12-08T00:19:55.733Z
+
+== Public pages, desktop (1366px)
+  PASS  / (desktop)
+  PASS  /courses (desktop)
+  PASS  /courses/data-analytics (desktop)
+  PASS  /courses/machine-learning-ai (desktop)
+  PASS  /jobs (desktop)
+  PASS  /internships (desktop)
+  PASS  /projects (desktop)
+  PASS  /about (desktop)
+  PASS  /contact (desktop)
+  PASS  /login (desktop)
+  PASS  /admin/login (desktop)
+  PASS  /register (desktop)
+  PASS  /forgot-password (desktop)
+  PASS  /verify (desktop)
+  PASS  unknown address shows the 404 page (desktop)
+  PASS  a job and an internship open from their lists (desktop)
+
+== Public pages, mobile (390px)
+  PASS  / (mobile)
+  PASS  /courses (mobile)
+  PASS  /courses/data-analytics (mobile)
+  PASS  /courses/machine-learning-ai (mobile)
+  PASS  /jobs (mobile)
+  PASS  /internships (mobile)
+  PASS  /projects (mobile)
+  PASS  /about (mobile)
+  PASS  /contact (mobile)
+  PASS  /login (mobile)
+  PASS  /admin/login (mobile)
+  PASS  /register (mobile)
+  PASS  /forgot-password (mobile)
+  PASS  /verify (mobile)
+  PASS  unknown address shows the 404 page (mobile)
+  PASS  a job and an internship open from their lists (mobile)
+
+== Contact form (public)
+  PASS  an empty contact form is refused with messages (nothing is sent)
+  PASS  a valid contact message is sent and confirmed
+
+== Registration (public)
+  PASS  registration refuses a weak password and an empty name, and does not leave the page
+  PASS  the "I'm hiring" option asks for a company name and the student option removes it
+  PASS  a valid student registration creates the account and opens the student dashboard
+
+== Search, filters, navigation and motion
+  PASS  course search finds a course by its title
+  PASS  course search with no match shows an empty state, not a blank page
+  PASS  category filter shows the AI course
+  PASS  navbar search sends you to the course list
+  PASS  mobile menu opens and shows the main links
+  PASS  home page with "reduce motion" turned on
+
+== Student
+  PASS  student: sign in through the login form
+  PASS  student /student
+  PASS  student /student/portfolio
+  PASS  student /student/applications
+  PASS  student /student/assistant
+  PASS  student /student/recommendations
+  PASS  student /assessments
+  PASS  student /certificates
+  PASS  student can enrol in a course and open its first lesson
+  PASS  marking a lesson complete is saved (survives a reload) and can be undone
+  PASS  a skill assessment can be taken, submitted and graded
+  PASS  student can apply to a job and sees the confirmation
+  PASS  student can apply to an internship and sees the confirmation
+  PASS  saving a listing toggles and is remembered
+  PASS  portfolio: an empty project is refused, a valid one is added and listed
+  PASS  notifications bell opens
+  PASS  student cannot open the admin or employer area
+
+== Student on a phone (390px)
+  PASS  student /student (mobile)
+  PASS  student /student/portfolio (mobile)
+  PASS  student /student/assistant (mobile)
+  PASS  student /assessments (mobile)
+  PASS  student /certificates (mobile)
+  PASS  student /learn/data-analytics (mobile)
+
+== Student sign-out
+  PASS  logging out ends the session
+
+== Employer
+  PASS  employer: sign in through the login form
+  PASS  employer /employer
+  PASS  employer /employer/candidates
+  PASS  employer /employer/candidates/saved
+  PASS  employer /employer/listings
+  PASS  employer /employer/listings/new
+  PASS  candidate search returns results or a clear empty state
+  PASS  an invalid listing form shows messages instead of saving
+  PASS  employer cannot open the student or admin area
+
+== Employer on a phone (390px)
+  PASS  employer /employer (mobile)
+  PASS  employer /employer/candidates (mobile)
+  PASS  employer /employer/listings (mobile)
+
+== Admin
+  PASS  admin: sign in through the login form
+  PASS  admin overview
+  PASS  all ten admin panels are present and none crashed
+  PASS  admin sidebar "User management" jumps to its panel
+  PASS  admin sidebar "Courses & lessons" jumps to its panel
+  PASS  admin sidebar "Employers" jumps to its panel
+  PASS  admin sidebar "Jobs & internships" jumps to its panel
+  PASS  admin sidebar "Skill assessments" jumps to its panel
+  PASS  admin sidebar "AI assistant" jumps to its panel
+  PASS  admin sidebar "Certificates" jumps to its panel
+  PASS  admin sidebar "Reports & analytics" jumps to its panel
+  PASS  admin sidebar "Contact messages" jumps to its panel
+  PASS  admin sidebar "Settings & roles" jumps to its panel
+  PASS  admin can search users, suspend one and reactivate them
+  PASS  admin new course editor
+  PASS  admin cannot be treated as a student or employer
+
+== Admin on a phone (390px)
+  PASS  admin overview (mobile)
+
+==== SUMMARY: 96 passed, 0 failed, 0 accessibility notes ====
+
+BROWSER CHECK PASSED (this checks that pages work and look sound; it cannot judge visual design).
+exit=0

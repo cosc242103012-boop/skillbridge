@@ -1,0 +1,458 @@
+{
+  "slug": "frontend-development",
+  "title": "Frontend Development",
+  "pathKey": "frontend-development",
+  "category": "Development",
+  "summary": "Build fast, accessible interfaces people enjoy using.",
+  "overview": "This path is for learners who know basic HTML, CSS and JavaScript and want professional frontend skills: layouts that adapt, interfaces everyone can use, component-based code, and apps that stay fast and reliable.",
+  "objectives": [
+    "Build responsive layouts with modern CSS",
+    "Make interfaces accessible with semantic HTML and ARIA",
+    "Structure an app with React components",
+    "Manage state and fetch data with loading and error handling",
+    "Improve performance and measure it",
+    "Write tests for important behaviour"
+  ],
+  "prerequisites": [
+    "Basic HTML, CSS and JavaScript",
+    "Comfort using a code editor and the terminal"
+  ],
+  "difficulty": "INTERMEDIATE",
+  "estimatedHours": 16,
+  "coverImageUrl": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=70",
+  "badge": null,
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: modern CSS and accessibility, React foundations, state and data fetching, then performance and testing.",
+  "modules": [
+    {
+      "title": "Modern CSS and Accessibility",
+      "summary": "Responsive layout, design tokens and interfaces that work for everyone.",
+      "lessons": [
+        {
+          "title": "Responsive layout with CSS custom properties",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Plan layouts mobile first, then add wider layouts with media queries. **CSS custom properties** (variables) hold design tokens such as colors and spacing so a theme can change in one place. Use `clamp()` for fluid type and spacing, and `min()`/`max()` for flexible widths.\n\n### In depth\nCustom properties (`--brand: #3478f6;`) are read with `var(--brand)` and can change at runtime or per theme, which makes design systems practical. Build responsive layouts with `clamp()` for fluid type (`font-size: clamp(1rem, 2vw, 1.5rem)`), `min()`/`max()` and container-friendly Grid. Use logical properties such as `margin-inline` so layouts adapt to right-to-left languages. Check layouts at several widths, with long text, and with 200% zoom.\n\n### Common mistakes\n- Hard-coding the same colour in dozens of places.\n- Designing only for the width of your own monitor.\n\n### Check yourself\n**Q:** What does `var(--brand)` do?\n\n**A:** It reads the value of the custom property `--brand` from the nearest scope that defines it.",
+          "codeExamples": [
+            {
+              "language": "css",
+              "title": "Tokens and fluid type",
+              "code": ":root {\n  --bg: #0b1226;\n  --text: #ffffff;\n  --brand: #3478f6;\n  --space: clamp(1rem, 2vw, 2rem);\n}\nbody { background: var(--bg); color: var(--text); }\nh1 { font-size: clamp(2rem, 5vw, 3.5rem); }\n.container { width: min(1100px, 100% - 2rem); margin-inline: auto; padding: var(--space); }"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a page using variables for three colors and a fluid heading, then switch the theme by changing only the variables.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Accessibility essentials",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Accessible interfaces work with keyboards and screen readers. Use real buttons and links, not clickable divs. Keep a visible focus style, a color contrast ratio of at least 4.5:1 for body text, and labels for every input. Use ARIA only when HTML cannot express the meaning, for example `aria-expanded` on a menu button.\n\n### In depth\nAccessibility means everyone can use the product, including people using keyboards, screen readers or magnification. Start with semantic HTML, then ensure every interactive element works with the keyboard (Tab, Enter, Space, Escape) and shows a visible focus style. Provide text alternatives for images, sufficient colour contrast (4.5:1), labels for form controls and `aria-live` regions for important updates. Use ARIA only to fill gaps that HTML cannot; the first rule of ARIA is to prefer a native element.\n\n### Common mistakes\n- Removing the focus outline with no replacement.\n- Using a `<div onClick>` instead of a `<button>`.\n\n### Check yourself\n**Q:** Why is a `<button>` better than a clickable `<div>`?\n\n**A:** It is focusable, works with Enter and Space and is announced correctly by assistive technology, with no extra code.",
+          "codeExamples": [
+            {
+              "language": "html",
+              "title": "An accessible disclosure button",
+              "code": "<button aria-expanded=\"false\" aria-controls=\"menu\" id=\"menu-btn\">Menu</button>\n<ul id=\"menu\" hidden>\n  <li><a href=\"/courses\">Courses</a></li>\n</ul>\n<script>\n  const btn = document.getElementById(\"menu-btn\");\n  btn.addEventListener(\"click\", () => {\n    const open = btn.getAttribute(\"aria-expanded\") === \"true\";\n    btn.setAttribute(\"aria-expanded\", String(!open));\n    document.getElementById(\"menu\").hidden = open;\n  });\n</script>"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Navigate your own page using only the keyboard. List every control you cannot reach or cannot see focus on, and fix them.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Modern CSS and Accessibility: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is the minimum contrast ratio recommended for normal body text?",
+            "options": [
+              "2:1",
+              "4.5:1",
+              "10:1"
+            ],
+            "correctIndex": 1,
+            "explanation": "WCAG AA asks for 4.5:1 for normal text."
+          },
+          {
+            "prompt": "Which is the best element for an action that does something on click?",
+            "options": [
+              "div with onclick",
+              "button",
+              "span"
+            ],
+            "correctIndex": 1,
+            "explanation": "Buttons are focusable and keyboard operable by default."
+          },
+          {
+            "prompt": "What do CSS custom properties help with?",
+            "options": [
+              "Reusing values like colors and spacing from one place",
+              "Faster network requests",
+              "Server rendering"
+            ],
+            "correctIndex": 0,
+            "explanation": "Variables make theming easy."
+          }
+        ]
+      }
+    },
+    {
+      "title": "React Foundations",
+      "summary": "Components, props, state and composition.",
+      "lessons": [
+        {
+          "title": "Components and composition",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Break the screen into small components with one responsibility each. Pass data down with **props** and send events up with callback props. Prefer **composition** (components that accept children) over deep inheritance or copy and paste. Keep components pure: the same props and state produce the same output.\n\n### In depth\nBuild interfaces from small components with a single job, and combine them by passing children and props rather than copying code. Keep components *controlled by data*: the same inputs always render the same output. Separate presentation components (how it looks) from container logic (where data comes from) when it helps. Name components by what they are, keep props few and typed, and extract a component when markup repeats or a file becomes hard to read.\n\n### Common mistakes\n- Passing a dozen props instead of splitting the component or using children.\n- Copying a component and editing it, which creates two things to maintain.\n\n### Check yourself\n**Q:** What does composition mean in React?\n\n**A:** Building larger components by combining smaller ones, mainly through props and children.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "Composition with children",
+              "code": "function Card({ title, children }) {\n  return (\n    <section className=\"card\">\n      <h2>{title}</h2>\n      {children}\n    </section>\n  );\n}\n\nexport default function Dashboard() {\n  return (\n    <Card title=\"Progress\">\n      <p>You completed 3 of 8 lessons.</p>\n    </Card>\n  );\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Split a profile page into Header, Stats and ActivityList components and pass data through props.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "State, effects and custom hooks",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Put state in the nearest common parent of the components that need it. Use `useEffect` for work outside React, such as subscriptions, and always return a cleanup function when you start something. A **custom hook** is a function starting with `use` that reuses stateful logic.\n\n### In depth\nState is data that changes over time and triggers re-renders. Derive values from state during render instead of storing duplicates. `useEffect` synchronises your component with something outside React (network, timers, subscriptions); always return a cleanup function for subscriptions and timers. A **custom hook** is a function starting with `use` that bundles reusable stateful logic, such as `useFetch(url)` or `useLocalStorage(key)`. Hooks must be called at the top level, never inside conditions or loops.\n\n### Common mistakes\n- Storing values in state that could be calculated from other state.\n- Starting a timer or listener in an effect without cleaning it up.\n\n### Check yourself\n**Q:** Why return a function from `useEffect`?\n\n**A:** To clean up (stop timers, remove listeners, cancel requests) when the component unmounts or before the effect runs again.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "A reusable hook",
+              "code": "import { useEffect, useState } from \"react\";\n\nexport function useWindowWidth() {\n  const [width, setWidth] = useState(window.innerWidth);\n  useEffect(() => {\n    const onResize = () => setWidth(window.innerWidth);\n    window.addEventListener(\"resize\", onResize);\n    return () => window.removeEventListener(\"resize\", onResize);\n  }, []);\n  return width;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a useLocalStorage(key, initial) hook that saves state between visits.",
+              "starterCode": null,
+              "solutionNote": "Read the saved value inside the useState initializer and write it in a useEffect when the value changes. Wrap JSON.parse in try/catch."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "React Foundations: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Where should shared state live?",
+            "options": [
+              "In the nearest common parent of the components that need it",
+              "In a global variable always",
+              "In every component"
+            ],
+            "correctIndex": 0,
+            "explanation": "Lifting state up keeps one source of truth."
+          },
+          {
+            "prompt": "Why return a cleanup function from useEffect?",
+            "options": [
+              "To stop subscriptions and listeners when the component goes away",
+              "To make renders faster",
+              "It is required by JSX"
+            ],
+            "correctIndex": 0,
+            "explanation": "Cleanup prevents leaks and duplicate listeners."
+          },
+          {
+            "prompt": "What must a custom hook's name start with?",
+            "options": [
+              "get",
+              "use",
+              "hook"
+            ],
+            "correctIndex": 1,
+            "explanation": "The use prefix lets React check the rules of hooks."
+          }
+        ]
+      }
+    },
+    {
+      "title": "State and Data Fetching",
+      "summary": "Load data reliably and show every state clearly.",
+      "lessons": [
+        {
+          "title": "Fetching data with loading and error states",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Every request has four states: loading, success, error and empty. Design all four. Keep the data in state, show a skeleton while loading, show a clear error with a retry button, and show a helpful message when there is no data. Cancel requests that are no longer needed using `AbortController`.\n\n### In depth\nTreat every request as having four outcomes: loading, success, empty and error. Show skeletons or spinners while waiting, a helpful message and a retry button on error, and a clear empty state when there is no data. Cancel or ignore outdated responses (with `AbortController`) so a slow earlier request cannot overwrite a newer one. Cache results when sensible and never let the interface freeze or jump while data arrives.\n\n### Common mistakes\n- Showing a blank screen on error.\n- Letting an older slow response replace newer data (a race condition).\n\n### Check yourself\n**Q:** Name the four states of a data-driven view.\n\n**A:** Loading, success (data), empty and error.",
+          "codeExamples": [
+            {
+              "language": "jsx",
+              "title": "A fetching hook with abort",
+              "code": "import { useEffect, useState } from \"react\";\n\nexport function useFetch(url) {\n  const [state, setState] = useState({ data: null, error: \"\", loading: true });\n  useEffect(() => {\n    const ctrl = new AbortController();\n    setState({ data: null, error: \"\", loading: true });\n    fetch(url, { signal: ctrl.signal })\n      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))\n      .then((data) => setState({ data, error: \"\", loading: false }))\n      .catch((e) => e.name !== \"AbortError\" && setState({ data: null, error: e.message, loading: false }));\n    return () => ctrl.abort();\n  }, [url]);\n  return state;\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Build a course list screen that handles loading, error with retry, empty and success.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Forms and validation",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Validate on the client for fast feedback and again on the server for safety. Show errors next to the field, connect them with `aria-describedby`, and never clear the user's input on failure. Disable the submit button while sending to prevent double submits.\n\n### In depth\nValidate on the client for fast feedback and on the server for security; the client check is a convenience, the server check is the rule. Show errors next to the field, in plain language, and link them with `aria-describedby`. Validate on submit, then on change once a field has been touched. Disable the submit button while sending to prevent duplicates, and keep what the user typed if something fails.\n\n### Common mistakes\n- Clearing the form after an error.\n- Validating only in the browser.\n\n### Check yourself\n**Q:** Why must the server validate even if the browser already did?\n\n**A:** Because requests can be sent without your page, so only server-side checks can be trusted.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Build a registration form with email and password rules that shows field errors and a success message.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "State and Data Fetching: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Which four states should a data screen handle?",
+            "options": [
+              "Loading, success, error and empty",
+              "Only success",
+              "Only loading and success"
+            ],
+            "correctIndex": 0,
+            "explanation": "Users need feedback in all four."
+          },
+          {
+            "prompt": "Why validate on the server too?",
+            "options": [
+              "Servers are faster",
+              "Client checks can be bypassed",
+              "Browsers forbid validation"
+            ],
+            "correctIndex": 1,
+            "explanation": "Server validation is the real protection."
+          },
+          {
+            "prompt": "What does AbortController help with?",
+            "options": [
+              "Cancelling requests that are no longer needed",
+              "Speeding up CSS",
+              "Encrypting traffic"
+            ],
+            "correctIndex": 0,
+            "explanation": "It avoids updating state with stale results."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Performance and Testing",
+      "summary": "Measure speed, ship less code and test the important paths.",
+      "lessons": [
+        {
+          "title": "Performance basics",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Measure first with the browser's Lighthouse and Performance panels. Common wins: compress and size images correctly, lazy-load below-the-fold images (`loading=\"lazy\"`), split code so each page loads only what it needs, and avoid re-rendering large lists unnecessarily. Fast pages improve users' experience and search ranking.\n\n### In depth\nMeasure before you optimise: use Lighthouse and the browser's Performance panel. The biggest wins are usually shipping less JavaScript (code-splitting with `React.lazy`), compressing and correctly sizing images (modern formats, `loading=\"lazy\"`, width and height set to avoid layout shift), and avoiding needless re-renders. Core Web Vitals describe the experience: LCP (loading), INP (responsiveness) and CLS (visual stability).\n\n### Common mistakes\n- Optimising guesses instead of measurements.\n- Using huge images displayed at thumbnail size.\n\n### Check yourself\n**Q:** What does CLS measure?\n\n**A:** Cumulative Layout Shift: how much visible content unexpectedly moves while the page loads.",
+          "codeExamples": [
+            {
+              "language": "html",
+              "title": "Responsive, lazy images",
+              "code": "<img\n  src=\"cover-800.jpg\"\n  srcset=\"cover-400.jpg 400w, cover-800.jpg 800w, cover-1600.jpg 1600w\"\n  sizes=\"(min-width: 800px) 800px, 100vw\"\n  width=\"800\" height=\"450\" alt=\"Students collaborating\" loading=\"lazy\">"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Run Lighthouse on one of your pages, note the three biggest opportunities, and fix one.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Testing frontend code",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "Test behaviour users care about, not implementation details. A **unit test** checks one function; a **component test** renders a component and interacts with it like a user; an **end-to-end test** drives a real browser. Write tests for logic that is easy to break, such as validation and calculations.\n\n### In depth\nTest behaviour the way users experience it: render a component, click, type, and assert what appears on screen (React Testing Library). Prefer queries by role and label, which also checks accessibility. Test pure logic (formatting, validation) with fast unit tests, and a few critical flows end to end. Mock the network, not your own components. Tests should fail for real regressions and not for harmless refactors.\n\n### Common mistakes\n- Testing implementation details such as internal state names.\n- Having many slow end-to-end tests and almost no unit tests.\n\n### Check yourself\n**Q:** Why query elements by role or label in tests?\n\n**A:** It mirrors how users and assistive technology find elements, so tests also catch accessibility problems.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "A unit test with Node's test runner",
+              "code": "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nconst percent = (done, total) => (total ? Math.round((done / total) * 100) : 0);\n\ntest(\"percent handles zero and normal values\", () => {\n  assert.equal(percent(0, 0), 0);\n  assert.equal(percent(3, 8), 38);\n});"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write three tests for a function that validates a password, including one failing case.",
+              "starterCode": null,
+              "solutionNote": null
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Performance and Testing: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What should you do before optimising performance?",
+            "options": [
+              "Measure to find the real bottleneck",
+              "Rewrite everything",
+              "Remove all images"
+            ],
+            "correctIndex": 0,
+            "explanation": "Measure first so effort goes where it matters."
+          },
+          {
+            "prompt": "What does loading=\"lazy\" do on an image?",
+            "options": [
+              "Delays loading it until it is near the viewport",
+              "Blurs the image",
+              "Makes it smaller"
+            ],
+            "correctIndex": 0,
+            "explanation": "Lazy loading saves bandwidth."
+          },
+          {
+            "prompt": "What should tests mostly check?",
+            "options": [
+              "Behaviour users rely on",
+              "Private implementation details",
+              "Formatting"
+            ],
+            "correctIndex": 0,
+            "explanation": "Behaviour tests survive refactoring."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Frontend Development: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "Which technique plans a layout for small screens first?",
+        "options": [
+          "Mobile first",
+          "Desktop only",
+          "Print first"
+        ],
+        "correctIndex": 0,
+        "explanation": "Start small and add wider layouts."
+      },
+      {
+        "prompt": "Which attribute links an error message to an input for screen readers?",
+        "options": [
+          "aria-describedby",
+          "alt",
+          "href"
+        ],
+        "correctIndex": 0,
+        "explanation": "It associates descriptive text with the control."
+      },
+      {
+        "prompt": "What is a custom hook?",
+        "options": [
+          "A function starting with use that reuses stateful logic",
+          "A CSS rule",
+          "A server route"
+        ],
+        "correctIndex": 0,
+        "explanation": "Custom hooks share logic."
+      },
+      {
+        "prompt": "What does Lighthouse measure?",
+        "options": [
+          "Performance, accessibility and best practices",
+          "Server uptime",
+          "Database size"
+        ],
+        "correctIndex": 0,
+        "explanation": "It audits page quality."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Accessible landing page",
+      "brief": "Build a responsive landing page with a navigation menu, hero, features grid and signup form that passes keyboard-only use and has good contrast.",
+      "deliverables": [
+        "Design tokens in CSS variables",
+        "Keyboard accessible menu and form",
+        "Lighthouse accessibility score of 90 or higher"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Course catalogue app",
+      "brief": "Build a React app that lists courses from an API with search, filters, loading and error states and a detail page.",
+      "deliverables": [
+        "Components with clear props",
+        "Data fetching with loading, error and empty states",
+        "Search and filter",
+        "A few unit tests and a performance check"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "web.dev Learn",
+      "url": "https://web.dev/learn",
+      "kind": "docs"
+    },
+    {
+      "title": "MDN Accessibility",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn/Accessibility",
+      "kind": "docs"
+    },
+    {
+      "title": "React documentation",
+      "url": "https://react.dev/learn",
+      "kind": "docs"
+    }
+  ]
+}

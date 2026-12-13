@@ -1,0 +1,94 @@
+[
+ {
+  "method": "POST",
+  "path": "/contact",
+  "body": {
+   "name": "Ayesha Khan",
+   "email": "a@example.com",
+   "subject": "FAIL",
+   "message": "This is long enough to pass client rules.",
+   "website": ""
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/auth/forgot-password",
+  "body": {
+   "email": "a@example.com"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/auth/reset-password",
+  "body": {
+   "token": "good-token-aaaaaaaaaaaaaaaaaaaa",
+   "password": "LongEnough123"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/auth/register",
+  "body": {
+   "role": "EMPLOYER",
+   "fullName": "Eve Employer",
+   "email": "eve.verify@example.com",
+   "password": "LongEnough123",
+   "companyName": "Acme Ltd"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/auth/resend-verification",
+  "body": {
+   "email": "eve.verify@example.com"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/auth/login",
+  "body": {
+   "email": "x.unverified@example.com",
+   "password": "LongEnough123"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/auth/verify-email",
+  "body": {
+   "token": "verify-token-aaaaaaaaaaaaaaaaaaaa"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/admin/users",
+  "body": {
+   "role": "EMPLOYER",
+   "fullName": "New Person",
+   "email": "new@example.com",
+   "companyName": "Acme"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/admin/users/u1/reset-link",
+  "body": null
+ },
+ {
+  "method": "PATCH",
+  "path": "/admin/users/u1/role",
+  "body": {
+   "role": "ADMIN"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/admin/settings",
+  "body": {
+   "studentRegistration": true,
+   "employerRegistration": true,
+   "contactForm": true,
+   "requireEmailVerification": true,
+   "announcement": "Hello everyone"
+  }
+ }
+]

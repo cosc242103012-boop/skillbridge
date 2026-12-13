@@ -1,0 +1,465 @@
+{
+  "slug": "cloud-and-devops",
+  "title": "Cloud and DevOps",
+  "pathKey": "cloud-and-devops",
+  "category": "Infrastructure",
+  "summary": "Ship software reliably with Git workflows, containers, automated pipelines and cloud basics.",
+  "overview": "DevOps joins development and operations so that software can be built, tested, released and monitored quickly and safely. This path covers the everyday toolkit: the command line, Git collaboration, Docker containers, continuous integration and delivery, cloud services and monitoring. Examples are vendor neutral where possible.",
+  "objectives": [
+    "Use the command line and Git branches with confidence",
+    "Explain what a container is and write a simple Dockerfile",
+    "Describe continuous integration and continuous delivery",
+    "Write an automated pipeline that tests code on every change",
+    "Explain cloud models: IaaS, PaaS and SaaS",
+    "Manage configuration and secrets safely",
+    "Monitor an application with logs and health checks",
+    "Deploy a small web service end to end"
+  ],
+  "prerequisites": [
+    "Some programming experience in any language",
+    "A computer where you can install developer tools"
+  ],
+  "difficulty": "INTERMEDIATE",
+  "estimatedHours": 12,
+  "coverImageUrl": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=900&q=70",
+  "badge": "New",
+  "passMarkPercent": 70,
+  "status": "PUBLISHED",
+  "roadmapSummary": "Four stages: the command line and version control, containers, automated testing and delivery pipelines, then cloud concepts, monitoring and a deployment project.",
+  "modules": [
+    {
+      "title": "Command Line and Version Control",
+      "summary": "The foundation of every delivery workflow.",
+      "lessons": [
+        {
+          "title": "Working on the command line",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "The **command line** lets you control a computer with typed commands, which can be saved and repeated as scripts. Learn to move around (cd, ls or dir), create and view files, search text and read command output and error messages. Commands take **arguments** and **options**, and most tools offer a help option. Automation relies on this: anything you can type, a pipeline can run for you.\n\n### In depth\nThe shell is a programming environment: you can combine small commands with pipes, store results in variables and put sequences in a script file. Learn to read the exit status of a command, because pipelines use it to decide whether a step succeeded. Use tab completion and command history to work faster. Differences between Windows CMD, PowerShell and Linux shells are mostly syntax, and the ideas carry across.\n\n### Common mistakes\n- Running commands copied from the internet without understanding them.\n- Deleting files with wildcards without listing them first.\n\n### Check yourself\n**Q:** Why are command line steps useful for automation?\n\n**A:** They can be saved in scripts and run again, identically, by a person or a pipeline.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "Common commands",
+              "code": "pwd                 # where am I?\nls -la              # list files (dir on Windows CMD)\nmkdir project && cd project\necho \"hello\" > notes.txt\ncat notes.txt       # show file (type notes.txt on Windows CMD)"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a folder, add two text files, list them and delete one, writing down each command you used.",
+              "starterCode": null,
+              "solutionNote": "Use mkdir, a redirect such as > to create files, a listing command and rm (del on Windows CMD)."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Git branches and pull requests",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "**Git** records the history of your files. A **commit** is a saved snapshot with a message. A **branch** is a separate line of work, so features can be built without breaking the main code. A **pull request** asks teammates to review and merge a branch. Make small commits with clear messages, pull the latest main branch before you start, and resolve **merge conflicts** by choosing and testing the correct combined result.\n\n### In depth\nShort-lived branches that merge back within days keep conflicts small. A good pull request is small, has a clear description and links to the task. Reviewers check correctness, readability and tests, not personal style. Protect the main branch so changes need a passing build and a review. If you commit a secret by mistake, rotating the secret matters more than rewriting history.\n\n### Common mistakes\n- Working on a long-lived branch for weeks and then facing a huge merge.\n- Committing large generated files and secrets.\n\n### Check yourself\n**Q:** Why keep pull requests small?\n\n**A:** They are quicker to review, easier to understand and safer to merge or revert.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "A feature branch workflow",
+              "code": "git switch -c feature/login-page\ngit add .\ngit commit -m \"Add login form validation\"\ngit push -u origin feature/login-page"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Create a repository, make a branch, commit a change and merge it back into main. Write the commands you used.",
+              "starterCode": null,
+              "solutionNote": "Use git init, git switch -c, git add, git commit and then git merge from main."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Command Line and Version Control: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is a branch in Git?",
+            "options": [
+              "A separate line of work that can be merged later",
+              "A backup disk",
+              "A deleted file"
+            ],
+            "correctIndex": 0,
+            "explanation": "Branches isolate changes until they are ready."
+          },
+          {
+            "prompt": "Why write clear commit messages?",
+            "options": [
+              "They explain what changed and why",
+              "They make files smaller",
+              "They are required to compile"
+            ],
+            "correctIndex": 0,
+            "explanation": "Messages are the project's readable history."
+          },
+          {
+            "prompt": "What is a pull request for?",
+            "options": [
+              "Asking for review and merge of a branch",
+              "Downloading a library",
+              "Deleting a repository"
+            ],
+            "correctIndex": 0,
+            "explanation": "It supports review before changes reach main."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Containers",
+      "summary": "Package software so it runs the same everywhere.",
+      "lessons": [
+        {
+          "title": "What containers are",
+          "type": "READING",
+          "estimatedMinutes": 10,
+          "content": "A **container** packages an application with the libraries and settings it needs, so it runs the same on a laptop, a test server and in the cloud. Containers share the host operating system, which makes them lighter and faster to start than virtual machines. An **image** is the read-only template; a **container** is a running instance of it. Because images are built from a written recipe, environments become reproducible instead of \"it works on my machine\".\n\n### In depth\nContainers use operating system features to isolate processes, with their own file system view and limits on CPU and memory. They are usually meant to be disposable: data that must survive is kept in volumes or external services, not inside the container. One container normally runs one main process. This design makes scaling and replacing instances straightforward.\n\n### Common mistakes\n- Storing important data only inside a container that will be removed.\n- Treating a container like a long-lived server that you log in to and change by hand.\n\n### Check yourself\n**Q:** Where should data that must survive be stored?\n\n**A:** In a volume or an external database, not in the container's temporary file system.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "In your own words, explain the difference between an image and a container, and between a container and a virtual machine.",
+              "starterCode": null,
+              "solutionNote": "An image is the template, a container is a running copy; a VM includes a whole guest operating system."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Writing a Dockerfile",
+          "type": "READING",
+          "estimatedMinutes": 14,
+          "content": "A **Dockerfile** lists the steps to build an image: start from a base image, copy files, install dependencies and set the start command. Order steps so that rarely changing ones come first, which lets the build cache reuse them. Keep images small, do not put secrets in them and run as a non-root user when possible. Use a **.dockerignore** file so that local files such as node_modules or .env are not copied in.\n\n### In depth\nEach instruction creates a layer, and Docker reuses unchanged layers from its cache, so put slow, stable steps such as installing dependencies before frequently changing steps such as copying source. Multi-stage builds compile in one image and copy only the result into a small final image. Pin base image versions so builds stay repeatable, and scan images for known vulnerabilities.\n\n### Common mistakes\n- Using the latest tag so that builds change without warning.\n- Copying the whole folder including .env and node_modules into the image.\n\n### Check yourself\n**Q:** What is the benefit of a multi-stage build?\n\n**A:** The final image contains only what is needed to run, so it is smaller and has fewer risks.",
+          "codeExamples": [
+            {
+              "language": "dockerfile",
+              "title": "A small Node service",
+              "code": "FROM node:22-slim\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nUSER node\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Write a Dockerfile for a small app in a language you know and explain why dependency files are copied before the rest of the code.",
+              "starterCode": null,
+              "solutionNote": "Copying dependency files first lets Docker reuse the cached install layer when only your code changes."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Containers: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What is a container image?",
+            "options": [
+              "A read-only template used to start containers",
+              "A running process",
+              "A cloud region"
+            ],
+            "correctIndex": 0,
+            "explanation": "Containers are started from images."
+          },
+          {
+            "prompt": "Why use a .dockerignore file?",
+            "options": [
+              "To keep unneeded or secret files out of the image",
+              "To speed up the internet",
+              "To rename the image"
+            ],
+            "correctIndex": 0,
+            "explanation": "It protects secrets and keeps images small."
+          },
+          {
+            "prompt": "How do containers differ from virtual machines?",
+            "options": [
+              "They share the host kernel, so they are lighter",
+              "They need no software",
+              "They cannot run apps"
+            ],
+            "correctIndex": 0,
+            "explanation": "Sharing the kernel makes containers start faster."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Automation: CI and CD",
+      "summary": "Test and release automatically on every change.",
+      "lessons": [
+        {
+          "title": "Continuous integration",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "**Continuous integration (CI)** automatically builds and tests the code every time someone pushes a change. Frequent small merges mean problems appear within minutes, while the change is still fresh in mind. A good pipeline installs dependencies, runs linting and tests, and fails clearly when something is wrong. Keep it fast, keep tests reliable (flaky tests teach people to ignore failures) and treat a broken main branch as the team's top priority.\n\n### In depth\nA reliable pipeline gives the same result on every run. Cache dependencies to speed it up, run quick checks first so failures appear sooner, and publish test reports. Run tests in a clean environment so hidden local settings do not make them pass by accident. Keep secrets in the platform's protected variables and limit which workflows can use them.\n\n### Common mistakes\n- Ignoring intermittent failures instead of fixing the unreliable test.\n- Letting pull requests from untrusted sources access secrets.\n\n### Check yourself\n**Q:** Why run tests in a clean environment?\n\n**A:** It proves the code works without hidden local files or settings.",
+          "codeExamples": [
+            {
+              "language": "yaml",
+              "title": "A GitHub Actions workflow",
+              "code": "name: ci\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n      - run: npm test"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Explain what should happen automatically when a developer opens a pull request, and which checks must pass before merging.",
+              "starterCode": null,
+              "solutionNote": "Build, run tests and lint, and require a passing result and a review."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Continuous delivery and safe releases",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "**Continuous delivery (CD)** keeps software always in a releasable state and automates the path to production. Safe release methods reduce risk: **staging** environments mirror production, **blue-green** releases switch traffic between two copies, **canary** releases send a small share of users to the new version first, and **feature flags** turn features on gradually. Always have a **rollback** plan, and keep database changes backwards compatible so a rollback is possible.\n\n### In depth\nReleasing often in small steps is safer than rare large releases, because each change is easier to understand and undo. Separate deploying code from releasing a feature: with feature flags, new code can be live but switched off. Make database migrations additive first (add a column, then use it, then remove the old one later) so the old and new versions can both run during a rollout.\n\n### Common mistakes\n- Making a breaking database change in the same release as the code that needs it.\n- Having no tested way to go back to the previous version.\n\n### Check yourself\n**Q:** Why make database changes in additive steps?\n\n**A:** The old and new application versions can both work during a rollout, which keeps rollback possible.",
+          "codeExamples": [],
+          "exercises": [
+            {
+              "prompt": "Describe how you would release a risky change using a canary release, and what result would make you roll back.",
+              "starterCode": null,
+              "solutionNote": "Send a small percentage of traffic, watch error rate and latency, and roll back if either rises noticeably."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Automation: CI and CD: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "What does CI do on each push?",
+            "options": [
+              "Builds and tests the change automatically",
+              "Deploys to every user at once",
+              "Deletes old branches"
+            ],
+            "correctIndex": 0,
+            "explanation": "Fast feedback catches problems early."
+          },
+          {
+            "prompt": "What is a canary release?",
+            "options": [
+              "Sending a small share of users to the new version first",
+              "Releasing only at night",
+              "Releasing without tests"
+            ],
+            "correctIndex": 0,
+            "explanation": "It limits the damage of a bad release."
+          },
+          {
+            "prompt": "Why have a rollback plan?",
+            "options": [
+              "To restore a working version quickly if a release fails",
+              "To avoid testing",
+              "To delete logs"
+            ],
+            "correctIndex": 0,
+            "explanation": "Fast recovery is part of safe delivery."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cloud, Monitoring and Deployment",
+      "summary": "Run services on the cloud and watch them work.",
+      "lessons": [
+        {
+          "title": "Cloud models and configuration",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "Cloud providers rent computing on demand. **IaaS** gives you virtual machines and networks to manage, **PaaS** runs your code while the provider manages the servers, and **SaaS** is finished software you simply use. Choose by how much control and responsibility you want. Store **configuration** in environment variables, not in code, and keep **secrets** such as keys in a secrets manager or protected variables. Never commit secrets to Git; if one leaks, rotate it immediately.\n\n### In depth\nThe shared responsibility model says the provider secures the underlying infrastructure while you secure your data, accounts and configuration. Use separate accounts or projects for development and production, give each service only the permissions it needs and turn on billing alerts so that mistakes do not become surprises. Treat infrastructure as code: store its definition in Git so changes are reviewed and repeatable.\n\n### Common mistakes\n- Using one all-powerful access key everywhere.\n- Leaving storage buckets or databases publicly reachable by default.\n\n### Check yourself\n**Q:** What does the shared responsibility model mean?\n\n**A:** The provider secures the platform; you are responsible for your data, access and settings.",
+          "codeExamples": [
+            {
+              "language": "text",
+              "title": "Configuration from the environment",
+              "code": "DATABASE_URL=postgres://...    # supplied at deploy time, never committed\nLOG_LEVEL=info\nPORT=3000"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "List five settings of a web app and mark each as ordinary configuration or a secret.",
+              "starterCode": null,
+              "solutionNote": "A port number is configuration; a database password or API key is a secret."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        },
+        {
+          "title": "Monitoring and logging",
+          "type": "READING",
+          "estimatedMinutes": 12,
+          "content": "You cannot fix what you cannot see. **Logs** record events, **metrics** are numbers over time (request rate, errors, response time) and **alerts** notify people when a metric crosses a limit. Add a **health check** endpoint that load balancers and platforms can poll. Log enough to diagnose problems but never log passwords or personal data. Define a service level objective, for example \"99.5 percent of requests succeed\", so alerts reflect what users actually experience.\n\n### In depth\nStructured logs, for example JSON with fields for time, level and request id, are easier to search than free text. Track the golden signals: latency, traffic, errors and saturation. Alert on symptoms that affect users rather than on every small fluctuation, and link each alert to a short runbook that says what to check first. After an outage, update the monitoring so the same problem is noticed sooner.\n\n### Common mistakes\n- Creating so many alerts that people stop responding to them.\n- Logging passwords, tokens or personal data.\n\n### Check yourself\n**Q:** What is a runbook?\n\n**A:** A short guide that tells the responder what an alert means and what to do first.",
+          "codeExamples": [
+            {
+              "language": "javascript",
+              "title": "A simple health endpoint",
+              "code": "app.get(\"/health\", (req, res) => {\n  res.json({ status: \"ok\", time: new Date().toISOString() });\n});"
+            }
+          ],
+          "exercises": [
+            {
+              "prompt": "Choose three metrics you would watch for a web app and say at what level each should raise an alert.",
+              "starterCode": null,
+              "solutionNote": "Consider error rate, response time and server resource usage such as memory."
+            }
+          ],
+          "imageUrls": [],
+          "videoUrl": null
+        }
+      ],
+      "quiz": {
+        "title": "Cloud, Monitoring and Deployment: quiz",
+        "description": null,
+        "passMarkPercent": 70,
+        "questions": [
+          {
+            "prompt": "Where should secrets be stored?",
+            "options": [
+              "In a secrets manager or protected variables, not in code",
+              "In the Git repository",
+              "In a public README"
+            ],
+            "correctIndex": 0,
+            "explanation": "Committed secrets are easily leaked."
+          },
+          {
+            "prompt": "What is PaaS?",
+            "options": [
+              "A platform that runs your code while the provider manages servers",
+              "Finished software for end users",
+              "A type of laptop"
+            ],
+            "correctIndex": 0,
+            "explanation": "PaaS trades some control for less operational work."
+          },
+          {
+            "prompt": "What does a health check endpoint allow?",
+            "options": [
+              "Platforms to test whether the service is running",
+              "Faster typing",
+              "Hiding errors"
+            ],
+            "correctIndex": 0,
+            "explanation": "Automated checks detect failed instances."
+          }
+        ]
+      }
+    }
+  ],
+  "finalExam": {
+    "title": "Cloud and DevOps: final exam",
+    "description": null,
+    "passMarkPercent": 70,
+    "questions": [
+      {
+        "prompt": "What problem do containers mainly solve?",
+        "options": [
+          "Running the same packaged environment everywhere",
+          "Making code shorter",
+          "Replacing Git"
+        ],
+        "correctIndex": 0,
+        "explanation": "Containers make environments reproducible."
+      },
+      {
+        "prompt": "What does continuous integration provide?",
+        "options": [
+          "Automatic build and test on every change",
+          "Manual releases only",
+          "Slower feedback"
+        ],
+        "correctIndex": 0,
+        "explanation": "Early feedback reduces integration problems."
+      },
+      {
+        "prompt": "Where should an API key be kept?",
+        "options": [
+          "In protected configuration or a secrets manager",
+          "In the source code",
+          "In a screenshot"
+        ],
+        "correctIndex": 0,
+        "explanation": "Secrets must never be committed."
+      },
+      {
+        "prompt": "What is the benefit of a staging environment?",
+        "options": [
+          "Testing a release in conditions like production",
+          "Cheaper hosting",
+          "Removing tests"
+        ],
+        "correctIndex": 0,
+        "explanation": "It catches environment problems before users see them."
+      },
+      {
+        "prompt": "What is the purpose of a rollback plan?",
+        "options": [
+          "Quickly restoring a working version after a bad release",
+          "Deleting the database",
+          "Skipping reviews"
+        ],
+        "correctIndex": 0,
+        "explanation": "Recovery speed limits user impact."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Container and pipeline",
+      "brief": "Containerise a small web service and add an automated test pipeline.",
+      "deliverables": [
+        "A working Dockerfile and .dockerignore",
+        "A CI workflow that installs and tests on every push",
+        "A README that explains how to run it"
+      ],
+      "isFinal": false
+    },
+    {
+      "title": "Deploy a monitored service",
+      "brief": "Deploy a small web service to a cloud platform of your choice with automated tests, configuration from the environment, a health check and basic monitoring.",
+      "deliverables": [
+        "Source repository with a branch and pull request history",
+        "Dockerfile and CI pipeline",
+        "Configuration and secrets handled safely",
+        "A health endpoint and a short monitoring plan",
+        "A rollback note"
+      ],
+      "isFinal": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "Docker get started",
+      "url": "https://docs.docker.com/get-started/",
+      "kind": "docs"
+    },
+    {
+      "title": "GitHub Actions documentation",
+      "url": "https://docs.github.com/en/actions",
+      "kind": "docs"
+    },
+    {
+      "title": "Kubernetes basics tutorial",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+      "kind": "docs"
+    }
+  ]
+}

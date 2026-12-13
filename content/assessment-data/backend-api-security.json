@@ -1,0 +1,194 @@
+{
+  "slug": "backend-api-security",
+  "title": "Backend APIs and Security",
+  "skill": "Backend & APIs",
+  "description": "HTTP and REST, Express middleware, authentication and common security practices.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "backend-development",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "Which status code means a resource was created?",
+      "code": null,
+      "topic": "HTTP and REST",
+      "options": [
+        "200",
+        "201",
+        "204",
+        "301"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "201 Created is the standard response to a successful POST that creates something.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which HTTP method should be used to read data without changing it?",
+      "code": null,
+      "topic": "HTTP and REST",
+      "options": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "GET is safe and should not change data.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which status code means the user is logged in but not allowed to do this?",
+      "code": null,
+      "topic": "HTTP and REST",
+      "options": [
+        "401",
+        "403",
+        "404",
+        "500"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "401 means not authenticated; 403 means authenticated but forbidden.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "How should passwords be stored?",
+      "code": null,
+      "topic": "Security",
+      "options": [
+        "Encrypted with a key kept in the app",
+        "As plain text",
+        "As a fast hash such as MD5",
+        "As salted hashes from a slow algorithm such as bcrypt or scrypt"
+      ],
+      "correctIndex": 3,
+      "correctIndexes": [
+        3
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Slow, salted hashes resist guessing and cannot be reversed.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Where should a session token be kept so page scripts cannot read it?",
+      "code": null,
+      "topic": "Security",
+      "options": [
+        "localStorage",
+        "A JavaScript variable",
+        "An httpOnly cookie",
+        "The page URL"
+      ],
+      "correctIndex": 2,
+      "correctIndexes": [
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "httpOnly cookies are not visible to JavaScript, which limits the damage from XSS.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these help prevent SQL injection? (select all that apply)",
+      "code": null,
+      "topic": "Security",
+      "options": [
+        "Parameterized queries",
+        "An ORM or query builder that parameterizes values",
+        "Concatenating user input into the SQL string",
+        "Hiding error messages only"
+      ],
+      "correctIndexes": [
+        0,
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Keeping data separate from the SQL text is what prevents injection.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "In Express middleware, what does calling next() do?",
+      "code": null,
+      "topic": "Node and Express",
+      "options": [
+        "Passes control to the next handler",
+        "Ends the response",
+        "Restarts the server",
+        "Logs the request"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Without next() or a response, the request hangs.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What does express.json() do?",
+      "code": null,
+      "topic": "Node and Express",
+      "options": [
+        "Sends JSON to the client",
+        "Parses JSON request bodies into req.body",
+        "Validates JSON",
+        "Compresses responses"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "It is middleware that reads JSON bodies.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "Which HTTP status code should an API return when the request body is invalid? (number only)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "400"
+      ],
+      "explanation": "400 Bad Request tells the client the input was wrong.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What value does the handler send for the request GET /api/users/42?",
+      "code": "app.get(\"/api/users/:id\", (req, res) => res.send(req.params.id));",
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "42",
+        "\"42\""
+      ],
+      "explanation": ":id captures the segment of the URL as text.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

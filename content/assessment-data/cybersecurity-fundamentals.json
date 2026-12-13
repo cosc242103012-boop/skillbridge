@@ -1,0 +1,197 @@
+{
+  "slug": "cybersecurity-fundamentals",
+  "title": "Cybersecurity Fundamentals",
+  "skill": "Cybersecurity",
+  "description": "Security principles, phishing, passwords and MFA, encryption, web vulnerabilities and incident response, with two practical questions.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "cybersecurity-fundamentals",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "Which three properties make up the CIA triad?",
+      "code": null,
+      "topic": "Principles",
+      "options": [
+        "Confidentiality, integrity and availability",
+        "Cost, internet and access",
+        "Control, input and audit",
+        "Code, infrastructure and apps"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "They describe what security protects.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a vulnerability?",
+      "code": null,
+      "topic": "Principles",
+      "options": [
+        "A person who attacks",
+        "A weakness that a threat could use",
+        "A backup",
+        "A password manager"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Threats exploit vulnerabilities to harm assets.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is a common sign of a phishing message?",
+      "code": null,
+      "topic": "Principles",
+      "options": [
+        "Urgent pressure to click or share a password",
+        "A message that matches a normal, expected task",
+        "A clearly correct sender and link",
+        "A short subject line"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Urgency is a classic manipulation tactic.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why use a unique password for each account?",
+      "code": null,
+      "topic": "Accounts and data",
+      "options": [
+        "A leak at one site cannot unlock the others",
+        "It is easier to type",
+        "Sites forbid sharing",
+        "It makes logins faster"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Credential reuse is a main cause of account takeover.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these improve account security? (select all that apply)",
+      "code": null,
+      "topic": "Accounts and data",
+      "options": [
+        "A password manager",
+        "Multi-factor authentication",
+        "Unique passphrases",
+        "Sharing one password with the team",
+        "Turning off updates"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Sharing passwords and skipping updates increase risk.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "How should a website store passwords?",
+      "code": null,
+      "topic": "Accounts and data",
+      "options": [
+        "In plain text",
+        "Encrypted with a key kept in the page",
+        "As salted hashes using a slow algorithm such as bcrypt or Argon2",
+        "In a cookie"
+      ],
+      "correctIndex": 2,
+      "correctIndexes": [
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Slow salted hashes limit damage after a leak.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which defence prevents SQL injection?",
+      "code": null,
+      "topic": "Web and response",
+      "options": [
+        "Hiding the login page",
+        "Parameterised queries",
+        "Longer table names",
+        "Using HTTP"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Parameters keep data separate from commands.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Where must access control be enforced?",
+      "code": null,
+      "topic": "Web and response",
+      "options": [
+        "Only in the browser",
+        "Only in CSS",
+        "On the server for every request",
+        "Only on the login page"
+      ],
+      "correctIndex": 2,
+      "correctIndexes": [
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Client-side checks can be bypassed.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "In the 3-2-1 backup rule, how many copies of the data should you keep in total? (a number)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "3"
+      ],
+      "explanation": "Three copies, on two kinds of storage, with one off-site.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What does the M in MFA stand for? (one word)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "Multi",
+        "Multiple",
+        "Multi-factor"
+      ],
+      "explanation": "MFA means multi-factor authentication.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}

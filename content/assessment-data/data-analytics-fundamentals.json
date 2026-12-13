@@ -1,0 +1,196 @@
+{
+  "slug": "data-analytics-fundamentals",
+  "title": "Data Analytics Fundamentals",
+  "skill": "Data Analytics",
+  "description": "Questions and metrics, cleaning, summary statistics, SQL, charts and honest reporting, with two practical calculations.",
+  "estimatedMinutes": 15,
+  "passMarkPercent": 60,
+  "relatedCourseSlug": "data-analytics",
+  "status": "PUBLISHED",
+  "questions": [
+    {
+      "kind": "SINGLE",
+      "prompt": "What should an analysis start with?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "A decision or question the answer will inform",
+        "Choosing a chart colour",
+        "Collecting as much data as possible",
+        "Writing the final report"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "The question decides which data and metric are needed.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "What is one row in a table usually?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "One column of values",
+        "One record such as an order",
+        "One chart",
+        "One database"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Rows are records; columns are attributes.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which statistic is least affected by an extreme outlier?",
+      "code": null,
+      "topic": "Concepts",
+      "options": [
+        "Mean",
+        "Median",
+        "Sum",
+        "Maximum"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "The median depends on the middle position.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Why keep the original raw data file unchanged?",
+      "code": null,
+      "topic": "Cleaning and summarising",
+      "options": [
+        "So cleaning can be repeated and checked",
+        "To save space",
+        "Because cleaning is forbidden",
+        "To make the file larger"
+      ],
+      "correctIndex": 0,
+      "correctIndexes": [
+        0
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Raw data is the evidence your work starts from.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "A column of dates has mixed formats. What is the best step?",
+      "code": null,
+      "topic": "Cleaning and summarising",
+      "options": [
+        "Delete the column",
+        "Convert all values to one consistent date format and check failures",
+        "Ignore it",
+        "Convert to text"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Consistent types make sorting and calculation reliable.",
+      "points": 1
+    },
+    {
+      "kind": "MULTIPLE",
+      "prompt": "Which of these are common data cleaning tasks? (select all that apply)",
+      "code": null,
+      "topic": "Cleaning and summarising",
+      "options": [
+        "Removing duplicate records",
+        "Handling missing values",
+        "Fixing inconsistent spelling",
+        "Making the chart 3D",
+        "Changing the company logo"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "acceptedAnswers": [],
+      "explanation": "Cleaning fixes errors in the data itself.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which SQL clause filters groups after aggregation?",
+      "code": null,
+      "topic": "Querying and charts",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "LIMIT",
+        "FROM"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "HAVING filters groups; WHERE filters rows.",
+      "points": 1
+    },
+    {
+      "kind": "SINGLE",
+      "prompt": "Which chart is best for change over time?",
+      "code": null,
+      "topic": "Querying and charts",
+      "options": [
+        "Pie chart",
+        "Line chart",
+        "Scatter plot of unrelated values",
+        "Table of colours"
+      ],
+      "correctIndex": 1,
+      "correctIndexes": [
+        1
+      ],
+      "acceptedAnswers": [],
+      "explanation": "A line chart shows a trend along time.",
+      "points": 1
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "What is the median of these values: 3, 9, 4, 7, 5? (a number)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "Sorted: 3, 4, 5, 7, 9. The middle value is 5.",
+      "points": 1,
+      "correctIndex": 0
+    },
+    {
+      "kind": "SHORT",
+      "prompt": "30 of 600 visitors signed up. What is the conversion rate as a percentage? (a number)",
+      "code": null,
+      "topic": "Practical",
+      "options": [],
+      "correctIndexes": [],
+      "acceptedAnswers": [
+        "5",
+        "5%"
+      ],
+      "explanation": "30 divided by 600 is 0.05, or 5 percent.",
+      "points": 1,
+      "correctIndex": 0
+    }
+  ]
+}
